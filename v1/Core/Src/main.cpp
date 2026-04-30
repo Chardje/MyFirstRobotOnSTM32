@@ -50,7 +50,8 @@ TIM_HandleTypeDef htim6;
 UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
-AF_DCMotor motor(4);
+AF_DCMotor motor4(4);
+AF_DCMotor motor2(2);
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -116,47 +117,54 @@ extern "C" int main(void)
   int speed = 0;
   int step = 1;
   printf("Hello STM32 debug!\r\n");
+  HAL_GPIO_WritePin(SR_ENABLE_GPIO_Port, SR_ENABLE_Pin, GPIO_PIN_RESET);
   while (1)
   {
 	  // Turn on motor
-	    motor.run(FORWARD);
+	    motor4.run(FORWARD);
+	    motor2.run(BACKWARD);
 	    HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
 	    // Accelerate from zero to maximum speed
 	    for (int i = 0; i < 255; i++) {
-	      motor.setSpeed(i);
+	      motor4.setSpeed(i);
+	      motor2.setSpeed(i/2);
 	      HAL_Delay(10);
 	    }
-	    HAL_GPIO_WritePin(SR_ENABLE_GPIO_Port, SR_ENABLE_Pin, GPIO_PIN_RESET);
+	    //HAL_GPIO_TogglePin(SR_ENABLE_GPIO_Port, SR_ENABLE_Pin);
 	    // Decelerate from maximum speed to zero
 	    for (int i = 255; i != 0; i--) {
-	      motor.setSpeed(i);
+	      motor4.setSpeed(i);
+	      motor2.setSpeed(127+(255-i)/2);
 	      HAL_Delay(10);
 	    }
 	    HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
 	    // Now turn off motor
-	    motor.run(RELEASE);
+	    motor4.run(RELEASE);
 	    HAL_Delay(500);
 
 	    // Now change motor direction
-	    motor.run(BACKWARD);
-	    HAL_GPIO_WritePin(SR_ENABLE_GPIO_Port, SR_ENABLE_Pin, GPIO_PIN_SET);
+	    motor4.run(BACKWARD);
+	    //HAL_GPIO_TogglePin(SR_ENABLE_GPIO_Port, SR_ENABLE_Pin);
 	    // Accelerate from zero to maximum speed
 	    for (int i = 0; i < 255; i++) {
-	      motor.setSpeed(i);
+	      motor4.setSpeed(i);
+	      motor2.setSpeed((255-i)/2);
 	      HAL_Delay(10);
 	    }
 	    HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
 	    // Decelerate from maximum speed to zero
 	    for (int i = 255; i != 0; i--) {
-	      motor.setSpeed(i);
+	      motor4.setSpeed(i);
+	      motor2.setSpeed(i/2);
 	      HAL_Delay(10);
 	    }
 
 	    // Now turn off motor
 	    HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
-	    motor.run(RELEASE);
+	    motor4.run(RELEASE);
+	    motor2.run(RELEASE);
 	    HAL_Delay(500);
-	  HAL_GPIO_WritePin(SR_ENABLE_GPIO_Port, SR_ENABLE_Pin, GPIO_PIN_RESET);
+	    //HAL_GPIO_TogglePin(SR_ENABLE_GPIO_Port, SR_ENABLE_Pin);
 
     /* USER CODE END WHILE */
 
