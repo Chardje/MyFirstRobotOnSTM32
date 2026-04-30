@@ -1,0 +1,340 @@
+make: TMPDIR value /tmp/nix-shell-7066-2494627229: No such file or directory
+make: using default temporary directory '/tmp'
+rm -rf ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.cyclo ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.d ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.o ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.su ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_cortex.cyclo ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_cortex.d ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_cortex.o ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_cortex.su ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_dma.cyclo ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_dma.d ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_dma.o ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_dma.su ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_exti.cyclo ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_exti.d ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_exti.o ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_exti.su ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_flash.cyclo ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_flash.d ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_flash.o ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_flash.su ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_flash_ex.cyclo ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_flash_ex.d ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_flash_ex.o ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_flash_ex.su ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_gpio.cyclo ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_gpio.d ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_gpio.o ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_gpio.su ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_i2c.cyclo ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_i2c.d ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_i2c.o ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_i2c.su ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_i2c_ex.cyclo ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_i2c_ex.d ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_i2c_ex.o ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_i2c_ex.su ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_pwr.cyclo ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_pwr.d ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_pwr.o ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_pwr.su ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_pwr_ex.cyclo ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_pwr_ex.d ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_pwr_ex.o ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_pwr_ex.su ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_rcc.cyclo ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_rcc.d ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_rcc.o ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_rcc.su ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_rcc_ex.cyclo ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_rcc_ex.d ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_rcc_ex.o ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_rcc_ex.su ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_spi.cyclo ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_spi.d ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_spi.o ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_spi.su ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_spi_ex.cyclo ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_spi_ex.d ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_spi_ex.o ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_spi_ex.su ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim.cyclo ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim.d ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim.o ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim.su ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.cyclo ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.d ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.o ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.su ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_uart.cyclo ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_uart.d ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_uart.o ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_uart.su ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_uart_ex.cyclo ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_uart_ex.d ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_uart_ex.o ./Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_uart_ex.su
+rm -rf ./Core/Startup/startup_stm32f302r8tx.d ./Core/Startup/startup_stm32f302r8tx.o
+rm -rf ./Core/Src/hw_130.cyclo ./Core/Src/hw_130.d ./Core/Src/hw_130.o ./Core/Src/hw_130.su ./Core/Src/main.cyclo ./Core/Src/main.d ./Core/Src/main.o ./Core/Src/main.su ./Core/Src/motion_controller.cyclo ./Core/Src/motion_controller.d ./Core/Src/motion_controller.o ./Core/Src/motion_controller.su ./Core/Src/stm32f3xx_hal_msp.cyclo ./Core/Src/stm32f3xx_hal_msp.d ./Core/Src/stm32f3xx_hal_msp.o ./Core/Src/stm32f3xx_hal_msp.su ./Core/Src/stm32f3xx_it.cyclo ./Core/Src/stm32f3xx_it.d ./Core/Src/stm32f3xx_it.o ./Core/Src/stm32f3xx_it.su ./Core/Src/syscalls.cyclo ./Core/Src/syscalls.d ./Core/Src/syscalls.o ./Core/Src/syscalls.su ./Core/Src/sysmem.cyclo ./Core/Src/sysmem.d ./Core/Src/sysmem.o ./Core/Src/sysmem.su ./Core/Src/system_stm32f3xx.cyclo ./Core/Src/system_stm32f3xx.d ./Core/Src/system_stm32f3xx.o ./Core/Src/system_stm32f3xx.su
+rm -rf default.size.stdout v1.elf v1.list v1.map
+ 
+arm-none-eabi-gcc "../Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.d" -MT"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.o"
+arm-none-eabi-gcc "../Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_cortex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_cortex.d" -MT"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_cortex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_cortex.o"
+arm-none-eabi-gcc "../Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_dma.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_dma.d" -MT"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_dma.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_dma.o"
+arm-none-eabi-gcc "../Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_exti.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_exti.d" -MT"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_exti.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_exti.o"
+arm-none-eabi-gcc "../Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_flash.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_flash.d" -MT"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_flash.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_flash.o"
+arm-none-eabi-gcc "../Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_flash_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_flash_ex.d" -MT"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_flash_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_flash_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_gpio.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_gpio.d" -MT"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_gpio.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_gpio.o"
+arm-none-eabi-gcc "../Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_i2c.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_i2c.d" -MT"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_i2c.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_i2c.o"
+arm-none-eabi-gcc "../Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_i2c_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_i2c_ex.d" -MT"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_i2c_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_i2c_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_pwr.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_pwr.d" -MT"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_pwr.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_pwr.o"
+arm-none-eabi-gcc "../Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_pwr_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_pwr_ex.d" -MT"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_pwr_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_pwr_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_rcc.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_rcc.d" -MT"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_rcc.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_rcc.o"
+arm-none-eabi-gcc "../Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_rcc_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_rcc_ex.d" -MT"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_rcc_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_rcc_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_spi.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_spi.d" -MT"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_spi.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_spi.o"
+arm-none-eabi-gcc "../Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_spi_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_spi_ex.d" -MT"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_spi_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_spi_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim.d" -MT"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim.o"
+arm-none-eabi-gcc "../Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.d" -MT"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_uart.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_uart.d" -MT"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_uart.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_uart.o"
+arm-none-eabi-gcc "../Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_uart_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_uart_ex.d" -MT"Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_uart_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_uart_ex.o"
+arm-none-eabi-g++ -mcpu=cortex-m4 -g3 -DDEBUG -c -x assembler-with-cpp -MMD -MP -MF"Core/Startup/startup_stm32f302r8tx.d" -MT"Core/Startup/startup_stm32f302r8tx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Startup/startup_stm32f302r8tx.o" "../Core/Startup/startup_stm32f302r8tx.s"
+arm-none-eabi-g++ "../Core/Src/main.cpp" -mcpu=cortex-m4 -std=gnu++14 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.cpp: In function 'int main()':
+../Core/Src/main.cpp:116:7: warning: unused variable 'speed' [-Wunused-variable]
+  116 |   int speed = 0;
+      |       ^~~~~
+../Core/Src/main.cpp:117:7: warning: unused variable 'step' [-Wunused-variable]
+  117 |   int step = 1;
+      |       ^~~~
+arm-none-eabi-g++ "../Core/Src/AFMotor.cpp" -mcpu=cortex-m4 -std=gnu++14 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/AFMotor.d" -MT"Core/Src/AFMotor.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/AFMotor.o"
+../Core/Src/AFMotor.cpp:136:5: error: #error "This chip is not supported!"
+  136 |    #error "This chip is not supported!"
+      |     ^~~~~
+../Core/Src/AFMotor.cpp:173:5: error: #error "This chip is not supported!"
+  173 |    #error "This chip is not supported!"
+      |     ^~~~~
+../Core/Src/AFMotor.cpp:205:5: error: #error "This chip is not supported!"
+  205 |    #error "This chip is not supported!"
+      |     ^~~~~
+../Core/Src/AFMotor.cpp:228:5: error: #error "This chip is not supported!"
+  228 |    #error "This chip is not supported!"
+      |     ^~~~~
+../Core/Src/AFMotor.cpp:261:5: error: #error "This chip is not supported!"
+  261 |    #error "This chip is not supported!"
+      |     ^~~~~
+../Core/Src/AFMotor.cpp:281:5: error: #error "This chip is not supported!"
+  281 |    #error "This chip is not supported!"
+      |     ^~~~~
+../Core/Src/AFMotor.cpp:316:5: error: #error "This chip is not supported!"
+  316 |    #error "This chip is not supported!"
+      |     ^~~~~
+../Core/Src/AFMotor.cpp:338:5: error: #error "This chip is not supported!"
+  338 |    #error "This chip is not supported!"
+      |     ^~~~~
+In file included from ../Core/Src/AFMotor.cpp:15:
+../Core/Src/AFMotor.cpp: In member function 'void AFMotorController::enable()':
+../Core/Inc/AFMotor.h:138:20: error: 'SR_LATCH_GPIO_Port' was not declared in this scope
+  138 | #define MOTORLATCH SR_LATCH_GPIO_Port,SR_LATCH_Pin
+      |                    ^~~~~~~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:39:11: note: in expansion of macro 'MOTORLATCH'
+   39 |   pinMode(MOTORLATCH, OUTPUT);
+      |           ^~~~~~~~~~
+../Core/Inc/AFMotor.h:138:39: error: 'SR_LATCH_Pin' was not declared in this scope
+  138 | #define MOTORLATCH SR_LATCH_GPIO_Port,SR_LATCH_Pin
+      |                                       ^~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:39:11: note: in expansion of macro 'MOTORLATCH'
+   39 |   pinMode(MOTORLATCH, OUTPUT);
+      |           ^~~~~~~~~~
+../Core/Src/AFMotor.cpp:39:23: error: 'OUTPUT' was not declared in this scope
+   39 |   pinMode(MOTORLATCH, OUTPUT);
+      |                       ^~~~~~
+../Core/Src/AFMotor.cpp:39:3: error: 'pinMode' was not declared in this scope
+   39 |   pinMode(MOTORLATCH, OUTPUT);
+      |   ^~~~~~~
+../Core/Inc/AFMotor.h:140:21: error: 'SR_ENABLE_GPIO_Port' was not declared in this scope
+  140 | #define MOTORENABLE SR_ENABLE_GPIO_Port,SR_ENABLE_Pin
+      |                     ^~~~~~~~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:40:11: note: in expansion of macro 'MOTORENABLE'
+   40 |   pinMode(MOTORENABLE, OUTPUT);
+      |           ^~~~~~~~~~~
+../Core/Inc/AFMotor.h:140:41: error: 'SR_ENABLE_Pin' was not declared in this scope
+  140 | #define MOTORENABLE SR_ENABLE_GPIO_Port,SR_ENABLE_Pin
+      |                                         ^~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:40:11: note: in expansion of macro 'MOTORENABLE'
+   40 |   pinMode(MOTORENABLE, OUTPUT);
+      |           ^~~~~~~~~~~
+../Core/Inc/AFMotor.h:141:19: error: 'SR_DATA_GPIO_Port' was not declared in this scope
+  141 | #define MOTORDATA SR_DATA_GPIO_Port,SR_DATA_Pin
+      |                   ^~~~~~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:41:11: note: in expansion of macro 'MOTORDATA'
+   41 |   pinMode(MOTORDATA, OUTPUT);
+      |           ^~~~~~~~~
+../Core/Inc/AFMotor.h:141:37: error: 'SR_DATA_Pin' was not declared in this scope
+  141 | #define MOTORDATA SR_DATA_GPIO_Port,SR_DATA_Pin
+      |                                     ^~~~~~~~~~~
+../Core/Src/AFMotor.cpp:41:11: note: in expansion of macro 'MOTORDATA'
+   41 |   pinMode(MOTORDATA, OUTPUT);
+      |           ^~~~~~~~~
+../Core/Inc/AFMotor.h:139:18: error: 'SR_CLOCK_GPIO_Port' was not declared in this scope
+  139 | #define MOTORCLK SR_CLOCK_GPIO_Port,SR_CLOCK_Pin
+      |                  ^~~~~~~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:42:11: note: in expansion of macro 'MOTORCLK'
+   42 |   pinMode(MOTORCLK, OUTPUT);
+      |           ^~~~~~~~
+../Core/Inc/AFMotor.h:139:37: error: 'SR_CLOCK_Pin' was not declared in this scope
+  139 | #define MOTORCLK SR_CLOCK_GPIO_Port,SR_CLOCK_Pin
+      |                                     ^~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:42:11: note: in expansion of macro 'MOTORCLK'
+   42 |   pinMode(MOTORCLK, OUTPUT);
+      |           ^~~~~~~~
+../Core/Src/AFMotor.cpp:49:29: error: 'LOW' was not declared in this scope
+   49 |   digitalWrite(MOTORENABLE, LOW);
+      |                             ^~~
+../Core/Inc/AFMotor.h:143:22: error: 'HAL_GPIO_WritePin' was not declared in this scope
+  143 | #define digitalWrite HAL_GPIO_WritePin
+      |                      ^~~~~~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:49:3: note: in expansion of macro 'digitalWrite'
+   49 |   digitalWrite(MOTORENABLE, LOW);
+      |   ^~~~~~~~~~~~
+../Core/Src/AFMotor.cpp: In member function 'void AFMotorController::latch_tx()':
+../Core/Inc/AFMotor.h:138:20: error: 'SR_LATCH_GPIO_Port' was not declared in this scope
+  138 | #define MOTORLATCH SR_LATCH_GPIO_Port,SR_LATCH_Pin
+      |                    ^~~~~~~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:57:16: note: in expansion of macro 'MOTORLATCH'
+   57 |   digitalWrite(MOTORLATCH, LOW);
+      |                ^~~~~~~~~~
+../Core/Inc/AFMotor.h:138:39: error: 'SR_LATCH_Pin' was not declared in this scope
+  138 | #define MOTORLATCH SR_LATCH_GPIO_Port,SR_LATCH_Pin
+      |                                       ^~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:57:16: note: in expansion of macro 'MOTORLATCH'
+   57 |   digitalWrite(MOTORLATCH, LOW);
+      |                ^~~~~~~~~~
+../Core/Src/AFMotor.cpp:57:28: error: 'LOW' was not declared in this scope
+   57 |   digitalWrite(MOTORLATCH, LOW);
+      |                            ^~~
+../Core/Inc/AFMotor.h:143:22: error: 'HAL_GPIO_WritePin' was not declared in this scope
+  143 | #define digitalWrite HAL_GPIO_WritePin
+      |                      ^~~~~~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:57:3: note: in expansion of macro 'digitalWrite'
+   57 |   digitalWrite(MOTORLATCH, LOW);
+      |   ^~~~~~~~~~~~
+../Core/Inc/AFMotor.h:141:19: error: 'SR_DATA_GPIO_Port' was not declared in this scope
+  141 | #define MOTORDATA SR_DATA_GPIO_Port,SR_DATA_Pin
+      |                   ^~~~~~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:60:16: note: in expansion of macro 'MOTORDATA'
+   60 |   digitalWrite(MOTORDATA, LOW);
+      |                ^~~~~~~~~
+../Core/Inc/AFMotor.h:141:37: error: 'SR_DATA_Pin' was not declared in this scope
+  141 | #define MOTORDATA SR_DATA_GPIO_Port,SR_DATA_Pin
+      |                                     ^~~~~~~~~~~
+../Core/Src/AFMotor.cpp:60:16: note: in expansion of macro 'MOTORDATA'
+   60 |   digitalWrite(MOTORDATA, LOW);
+      |                ^~~~~~~~~
+../Core/Inc/AFMotor.h:139:18: error: 'SR_CLOCK_GPIO_Port' was not declared in this scope
+  139 | #define MOTORCLK SR_CLOCK_GPIO_Port,SR_CLOCK_Pin
+      |                  ^~~~~~~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:64:18: note: in expansion of macro 'MOTORCLK'
+   64 |     digitalWrite(MOTORCLK, LOW);
+      |                  ^~~~~~~~
+../Core/Inc/AFMotor.h:139:37: error: 'SR_CLOCK_Pin' was not declared in this scope
+  139 | #define MOTORCLK SR_CLOCK_GPIO_Port,SR_CLOCK_Pin
+      |                                     ^~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:64:18: note: in expansion of macro 'MOTORCLK'
+   64 |     digitalWrite(MOTORCLK, LOW);
+      |                  ^~~~~~~~
+../Core/Src/AFMotor.cpp:66:23: error: '_BV' was not declared in this scope
+   66 |     if (latch_state & _BV(7-i)) {
+      |                       ^~~
+../Core/Src/AFMotor.cpp:68:31: error: 'HIGH' was not declared in this scope
+   68 |       digitalWrite(MOTORDATA, HIGH);
+      |                               ^~~~
+../Core/Src/AFMotor.cpp:74:28: error: 'HIGH' was not declared in this scope
+   74 |     digitalWrite(MOTORCLK, HIGH);
+      |                            ^~~~
+../Core/Src/AFMotor.cpp:77:28: error: 'HIGH' was not declared in this scope
+   77 |   digitalWrite(MOTORLATCH, HIGH);
+      |                            ^~~~
+../Core/Src/AFMotor.cpp: In function 'void initPWM1(uint8_t)':
+../Core/Src/AFMotor.cpp:139:21: error: 'OUTPUT' was not declared in this scope
+  139 |         pinMode(11, OUTPUT);
+      |                     ^~~~~~
+../Core/Src/AFMotor.cpp:139:9: error: 'pinMode' was not declared in this scope
+  139 |         pinMode(11, OUTPUT);
+      |         ^~~~~~~
+../Core/Src/AFMotor.cpp: In function 'void initPWM2(uint8_t)':
+../Core/Src/AFMotor.cpp:208:16: error: 'OUTPUT' was not declared in this scope
+  208 |     pinMode(3, OUTPUT);
+      |                ^~~~~~
+../Core/Src/AFMotor.cpp:208:5: error: 'pinMode' was not declared in this scope
+  208 |     pinMode(3, OUTPUT);
+      |     ^~~~~~~
+../Core/Src/AFMotor.cpp: In function 'void initPWM3(uint8_t)':
+../Core/Src/AFMotor.cpp:263:16: error: 'OUTPUT' was not declared in this scope
+  263 |     pinMode(6, OUTPUT);
+      |                ^~~~~~
+../Core/Src/AFMotor.cpp:263:5: error: 'pinMode' was not declared in this scope
+  263 |     pinMode(6, OUTPUT);
+      |     ^~~~~~~
+../Core/Src/AFMotor.cpp: In function 'void initPWM4(uint8_t)':
+../Core/Src/AFMotor.cpp:318:16: error: 'OUTPUT' was not declared in this scope
+  318 |     pinMode(5, OUTPUT);
+      |                ^~~~~~
+../Core/Src/AFMotor.cpp:318:5: error: 'pinMode' was not declared in this scope
+  318 |     pinMode(5, OUTPUT);
+      |     ^~~~~~~
+../Core/Src/AFMotor.cpp: In constructor 'AF_DCMotor::AF_DCMotor(uint8_t, uint8_t)':
+../Core/Src/AFMotor.cpp:350:21: error: '_BV' was not declared in this scope
+  350 |     latch_state &= ~_BV(MOTOR1_A) & ~_BV(MOTOR1_B); // set both motor pins to 0
+      |                     ^~~
+../Core/Src/AFMotor.cpp:358:24: error: 'htim2' was not declared in this scope
+  358 |     HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2);
+      |                        ^~~~~
+../Core/Src/AFMotor.cpp:358:31: error: 'TIM_CHANNEL_2' was not declared in this scope
+  358 |     HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2);
+      |                               ^~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:358:5: error: 'HAL_TIM_PWM_Start' was not declared in this scope
+  358 |     HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2);
+      |     ^~~~~~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:369:31: error: 'TIM_CHANNEL_3' was not declared in this scope
+  369 |     HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_3);
+      |                               ^~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp: In member function 'void AF_DCMotor::run(uint8_t)':
+../Core/Src/AFMotor.cpp:391:20: error: '_BV' was not declared in this scope
+  391 |     latch_state |= _BV(a);
+      |                    ^~~
+../Core/Src/AFMotor.cpp: In constructor 'AF_Stepper::AF_Stepper(uint16_t, uint8_t)':
+../Core/Src/AFMotor.cpp:433:21: error: '_BV' was not declared in this scope
+  433 |     latch_state &= ~_BV(MOTOR1_A) & ~_BV(MOTOR1_B) &
+      |                     ^~~
+../Core/Src/AFMotor.cpp:438:17: error: 'OUTPUT' was not declared in this scope
+  438 |     pinMode(11, OUTPUT);
+      |                 ^~~~~~
+../Core/Src/AFMotor.cpp:438:5: error: 'pinMode' was not declared in this scope
+  438 |     pinMode(11, OUTPUT);
+      |     ^~~~~~~
+../Core/Src/AFMotor.cpp:440:22: error: 'HIGH' was not declared in this scope
+  440 |     digitalWrite(11, HIGH);
+      |                      ^~~~
+../Core/Inc/AFMotor.h:143:22: error: 'HAL_GPIO_WritePin' was not declared in this scope
+  143 | #define digitalWrite HAL_GPIO_WritePin
+      |                      ^~~~~~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:440:5: note: in expansion of macro 'digitalWrite'
+  440 |     digitalWrite(11, HIGH);
+      |     ^~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:444:14: error: 'STEPPER1_PWM_RATE' was not declared in this scope
+  444 |     initPWM1(STEPPER1_PWM_RATE);
+      |              ^~~~~~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:450:21: error: '_BV' was not declared in this scope
+  450 |     latch_state &= ~_BV(MOTOR3_A) & ~_BV(MOTOR3_B) &
+      |                     ^~~
+../Core/Src/AFMotor.cpp:455:16: error: 'OUTPUT' was not declared in this scope
+  455 |     pinMode(5, OUTPUT);
+      |                ^~~~~~
+../Core/Src/AFMotor.cpp:455:5: error: 'pinMode' was not declared in this scope
+  455 |     pinMode(5, OUTPUT);
+      |     ^~~~~~~
+../Core/Src/AFMotor.cpp:457:21: error: 'HIGH' was not declared in this scope
+  457 |     digitalWrite(5, HIGH);
+      |                     ^~~~
+../Core/Inc/AFMotor.h:143:22: error: 'HAL_GPIO_WritePin' was not declared in this scope
+  143 | #define digitalWrite HAL_GPIO_WritePin
+      |                      ^~~~~~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:457:5: note: in expansion of macro 'digitalWrite'
+  457 |     digitalWrite(5, HIGH);
+      |     ^~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:462:14: error: 'STEPPER2_PWM_RATE' was not declared in this scope
+  462 |     initPWM3(STEPPER2_PWM_RATE);
+      |              ^~~~~~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp: In member function 'void AF_Stepper::release()':
+../Core/Src/AFMotor.cpp:476:21: error: '_BV' was not declared in this scope
+  476 |     latch_state &= ~_BV(MOTOR1_A) & ~_BV(MOTOR1_B) &
+      |                     ^~~
+../Core/Src/AFMotor.cpp:480:21: error: '_BV' was not declared in this scope
+  480 |     latch_state &= ~_BV(MOTOR3_A) & ~_BV(MOTOR3_B) &
+      |                     ^~~
+../Core/Src/AFMotor.cpp: In member function 'void AF_Stepper::step(uint16_t, uint8_t, uint8_t)':
+../Core/Src/AFMotor.cpp:494:15: error: 'MICROSTEPS' was not declared in this scope; did you mean 'MICROSTEP'?
+  494 |     uspers /= MICROSTEPS;
+      |               ^~~~~~~~~~
+      |               MICROSTEP
+../Core/Src/AFMotor.cpp:503:5: error: 'delay' was not declared in this scope
+  503 |     delay(uspers/1000); // in ms
+      |     ^~~~~
+../Core/Src/AFMotor.cpp:511:34: error: 'MICROSTEPS' was not declared in this scope; did you mean 'MICROSTEP'?
+  511 |     while ((ret != 0) && (ret != MICROSTEPS)) {
+      |                                  ^~~~~~~~~~
+      |                                  MICROSTEP
+../Core/Src/AFMotor.cpp:513:7: error: 'delay' was not declared in this scope
+  513 |       delay(uspers/1000); // in ms
+      |       ^~~~~
+../Core/Src/AFMotor.cpp: In member function 'uint8_t AF_Stepper::onestep(uint8_t, uint8_t)':
+../Core/Src/AFMotor.cpp:530:9: error: '_BV' was not declared in this scope
+  530 |     a = _BV(MOTOR1_A);
+      |         ^~~
+../Core/Src/AFMotor.cpp:535:9: error: '_BV' was not declared in this scope
+  535 |     a = _BV(MOTOR3_A);
+      |         ^~~
+../Core/Src/AFMotor.cpp:545:23: error: 'MICROSTEPS' was not declared in this scope; did you mean 'MICROSTEP'?
+  545 |     if ((currentstep/(MICROSTEPS/2)) % 2) { // we're at an odd step, weird
+      |                       ^~~~~~~~~~
+      |                       MICROSTEP
+../Core/Src/AFMotor.cpp:561:25: error: 'MICROSTEPS' was not declared in this scope; did you mean 'MICROSTEP'?
+  561 |     if (! (currentstep/(MICROSTEPS/2) % 2)) { // we're at an even step, weird
+      |                         ^~~~~~~~~~
+      |                         MICROSTEP
+../Core/Src/AFMotor.cpp:576:23: error: 'MICROSTEPS' was not declared in this scope; did you mean 'MICROSTEP'?
+  576 |        currentstep += MICROSTEPS/2;
+      |                       ^~~~~~~~~~
+      |                       MICROSTEP
+../Core/Src/AFMotor.cpp:578:23: error: 'MICROSTEPS' was not declared in this scope; did you mean 'MICROSTEP'?
+  578 |        currentstep -= MICROSTEPS/2;
+      |                       ^~~~~~~~~~
+      |                       MICROSTEP
+../Core/Src/AFMotor.cpp:590:20: error: 'MICROSTEPS' was not declared in this scope; did you mean 'MICROSTEP'?
+  590 |     currentstep += MICROSTEPS*4;
+      |                    ^~~~~~~~~~
+      |                    MICROSTEP
+../Core/Src/AFMotor.cpp:595:14: error: 'microstepcurve' was not declared in this scope
+  595 |       ocra = microstepcurve[MICROSTEPS - currentstep];
+      |              ^~~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:598:14: error: 'microstepcurve' was not declared in this scope
+  598 |       ocra = microstepcurve[currentstep - MICROSTEPS];
+      |              ^~~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:601:14: error: 'microstepcurve' was not declared in this scope
+  601 |       ocra = microstepcurve[MICROSTEPS*3 - currentstep];
+      |              ^~~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:604:14: error: 'microstepcurve' was not declared in this scope
+  604 |       ocra = microstepcurve[currentstep - MICROSTEPS*3];
+      |              ^~~~~~~~~~~~~~
+../Core/Src/AFMotor.cpp:609:18: error: 'MICROSTEPS' was not declared in this scope; did you mean 'MICROSTEP'?
+  609 |   currentstep += MICROSTEPS*4;
+      |                  ^~~~~~~~~~
+      |                  MICROSTEP
+make: *** [Core/Src/subdir.mk:43: Core/Src/AFMotor.o] Error 1

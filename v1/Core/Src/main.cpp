@@ -77,7 +77,7 @@ int _write(int file, char *ptr, int len)
   * @brief  The application entry point.
   * @retval int
   */
-int main(void)
+extern "C" int main(void)
 {
 
   /* USER CODE BEGIN 1 */
@@ -124,13 +124,13 @@ int main(void)
 	    // Accelerate from zero to maximum speed
 	    for (int i = 0; i < 255; i++) {
 	      motor.setSpeed(i);
-	      delay(10);
+	      HAL_Delay(10);
 	    }
-	    HAL_GPIO_WritePin(SR_ENABLE_GPIO_Port, SR_ENABLE_Pin, 1);
+	    HAL_GPIO_WritePin(SR_ENABLE_GPIO_Port, SR_ENABLE_Pin, GPIO_PIN_RESET);
 	    // Decelerate from maximum speed to zero
 	    for (int i = 255; i != 0; i--) {
 	      motor.setSpeed(i);
-	      delay(10);
+	      HAL_Delay(10);
 	    }
 	    HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
 	    // Now turn off motor
@@ -139,24 +139,24 @@ int main(void)
 
 	    // Now change motor direction
 	    motor.run(BACKWARD);
-	    HAL_GPIO_WritePin(SR_ENABLE_GPIO_Port, SR_ENABLE_Pin, 1);
+	    HAL_GPIO_WritePin(SR_ENABLE_GPIO_Port, SR_ENABLE_Pin, GPIO_PIN_SET);
 	    // Accelerate from zero to maximum speed
 	    for (int i = 0; i < 255; i++) {
 	      motor.setSpeed(i);
-	      delay(10);
+	      HAL_Delay(10);
 	    }
 	    HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
 	    // Decelerate from maximum speed to zero
 	    for (int i = 255; i != 0; i--) {
 	      motor.setSpeed(i);
-	      delay(10);
+	      HAL_Delay(10);
 	    }
 
 	    // Now turn off motor
 	    HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
 	    motor.run(RELEASE);
 	    HAL_Delay(500);
-	  HAL_GPIO_WritePin(SR_ENABLE_GPIO_Port, SR_ENABLE_Pin, 1);
+	  HAL_GPIO_WritePin(SR_ENABLE_GPIO_Port, SR_ENABLE_Pin, GPIO_PIN_RESET);
 
     /* USER CODE END WHILE */
 

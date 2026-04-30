@@ -93,7 +93,7 @@
     #define STEPPER2_PWM_RATE   MOTOR34_39KHZ
     
 #endif
-
+#define DC_MOTOR_PWM_RATE 10
 // Bit positions in the 74HCT595 shift register output
 #define MOTOR1_A 2
 #define MOTOR1_B 3
