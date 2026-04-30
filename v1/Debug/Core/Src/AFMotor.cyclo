@@ -1,0 +1,21 @@
+../Core/Src/AFMotor.cpp:20:1:AFMotorController::AFMotorController()	1
+../Core/Src/AFMotor.cpp:24:6:void AFMotorController::enable()	1
+../Core/Src/AFMotor.cpp:32:6:void AFMotorController::latch_tx()	3
+../Core/Src/AFMotor.cpp:60:13:void initPWM1(uint8_t)	1
+../Core/Src/AFMotor.cpp:63:13:void setPWM1(uint8_t)	1
+../Core/Src/AFMotor.cpp:67:13:void initPWM2(uint8_t)	1
+../Core/Src/AFMotor.cpp:70:13:void setPWM2(uint8_t)	1
+../Core/Src/AFMotor.cpp:74:13:void initPWM3(uint8_t)	1
+../Core/Src/AFMotor.cpp:77:13:void setPWM3(uint8_t)	1
+../Core/Src/AFMotor.cpp:81:13:void initPWM4(uint8_t)	1
+../Core/Src/AFMotor.cpp:84:13:void setPWM4(uint8_t)	1
+../Core/Src/AFMotor.cpp:91:1:AF_DCMotor::AF_DCMotor(uint8_t, uint8_t)	5
+../Core/Src/AFMotor.cpp:117:6:void AF_DCMotor::run(uint8_t)	9
+../Core/Src/AFMotor.cpp:146:6:void AF_DCMotor::setSpeed(uint8_t)	5
+../Core/Src/AFMotor.cpp:158:1:AF_Stepper::AF_Stepper(uint16_t, uint8_t)	3
+../Core/Src/AFMotor.cpp:182:6:void AF_Stepper::setSpeed(uint16_t)	1
+../Core/Src/AFMotor.cpp:187:6:void AF_Stepper::release()	3
+../Core/Src/AFMotor.cpp:199:6:void AF_Stepper::step(uint16_t, uint8_t, uint8_t)	9
+../Core/Src/AFMotor.cpp:233:9:uint8_t AF_Stepper::onestep(uint8_t, uint8_t)	37
+../Core/Src/AFMotor.cpp:330:1:void __static_initialization_and_destruction_0()	1
+../Core/Src/AFMotor.cpp:330:1:cpp)	1

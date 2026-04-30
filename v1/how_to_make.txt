@@ -1,7 +1,7 @@
   export NIXPKGS_ALLOW_UNFREE=1
  nix-shell -p steam-run
  export PATH="/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin:$PATH"
- steam-run make all
+steam-run make clean all > output.txt 2>&1
  exit
  
 arm-none-eabi-objcopy -O binary v1.elf v1.bin

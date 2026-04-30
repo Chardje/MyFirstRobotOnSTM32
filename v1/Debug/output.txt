@@ -33,308 +33,42 @@ arm-none-eabi-g++ "../Core/Src/main.cpp" -mcpu=cortex-m4 -std=gnu++14 -g3 -DDEBU
 ../Core/Src/main.cpp:117:7: warning: unused variable 'step' [-Wunused-variable]
   117 |   int step = 1;
       |       ^~~~
-arm-none-eabi-g++ "../Core/Src/AFMotor.cpp" -mcpu=cortex-m4 -std=gnu++14 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/AFMotor.d" -MT"Core/Src/AFMotor.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/AFMotor.o"
-../Core/Src/AFMotor.cpp:136:5: error: #error "This chip is not supported!"
-  136 |    #error "This chip is not supported!"
-      |     ^~~~~
-../Core/Src/AFMotor.cpp:173:5: error: #error "This chip is not supported!"
-  173 |    #error "This chip is not supported!"
-      |     ^~~~~
-../Core/Src/AFMotor.cpp:205:5: error: #error "This chip is not supported!"
-  205 |    #error "This chip is not supported!"
-      |     ^~~~~
-../Core/Src/AFMotor.cpp:228:5: error: #error "This chip is not supported!"
-  228 |    #error "This chip is not supported!"
-      |     ^~~~~
-../Core/Src/AFMotor.cpp:261:5: error: #error "This chip is not supported!"
-  261 |    #error "This chip is not supported!"
-      |     ^~~~~
-../Core/Src/AFMotor.cpp:281:5: error: #error "This chip is not supported!"
-  281 |    #error "This chip is not supported!"
-      |     ^~~~~
-../Core/Src/AFMotor.cpp:316:5: error: #error "This chip is not supported!"
-  316 |    #error "This chip is not supported!"
-      |     ^~~~~
-../Core/Src/AFMotor.cpp:338:5: error: #error "This chip is not supported!"
-  338 |    #error "This chip is not supported!"
-      |     ^~~~~
-In file included from ../Core/Src/AFMotor.cpp:15:
-../Core/Src/AFMotor.cpp: In member function 'void AFMotorController::enable()':
-../Core/Inc/AFMotor.h:138:20: error: 'SR_LATCH_GPIO_Port' was not declared in this scope
-  138 | #define MOTORLATCH SR_LATCH_GPIO_Port,SR_LATCH_Pin
-      |                    ^~~~~~~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:39:11: note: in expansion of macro 'MOTORLATCH'
-   39 |   pinMode(MOTORLATCH, OUTPUT);
-      |           ^~~~~~~~~~
-../Core/Inc/AFMotor.h:138:39: error: 'SR_LATCH_Pin' was not declared in this scope
-  138 | #define MOTORLATCH SR_LATCH_GPIO_Port,SR_LATCH_Pin
-      |                                       ^~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:39:11: note: in expansion of macro 'MOTORLATCH'
-   39 |   pinMode(MOTORLATCH, OUTPUT);
-      |           ^~~~~~~~~~
-../Core/Src/AFMotor.cpp:39:23: error: 'OUTPUT' was not declared in this scope
-   39 |   pinMode(MOTORLATCH, OUTPUT);
-      |                       ^~~~~~
-../Core/Src/AFMotor.cpp:39:3: error: 'pinMode' was not declared in this scope
-   39 |   pinMode(MOTORLATCH, OUTPUT);
-      |   ^~~~~~~
-../Core/Inc/AFMotor.h:140:21: error: 'SR_ENABLE_GPIO_Port' was not declared in this scope
-  140 | #define MOTORENABLE SR_ENABLE_GPIO_Port,SR_ENABLE_Pin
-      |                     ^~~~~~~~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:40:11: note: in expansion of macro 'MOTORENABLE'
-   40 |   pinMode(MOTORENABLE, OUTPUT);
-      |           ^~~~~~~~~~~
-../Core/Inc/AFMotor.h:140:41: error: 'SR_ENABLE_Pin' was not declared in this scope
-  140 | #define MOTORENABLE SR_ENABLE_GPIO_Port,SR_ENABLE_Pin
-      |                                         ^~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:40:11: note: in expansion of macro 'MOTORENABLE'
-   40 |   pinMode(MOTORENABLE, OUTPUT);
-      |           ^~~~~~~~~~~
-../Core/Inc/AFMotor.h:141:19: error: 'SR_DATA_GPIO_Port' was not declared in this scope
-  141 | #define MOTORDATA SR_DATA_GPIO_Port,SR_DATA_Pin
-      |                   ^~~~~~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:41:11: note: in expansion of macro 'MOTORDATA'
-   41 |   pinMode(MOTORDATA, OUTPUT);
-      |           ^~~~~~~~~
-../Core/Inc/AFMotor.h:141:37: error: 'SR_DATA_Pin' was not declared in this scope
-  141 | #define MOTORDATA SR_DATA_GPIO_Port,SR_DATA_Pin
-      |                                     ^~~~~~~~~~~
-../Core/Src/AFMotor.cpp:41:11: note: in expansion of macro 'MOTORDATA'
-   41 |   pinMode(MOTORDATA, OUTPUT);
-      |           ^~~~~~~~~
-../Core/Inc/AFMotor.h:139:18: error: 'SR_CLOCK_GPIO_Port' was not declared in this scope
-  139 | #define MOTORCLK SR_CLOCK_GPIO_Port,SR_CLOCK_Pin
-      |                  ^~~~~~~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:42:11: note: in expansion of macro 'MOTORCLK'
-   42 |   pinMode(MOTORCLK, OUTPUT);
-      |           ^~~~~~~~
-../Core/Inc/AFMotor.h:139:37: error: 'SR_CLOCK_Pin' was not declared in this scope
-  139 | #define MOTORCLK SR_CLOCK_GPIO_Port,SR_CLOCK_Pin
-      |                                     ^~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:42:11: note: in expansion of macro 'MOTORCLK'
-   42 |   pinMode(MOTORCLK, OUTPUT);
-      |           ^~~~~~~~
-../Core/Src/AFMotor.cpp:49:29: error: 'LOW' was not declared in this scope
-   49 |   digitalWrite(MOTORENABLE, LOW);
-      |                             ^~~
-../Core/Inc/AFMotor.h:143:22: error: 'HAL_GPIO_WritePin' was not declared in this scope
-  143 | #define digitalWrite HAL_GPIO_WritePin
-      |                      ^~~~~~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:49:3: note: in expansion of macro 'digitalWrite'
-   49 |   digitalWrite(MOTORENABLE, LOW);
-      |   ^~~~~~~~~~~~
-../Core/Src/AFMotor.cpp: In member function 'void AFMotorController::latch_tx()':
-../Core/Inc/AFMotor.h:138:20: error: 'SR_LATCH_GPIO_Port' was not declared in this scope
-  138 | #define MOTORLATCH SR_LATCH_GPIO_Port,SR_LATCH_Pin
-      |                    ^~~~~~~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:57:16: note: in expansion of macro 'MOTORLATCH'
-   57 |   digitalWrite(MOTORLATCH, LOW);
-      |                ^~~~~~~~~~
-../Core/Inc/AFMotor.h:138:39: error: 'SR_LATCH_Pin' was not declared in this scope
-  138 | #define MOTORLATCH SR_LATCH_GPIO_Port,SR_LATCH_Pin
-      |                                       ^~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:57:16: note: in expansion of macro 'MOTORLATCH'
-   57 |   digitalWrite(MOTORLATCH, LOW);
-      |                ^~~~~~~~~~
-../Core/Src/AFMotor.cpp:57:28: error: 'LOW' was not declared in this scope
-   57 |   digitalWrite(MOTORLATCH, LOW);
-      |                            ^~~
-../Core/Inc/AFMotor.h:143:22: error: 'HAL_GPIO_WritePin' was not declared in this scope
-  143 | #define digitalWrite HAL_GPIO_WritePin
-      |                      ^~~~~~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:57:3: note: in expansion of macro 'digitalWrite'
-   57 |   digitalWrite(MOTORLATCH, LOW);
-      |   ^~~~~~~~~~~~
-../Core/Inc/AFMotor.h:141:19: error: 'SR_DATA_GPIO_Port' was not declared in this scope
-  141 | #define MOTORDATA SR_DATA_GPIO_Port,SR_DATA_Pin
-      |                   ^~~~~~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:60:16: note: in expansion of macro 'MOTORDATA'
-   60 |   digitalWrite(MOTORDATA, LOW);
-      |                ^~~~~~~~~
-../Core/Inc/AFMotor.h:141:37: error: 'SR_DATA_Pin' was not declared in this scope
-  141 | #define MOTORDATA SR_DATA_GPIO_Port,SR_DATA_Pin
-      |                                     ^~~~~~~~~~~
-../Core/Src/AFMotor.cpp:60:16: note: in expansion of macro 'MOTORDATA'
-   60 |   digitalWrite(MOTORDATA, LOW);
-      |                ^~~~~~~~~
-../Core/Inc/AFMotor.h:139:18: error: 'SR_CLOCK_GPIO_Port' was not declared in this scope
-  139 | #define MOTORCLK SR_CLOCK_GPIO_Port,SR_CLOCK_Pin
-      |                  ^~~~~~~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:64:18: note: in expansion of macro 'MOTORCLK'
-   64 |     digitalWrite(MOTORCLK, LOW);
-      |                  ^~~~~~~~
-../Core/Inc/AFMotor.h:139:37: error: 'SR_CLOCK_Pin' was not declared in this scope
-  139 | #define MOTORCLK SR_CLOCK_GPIO_Port,SR_CLOCK_Pin
-      |                                     ^~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:64:18: note: in expansion of macro 'MOTORCLK'
-   64 |     digitalWrite(MOTORCLK, LOW);
-      |                  ^~~~~~~~
-../Core/Src/AFMotor.cpp:66:23: error: '_BV' was not declared in this scope
-   66 |     if (latch_state & _BV(7-i)) {
-      |                       ^~~
-../Core/Src/AFMotor.cpp:68:31: error: 'HIGH' was not declared in this scope
-   68 |       digitalWrite(MOTORDATA, HIGH);
-      |                               ^~~~
-../Core/Src/AFMotor.cpp:74:28: error: 'HIGH' was not declared in this scope
-   74 |     digitalWrite(MOTORCLK, HIGH);
-      |                            ^~~~
-../Core/Src/AFMotor.cpp:77:28: error: 'HIGH' was not declared in this scope
-   77 |   digitalWrite(MOTORLATCH, HIGH);
-      |                            ^~~~
-../Core/Src/AFMotor.cpp: In function 'void initPWM1(uint8_t)':
-../Core/Src/AFMotor.cpp:139:21: error: 'OUTPUT' was not declared in this scope
-  139 |         pinMode(11, OUTPUT);
-      |                     ^~~~~~
-../Core/Src/AFMotor.cpp:139:9: error: 'pinMode' was not declared in this scope
-  139 |         pinMode(11, OUTPUT);
-      |         ^~~~~~~
-../Core/Src/AFMotor.cpp: In function 'void initPWM2(uint8_t)':
-../Core/Src/AFMotor.cpp:208:16: error: 'OUTPUT' was not declared in this scope
-  208 |     pinMode(3, OUTPUT);
-      |                ^~~~~~
-../Core/Src/AFMotor.cpp:208:5: error: 'pinMode' was not declared in this scope
-  208 |     pinMode(3, OUTPUT);
-      |     ^~~~~~~
-../Core/Src/AFMotor.cpp: In function 'void initPWM3(uint8_t)':
-../Core/Src/AFMotor.cpp:263:16: error: 'OUTPUT' was not declared in this scope
-  263 |     pinMode(6, OUTPUT);
-      |                ^~~~~~
-../Core/Src/AFMotor.cpp:263:5: error: 'pinMode' was not declared in this scope
-  263 |     pinMode(6, OUTPUT);
-      |     ^~~~~~~
-../Core/Src/AFMotor.cpp: In function 'void initPWM4(uint8_t)':
-../Core/Src/AFMotor.cpp:318:16: error: 'OUTPUT' was not declared in this scope
-  318 |     pinMode(5, OUTPUT);
-      |                ^~~~~~
-../Core/Src/AFMotor.cpp:318:5: error: 'pinMode' was not declared in this scope
-  318 |     pinMode(5, OUTPUT);
-      |     ^~~~~~~
-../Core/Src/AFMotor.cpp: In constructor 'AF_DCMotor::AF_DCMotor(uint8_t, uint8_t)':
-../Core/Src/AFMotor.cpp:350:21: error: '_BV' was not declared in this scope
-  350 |     latch_state &= ~_BV(MOTOR1_A) & ~_BV(MOTOR1_B); // set both motor pins to 0
-      |                     ^~~
-../Core/Src/AFMotor.cpp:358:24: error: 'htim2' was not declared in this scope
-  358 |     HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2);
-      |                        ^~~~~
-../Core/Src/AFMotor.cpp:358:31: error: 'TIM_CHANNEL_2' was not declared in this scope
-  358 |     HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2);
-      |                               ^~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:358:5: error: 'HAL_TIM_PWM_Start' was not declared in this scope
-  358 |     HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2);
-      |     ^~~~~~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:369:31: error: 'TIM_CHANNEL_3' was not declared in this scope
-  369 |     HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_3);
-      |                               ^~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp: In member function 'void AF_DCMotor::run(uint8_t)':
-../Core/Src/AFMotor.cpp:391:20: error: '_BV' was not declared in this scope
-  391 |     latch_state |= _BV(a);
-      |                    ^~~
-../Core/Src/AFMotor.cpp: In constructor 'AF_Stepper::AF_Stepper(uint16_t, uint8_t)':
-../Core/Src/AFMotor.cpp:433:21: error: '_BV' was not declared in this scope
-  433 |     latch_state &= ~_BV(MOTOR1_A) & ~_BV(MOTOR1_B) &
-      |                     ^~~
-../Core/Src/AFMotor.cpp:438:17: error: 'OUTPUT' was not declared in this scope
-  438 |     pinMode(11, OUTPUT);
-      |                 ^~~~~~
-../Core/Src/AFMotor.cpp:438:5: error: 'pinMode' was not declared in this scope
-  438 |     pinMode(11, OUTPUT);
-      |     ^~~~~~~
-../Core/Src/AFMotor.cpp:440:22: error: 'HIGH' was not declared in this scope
-  440 |     digitalWrite(11, HIGH);
-      |                      ^~~~
-../Core/Inc/AFMotor.h:143:22: error: 'HAL_GPIO_WritePin' was not declared in this scope
-  143 | #define digitalWrite HAL_GPIO_WritePin
-      |                      ^~~~~~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:440:5: note: in expansion of macro 'digitalWrite'
-  440 |     digitalWrite(11, HIGH);
-      |     ^~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:444:14: error: 'STEPPER1_PWM_RATE' was not declared in this scope
-  444 |     initPWM1(STEPPER1_PWM_RATE);
-      |              ^~~~~~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:450:21: error: '_BV' was not declared in this scope
-  450 |     latch_state &= ~_BV(MOTOR3_A) & ~_BV(MOTOR3_B) &
-      |                     ^~~
-../Core/Src/AFMotor.cpp:455:16: error: 'OUTPUT' was not declared in this scope
-  455 |     pinMode(5, OUTPUT);
-      |                ^~~~~~
-../Core/Src/AFMotor.cpp:455:5: error: 'pinMode' was not declared in this scope
-  455 |     pinMode(5, OUTPUT);
-      |     ^~~~~~~
-../Core/Src/AFMotor.cpp:457:21: error: 'HIGH' was not declared in this scope
-  457 |     digitalWrite(5, HIGH);
-      |                     ^~~~
-../Core/Inc/AFMotor.h:143:22: error: 'HAL_GPIO_WritePin' was not declared in this scope
-  143 | #define digitalWrite HAL_GPIO_WritePin
-      |                      ^~~~~~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:457:5: note: in expansion of macro 'digitalWrite'
-  457 |     digitalWrite(5, HIGH);
-      |     ^~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:462:14: error: 'STEPPER2_PWM_RATE' was not declared in this scope
-  462 |     initPWM3(STEPPER2_PWM_RATE);
-      |              ^~~~~~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp: In member function 'void AF_Stepper::release()':
-../Core/Src/AFMotor.cpp:476:21: error: '_BV' was not declared in this scope
-  476 |     latch_state &= ~_BV(MOTOR1_A) & ~_BV(MOTOR1_B) &
-      |                     ^~~
-../Core/Src/AFMotor.cpp:480:21: error: '_BV' was not declared in this scope
-  480 |     latch_state &= ~_BV(MOTOR3_A) & ~_BV(MOTOR3_B) &
-      |                     ^~~
-../Core/Src/AFMotor.cpp: In member function 'void AF_Stepper::step(uint16_t, uint8_t, uint8_t)':
-../Core/Src/AFMotor.cpp:494:15: error: 'MICROSTEPS' was not declared in this scope; did you mean 'MICROSTEP'?
-  494 |     uspers /= MICROSTEPS;
-      |               ^~~~~~~~~~
-      |               MICROSTEP
-../Core/Src/AFMotor.cpp:503:5: error: 'delay' was not declared in this scope
-  503 |     delay(uspers/1000); // in ms
-      |     ^~~~~
-../Core/Src/AFMotor.cpp:511:34: error: 'MICROSTEPS' was not declared in this scope; did you mean 'MICROSTEP'?
-  511 |     while ((ret != 0) && (ret != MICROSTEPS)) {
-      |                                  ^~~~~~~~~~
-      |                                  MICROSTEP
-../Core/Src/AFMotor.cpp:513:7: error: 'delay' was not declared in this scope
-  513 |       delay(uspers/1000); // in ms
-      |       ^~~~~
-../Core/Src/AFMotor.cpp: In member function 'uint8_t AF_Stepper::onestep(uint8_t, uint8_t)':
-../Core/Src/AFMotor.cpp:530:9: error: '_BV' was not declared in this scope
-  530 |     a = _BV(MOTOR1_A);
-      |         ^~~
-../Core/Src/AFMotor.cpp:535:9: error: '_BV' was not declared in this scope
-  535 |     a = _BV(MOTOR3_A);
-      |         ^~~
-../Core/Src/AFMotor.cpp:545:23: error: 'MICROSTEPS' was not declared in this scope; did you mean 'MICROSTEP'?
-  545 |     if ((currentstep/(MICROSTEPS/2)) % 2) { // we're at an odd step, weird
-      |                       ^~~~~~~~~~
-      |                       MICROSTEP
-../Core/Src/AFMotor.cpp:561:25: error: 'MICROSTEPS' was not declared in this scope; did you mean 'MICROSTEP'?
-  561 |     if (! (currentstep/(MICROSTEPS/2) % 2)) { // we're at an even step, weird
-      |                         ^~~~~~~~~~
-      |                         MICROSTEP
-../Core/Src/AFMotor.cpp:576:23: error: 'MICROSTEPS' was not declared in this scope; did you mean 'MICROSTEP'?
-  576 |        currentstep += MICROSTEPS/2;
-      |                       ^~~~~~~~~~
-      |                       MICROSTEP
-../Core/Src/AFMotor.cpp:578:23: error: 'MICROSTEPS' was not declared in this scope; did you mean 'MICROSTEP'?
-  578 |        currentstep -= MICROSTEPS/2;
-      |                       ^~~~~~~~~~
-      |                       MICROSTEP
-../Core/Src/AFMotor.cpp:590:20: error: 'MICROSTEPS' was not declared in this scope; did you mean 'MICROSTEP'?
-  590 |     currentstep += MICROSTEPS*4;
-      |                    ^~~~~~~~~~
-      |                    MICROSTEP
-../Core/Src/AFMotor.cpp:595:14: error: 'microstepcurve' was not declared in this scope
-  595 |       ocra = microstepcurve[MICROSTEPS - currentstep];
-      |              ^~~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:598:14: error: 'microstepcurve' was not declared in this scope
-  598 |       ocra = microstepcurve[currentstep - MICROSTEPS];
-      |              ^~~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:601:14: error: 'microstepcurve' was not declared in this scope
-  601 |       ocra = microstepcurve[MICROSTEPS*3 - currentstep];
-      |              ^~~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:604:14: error: 'microstepcurve' was not declared in this scope
-  604 |       ocra = microstepcurve[currentstep - MICROSTEPS*3];
-      |              ^~~~~~~~~~~~~~
-../Core/Src/AFMotor.cpp:609:18: error: 'MICROSTEPS' was not declared in this scope; did you mean 'MICROSTEP'?
-  609 |   currentstep += MICROSTEPS*4;
-      |                  ^~~~~~~~~~
-      |                  MICROSTEP
-make: *** [Core/Src/subdir.mk:43: Core/Src/AFMotor.o] Error 1
+arm-none-eabi-gcc "../Core/Src/stm32f3xx_hal_msp.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f3xx_hal_msp.d" -MT"Core/Src/stm32f3xx_hal_msp.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32f3xx_hal_msp.o"
+arm-none-eabi-gcc "../Core/Src/stm32f3xx_it.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f3xx_it.d" -MT"Core/Src/stm32f3xx_it.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32f3xx_it.o"
+arm-none-eabi-gcc "../Core/Src/sysmem.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/sysmem.d" -MT"Core/Src/sysmem.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/sysmem.o"
+arm-none-eabi-gcc "../Core/Src/system_stm32f3xx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F302x8 -c -I../Core/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc -I../Drivers/STM32F3xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F3xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/system_stm32f3xx.d" -MT"Core/Src/system_stm32f3xx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/system_stm32f3xx.o"
+arm-none-eabi-g++ -o "v1.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/vlad/STM32CubeIDE/workspace_new1/v1/STM32F302R8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="v1.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-closer.o): in function `_close_r':
+(.text._close_r+0xc): warning: _close is not implemented and will always fail
+/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-closer.o): note: the message above does not take linker garbage collection into account
+/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-fstatr.o): in function `_fstat_r':
+(.text._fstat_r+0xe): warning: _fstat is not implemented and will always fail
+/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-fstatr.o): note: the message above does not take linker garbage collection into account
+/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-signalr.o): in function `_getpid_r':
+(.text._getpid_r+0x0): warning: _getpid is not implemented and will always fail
+/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account
+/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-isattyr.o): in function `_isatty_r':
+(.text._isatty_r+0xc): warning: _isatty is not implemented and will always fail
+/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-isattyr.o): note: the message above does not take linker garbage collection into account
+/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-signalr.o): in function `_kill_r':
+(.text._kill_r+0xe): warning: _kill is not implemented and will always fail
+/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account
+/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-lseekr.o): note: the message above does not take linker garbage collection into account
+/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-readr.o): in function `_read_r':
+(.text._read_r+0x10): warning: _read is not implemented and will always fail
+/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-readr.o): note: the message above does not take linker garbage collection into account
+/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-writer.o): in function `_write_r':
+(.text._write_r+0x10): warning: _write is not implemented and will always fail
+/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-writer.o): note: the message above does not take linker garbage collection into account
+Finished building target: v1.elf
+ 
+arm-none-eabi-size  v1.elf 
+   text	   data	    bss	    dec	    hex	filename
+  23272	    104	   2304	  25680	   6450	v1.elf
+Finished building: default.size.stdout
+ 
+arm-none-eabi-objdump -h -S v1.elf  > "v1.list"
+Finished building: v1.list
+ 

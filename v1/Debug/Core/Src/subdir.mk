@@ -9,7 +9,6 @@ C_SRCS += \
 ../Core/Src/AFMotor.cpp \
 ../Core/Src/stm32f3xx_hal_msp.c \
 ../Core/Src/stm32f3xx_it.c \
-../Core/Src/syscalls.c \
 ../Core/Src/sysmem.c \
 ../Core/Src/system_stm32f3xx.c 
 
@@ -20,7 +19,6 @@ OBJS += \
 ./Core/Src/AFMotor.o \
 ./Core/Src/stm32f3xx_hal_msp.o \
 ./Core/Src/stm32f3xx_it.o \
-./Core/Src/syscalls.o \
 ./Core/Src/sysmem.o \
 ./Core/Src/system_stm32f3xx.o 
 
@@ -29,7 +27,6 @@ C_DEPS += \
 ./Core/Src/AFMotor.d \
 ./Core/Src/stm32f3xx_hal_msp.d \
 ./Core/Src/stm32f3xx_it.d \
-./Core/Src/syscalls.d \
 ./Core/Src/sysmem.d \
 ./Core/Src/system_stm32f3xx.d 
 
