@@ -1,0 +1,15 @@
+2026-05-09 23:46:01,782 [INFO] Activator:176 - 
+
+
+2026-05-09 23:46:01,789 [INFO] Activator:177 - !SESSION log4j initialized
+2026-05-09 23:46:08,755 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 
+2026-05-09 23:52:17,705 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-05-09 23:52:17,706 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-05-09 23:52:17,707 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-05-09 23:52:17,708 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-05-09 23:52:17,708 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-05-09 23:52:17,724 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-05-09 23:52:17,724 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-05-09 23:52:17,725 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-05-09 23:52:17,725 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-05-09 23:52:17,725 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused

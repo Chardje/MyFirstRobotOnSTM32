@@ -73,6 +73,10 @@ void Error_Handler(void);
 #define LD2_GPIO_Port GPIOB
 #define SR_LATCH_Pin GPIO_PIN_14
 #define SR_LATCH_GPIO_Port GPIOB
+#define GPIO_ECHO_Pin GPIO_PIN_7
+#define GPIO_ECHO_GPIO_Port GPIOC
+#define GPIO_TRIG_Pin GPIO_PIN_8
+#define GPIO_TRIG_GPIO_Port GPIOC
 #define SR_ENABLE_Pin GPIO_PIN_8
 #define SR_ENABLE_GPIO_Port GPIOA
 #define SR_DATA_Pin GPIO_PIN_9

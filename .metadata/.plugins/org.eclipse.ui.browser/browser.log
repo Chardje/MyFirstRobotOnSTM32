@@ -1,0 +1,7 @@
+
+Apr 26, 2026 14:22:40.34 NEW SESSION
+Apr 26, 2026 14:22:40.35 Error: Failed to open Wayland display, fallback to X11. WAYLAND_DISPLAY='wayland-1' DISPLAY=':1'
+Apr 26, 2026 14:23:56.92 Error: Failed to open Wayland display, fallback to X11. WAYLAND_DISPLAY='wayland-1' DISPLAY=':1'
+
+Apr 26, 2026 14:35:43.71 NEW SESSION
+Apr 26, 2026 14:35:43.72 Error: Failed to open Wayland display, fallback to X11. WAYLAND_DISPLAY='wayland-1' DISPLAY=':1'

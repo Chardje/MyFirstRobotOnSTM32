@@ -1,0 +1,25 @@
+2026-04-30 10:31:31,085 [INFO] Activator:176 - 
+
+
+2026-04-30 10:31:31,089 [INFO] Activator:177 - !SESSION log4j initialized
+2026-04-30 10:31:35,408 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 
+2026-04-30 12:14:17,804 [INFO] Activator:176 - 
+
+
+2026-04-30 12:14:17,807 [INFO] Activator:177 - !SESSION log4j initialized
+2026-04-30 12:14:22,626 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 
+2026-04-30 16:02:13,486 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-04-30 16:02:13,486 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-04-30 16:02:13,487 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-04-30 16:02:13,487 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-04-30 16:02:13,488 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-04-30 20:36:39,580 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-04-30 20:36:39,581 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-04-30 20:36:39,582 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-04-30 20:36:39,583 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-04-30 20:36:39,583 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-04-30 20:36:39,600 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-04-30 20:36:39,600 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-04-30 20:36:39,601 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-04-30 20:36:39,602 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused
+2026-04-30 20:36:39,602 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.ConnectException: Connection refused

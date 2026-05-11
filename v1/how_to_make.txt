@@ -6,3 +6,5 @@ steam-run make clean all > output.txt 2>&1
  
 arm-none-eabi-objcopy -O binary v1.elf v1.bin
 sudo st-flash write v1.bin 0x08000000
+
+screen /dev/ttyACM0 115200

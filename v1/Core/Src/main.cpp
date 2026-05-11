@@ -42,7 +42,6 @@
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
-SPI_HandleTypeDef hspi3;
 
 TIM_HandleTypeDef htim2;
 TIM_HandleTypeDef htim6;
@@ -60,17 +59,54 @@ static void MX_GPIO_Init(void);
 static void MX_USART2_UART_Init(void);
 static void MX_TIM2_Init(void);
 static void MX_TIM6_Init(void);
-static void MX_SPI3_Init(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-int _write(int file, char *ptr, int len)
-{
+extern "C" int _write(int file, char *ptr, int len) {
     HAL_UART_Transmit(&huart2, (uint8_t*)ptr, len, HAL_MAX_DELAY);
     return len;
+}
+void DWT_Init(void) {
+    CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
+    DWT->CYCCNT = 0;
+    DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+}
+
+// Затримка в мікросекундах
+void delay_us(uint32_t us) {
+    uint32_t start = DWT->CYCCNT;
+    uint32_t ticks = us * (SystemCoreClock / 1000000);
+    while ((DWT->CYCCNT - start) < ticks);
+}
+
+// Вимірювання відстані в сантиметрах
+float HC_SR04_Read(void) {
+    uint32_t start, duration;
+
+    // Надсилаємо TRIG імпульс 10 мкс
+    HAL_GPIO_WritePin(GPIO_TRIG_GPIO_Port, GPIO_TRIG_Pin, GPIO_PIN_SET);
+    delay_us(10);
+    HAL_GPIO_WritePin(GPIO_TRIG_GPIO_Port, GPIO_TRIG_Pin, GPIO_PIN_RESET);
+
+    // Чекаємо початку ECHO (HIGH)
+    start = DWT->CYCCNT;
+    while (HAL_GPIO_ReadPin(GPIO_ECHO_GPIO_Port, GPIO_ECHO_Pin) == GPIO_PIN_RESET) {
+        if ((DWT->CYCCNT - start) > 30000 * (SystemCoreClock / 1000000))
+            return -1; // таймаут — датчик не відповідає
+    }
+
+    // Міряємо тривалість HIGH
+    start = DWT->CYCCNT;
+    while (HAL_GPIO_ReadPin(GPIO_ECHO_GPIO_Port, GPIO_ECHO_Pin) == GPIO_PIN_SET) {
+        if ((DWT->CYCCNT - start) > 30000 * (SystemCoreClock / 1000000))
+            return -1; // таймаут — об'єкт занадто далеко
+    }
+
+    duration = (DWT->CYCCNT - start) / (SystemCoreClock / 1000000); // мкс
+    return duration / 58.3f; // відстань у сантиметрах
 }
 /* USER CODE END 0 */
 
@@ -104,67 +140,36 @@ extern "C" int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
-  MX_USART2_UART_Init();
-  MX_TIM2_Init();
-  MX_TIM6_Init();
-  MX_SPI3_Init();
+   MX_USART2_UART_Init();
+   MX_TIM2_Init();
+   MX_TIM6_Init();
   /* USER CODE BEGIN 2 */
-
+   HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_3);
+   HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2);
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  int speed = 0;
-  int step = 1;
+   DWT_Init();
   printf("Hello STM32 debug!\r\n");
   HAL_GPIO_WritePin(SR_ENABLE_GPIO_Port, SR_ENABLE_Pin, GPIO_PIN_RESET);
+  motor4.run(FORWARD);
   while (1)
   {
-	  // Turn on motor
-	    motor4.run(FORWARD);
-	    motor2.run(BACKWARD);
-	    HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
-	    // Accelerate from zero to maximum speed
-	    for (int i = 0; i < 255; i++) {
-	      motor4.setSpeed(i);
-	      motor2.setSpeed(i/2);
-	      HAL_Delay(10);
-	    }
-	    //HAL_GPIO_TogglePin(SR_ENABLE_GPIO_Port, SR_ENABLE_Pin);
-	    // Decelerate from maximum speed to zero
-	    for (int i = 255; i != 0; i--) {
-	      motor4.setSpeed(i);
-	      motor2.setSpeed(127+(255-i)/2);
-	      HAL_Delay(10);
-	    }
-	    HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
-	    // Now turn off motor
-	    motor4.run(RELEASE);
-	    HAL_Delay(500);
 
-	    // Now change motor direction
-	    motor4.run(BACKWARD);
-	    //HAL_GPIO_TogglePin(SR_ENABLE_GPIO_Port, SR_ENABLE_Pin);
-	    // Accelerate from zero to maximum speed
-	    for (int i = 0; i < 255; i++) {
-	      motor4.setSpeed(i);
-	      motor2.setSpeed((255-i)/2);
-	      HAL_Delay(10);
-	    }
-	    HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
-	    // Decelerate from maximum speed to zero
-	    for (int i = 255; i != 0; i--) {
-	      motor4.setSpeed(i);
-	      motor2.setSpeed(i/2);
-	      HAL_Delay(10);
-	    }
+	  float distance = HC_SR04_Read();
+	  HAL_Delay(100);
 
-	    // Now turn off motor
-	    HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
-	    motor4.run(RELEASE);
-	    motor2.run(RELEASE);
-	    HAL_Delay(500);
-	    //HAL_GPIO_TogglePin(SR_ENABLE_GPIO_Port, SR_ENABLE_Pin);
+	  // Обмежуємо відстань від 0 до 50 см
+	  if (distance < 0) distance = 0;
+	  if (distance > 400) distance =400;
+
+	  // Перетворюємо відстань в швидкість (0-255)
+	  uint8_t speed = (uint8_t)(distance * 255.0f / 400.0f);
+	  printf("Hello Nucleo! speed=%d\r\n", speed);
+
+	  motor4.setSpeed(speed);
+
 
     /* USER CODE END WHILE */
 
@@ -209,46 +214,6 @@ void SystemClock_Config(void)
   {
     Error_Handler();
   }
-}
-
-/**
-  * @brief SPI3 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_SPI3_Init(void)
-{
-
-  /* USER CODE BEGIN SPI3_Init 0 */
-
-  /* USER CODE END SPI3_Init 0 */
-
-  /* USER CODE BEGIN SPI3_Init 1 */
-
-  /* USER CODE END SPI3_Init 1 */
-  /* SPI3 parameter configuration*/
-  hspi3.Instance = SPI3;
-  hspi3.Init.Mode = SPI_MODE_MASTER;
-  hspi3.Init.Direction = SPI_DIRECTION_2LINES;
-  hspi3.Init.DataSize = SPI_DATASIZE_8BIT;
-  hspi3.Init.CLKPolarity = SPI_POLARITY_LOW;
-  hspi3.Init.CLKPhase = SPI_PHASE_1EDGE;
-  hspi3.Init.NSS = SPI_NSS_SOFT;
-  hspi3.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_2;
-  hspi3.Init.FirstBit = SPI_FIRSTBIT_MSB;
-  hspi3.Init.TIMode = SPI_TIMODE_DISABLE;
-  hspi3.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
-  hspi3.Init.CRCPolynomial = 7;
-  hspi3.Init.CRCLength = SPI_CRC_LENGTH_DATASIZE;
-  hspi3.Init.NSSPMode = SPI_NSS_PULSE_ENABLE;
-  if (HAL_SPI_Init(&hspi3) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  /* USER CODE BEGIN SPI3_Init 2 */
-
-  /* USER CODE END SPI3_Init 2 */
-
 }
 
 /**
@@ -399,6 +364,9 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(GPIOB, LD2_Pin|SR_LATCH_Pin|SR_CLOCK_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIO_TRIG_GPIO_Port, GPIO_TRIG_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOA, SR_ENABLE_Pin|SR_DATA_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin : B1_Pin */
@@ -421,6 +389,19 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : GPIO_ECHO_Pin */
+  GPIO_InitStruct.Pin = GPIO_ECHO_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(GPIO_ECHO_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : GPIO_TRIG_Pin */
+  GPIO_InitStruct.Pin = GPIO_TRIG_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIO_TRIG_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pins : SR_ENABLE_Pin SR_DATA_Pin */
   GPIO_InitStruct.Pin = SR_ENABLE_Pin|SR_DATA_Pin;

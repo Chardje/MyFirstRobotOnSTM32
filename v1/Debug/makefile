@@ -61,7 +61,7 @@ main-build: v1.elf secondary-outputs
 
 # Tool invocations
 v1.elf v1.map: $(OBJS) $(USER_OBJS) /home/vlad/STM32CubeIDE/workspace_new1/v1/STM32F302R8TX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-g++ -o "v1.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"/home/vlad/STM32CubeIDE/workspace_new1/v1/STM32F302R8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="v1.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+	arm-none-eabi-g++ -o "v1.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"/home/vlad/STM32CubeIDE/workspace_new1/v1/STM32F302R8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="v1.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group -u _write
 	@echo 'Finished building target: $@'
 	@echo ' '
 
