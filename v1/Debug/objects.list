@@ -1,5 +1,6 @@
 "./Core/Src/main.o"
 "./Core/Src/AFMotor.o"
+"./Core/Src/esp8266.o"
 "./Core/Src/stm32f3xx_hal_msp.o"
 "./Core/Src/stm32f3xx_it.o"
 "./Core/Src/sysmem.o"

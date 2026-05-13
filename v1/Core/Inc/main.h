@@ -89,6 +89,10 @@ void Error_Handler(void);
 #define TIM2_CH2_GPIO_Port GPIOB
 #define SR_CLOCK_Pin GPIO_PIN_5
 #define SR_CLOCK_GPIO_Port GPIOB
+#define WIFI_RX_Pin GPIO_PIN_8
+#define WIFI_RX_GPIO_Port GPIOB
+#define WIFI_TX_Pin GPIO_PIN_9
+#define WIFI_TX_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 
