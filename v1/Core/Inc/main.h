@@ -61,6 +61,14 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define B1_Pin GPIO_PIN_13
 #define B1_GPIO_Port GPIOC
+#define Encoder2_1_Pin GPIO_PIN_0
+#define Encoder2_1_GPIO_Port GPIOC
+#define Encoder2_2_Pin GPIO_PIN_1
+#define Encoder2_2_GPIO_Port GPIOC
+#define Encoder1_2_Pin GPIO_PIN_0
+#define Encoder1_2_GPIO_Port GPIOA
+#define Encoder1_1_Pin GPIO_PIN_1
+#define Encoder1_1_GPIO_Port GPIOA
 #define USART_TX_Pin GPIO_PIN_2
 #define USART_TX_GPIO_Port GPIOA
 #define USART_RX_Pin GPIO_PIN_3
@@ -73,7 +81,7 @@ void Error_Handler(void);
 #define LD2_GPIO_Port GPIOB
 #define SR_LATCH_Pin GPIO_PIN_14
 #define SR_LATCH_GPIO_Port GPIOB
-#define GPIO_ECHO_Pin GPIO_PIN_7
+#define GPIO_ECHO_Pin GPIO_PIN_6
 #define GPIO_ECHO_GPIO_Port GPIOC
 #define GPIO_TRIG_Pin GPIO_PIN_8
 #define GPIO_TRIG_GPIO_Port GPIOC
@@ -85,15 +93,12 @@ void Error_Handler(void);
 #define TMS_GPIO_Port GPIOA
 #define TCK_Pin GPIO_PIN_14
 #define TCK_GPIO_Port GPIOA
-#define TIM2_CH2_Pin GPIO_PIN_3
-#define TIM2_CH2_GPIO_Port GPIOB
 #define SR_CLOCK_Pin GPIO_PIN_5
 #define SR_CLOCK_GPIO_Port GPIOB
 #define WIFI_RX_Pin GPIO_PIN_8
 #define WIFI_RX_GPIO_Port GPIOB
 #define WIFI_TX_Pin GPIO_PIN_9
 #define WIFI_TX_GPIO_Port GPIOB
-
 /* USER CODE BEGIN Private defines */
 
 /* USER CODE END Private defines */

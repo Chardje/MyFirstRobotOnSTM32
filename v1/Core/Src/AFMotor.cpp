@@ -8,6 +8,7 @@
 
 // htim2 оголошений в main.cpp, тут декларуємо як extern
 extern TIM_HandleTypeDef htim2;
+extern TIM_HandleTypeDef htim17;
 
 static uint8_t latch_state;
 
@@ -54,35 +55,37 @@ static AFMotorController MC;
 
 /******************************************
                PWM функції для STM32
+  Motor1 → TIM17 CH1
   Motor2 → TIM2 CH2
-  Motor4 → TIM2 CH3
+  Motor3 → TIM2 CH3
 ******************************************/
 inline void initPWM1(uint8_t freq) {
-    // Motor1 не має PWM на цьому борді — просто заглушка
+    HAL_TIM_PWM_Start(&htim17, TIM_CHANNEL_1);
 }
 inline void setPWM1(uint8_t s) {
-    // Motor1 без PWM
+        __HAL_TIM_SET_COMPARE(&htim17, TIM_CHANNEL_1, s*65535/255);
+
 }
 
 inline void initPWM2(uint8_t freq) {
-    HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2);
+    //HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2);
 }
 inline void setPWM2(uint8_t s) {
-    __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_2, s);
+    //__HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_2, s*65535/255);
 }
 
 inline void initPWM3(uint8_t freq) {
-    // Motor3 не має PWM на цьому борді — заглушка
+    HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_3);
 }
 inline void setPWM3(uint8_t s) {
-    // Motor3 без PWM
+    __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_3, s*65535/255);
 }
 
 inline void initPWM4(uint8_t freq) {
-    HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_3);
+    // Motor3 не має PWM на цьому борді — заглушка
 }
 inline void setPWM4(uint8_t s) {
-    __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_3, s);
+    // Motor3 без PWM
 }
 
 /******************************************
@@ -96,15 +99,17 @@ AF_DCMotor::AF_DCMotor(uint8_t num, uint8_t freq) {
     case 1:
         latch_state &= ~_BV(MOTOR1_A) & ~_BV(MOTOR1_B);
         MC.latch_tx();
+        initPWM1(freq);
         break;
     case 2:
         latch_state &= ~_BV(MOTOR2_A) & ~_BV(MOTOR2_B);
         MC.latch_tx();
-        initPWM2(freq);
+        //initPWM2(freq);
         break;
     case 3:
         latch_state &= ~_BV(MOTOR3_A) & ~_BV(MOTOR3_B);
         MC.latch_tx();
+        initPWM3(freq);
         break;
     case 4:
         latch_state &= ~_BV(MOTOR4_A) & ~_BV(MOTOR4_B);
