@@ -23,20 +23,32 @@
 /* USER CODE BEGIN Includes */
 #include "motor_control.h"
 #include "esp8266.h"
-#include <cstdlib>
-#include <cstring>
+#include <stdlib.h>
+#include <string.h>
 #include <stdio.h>
 #include "encoder.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
-
+typedef struct {
+    float kp, ki, kd;
+    float integral;
+    float prev_error;
+    float integral_limit;
+} PID_t;
 /* USER CODE END PTD */
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
+#define PID_KP              8.0f
+#define PID_KI              2.5f
+#define PID_KD              0.5f
+#define PID_INTEGRAL_LIM    20000.0f
+#define PID_DT_S            0.010f      // TIM6: 10 мс
 
+#define OBSTACLE_SLOW_CM    15.0f       // починаємо гальмувати
+#define OBSTACLE_STOP_CM     5.0f       // повна зупинка вперед
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -62,8 +74,11 @@ volatile int16_t joy_y = 0; // вперед/назад -256..+255
 static uint32_t ic_start = 0;
 static uint32_t ic_end = 0;
 static uint8_t  ic_state = 0;  // 0=чекаємо фронт, 1=чекаємо спад
-volatile float  distance_cm = 0;
+volatile float  distance_cm = 999.0f;
 
+static PID_t pid1;
+static PID_t pid2;
+volatile uint8_t pid_tick = 0;  // встановлюється в TIM6 ISR кожні 10 мс
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -79,6 +94,9 @@ static void MX_TIM17_Init(void);
 static void MX_USART1_UART_Init(void);
 static void MX_USART2_UART_Init(void);
 /* USER CODE BEGIN PFP */
+static void  PID_Init(PID_t *pid, float kp, float ki, float kd, float ilim);
+static float PID_Update(PID_t *pid, float setpoint, float measured, float dt);
+static void  Robot_PID_Run(void);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -89,18 +107,99 @@ void DWT_Init(void) {
   DWT->CYCCNT = 0;
   DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
 }
+static void MX_DMA_Init(void) {
+    __HAL_RCC_DMA1_CLK_ENABLE();
+    HAL_NVIC_SetPriority(DMA1_Channel5_IRQn, 0, 0);
+    HAL_NVIC_EnableIRQ(DMA1_Channel5_IRQn);
+}
+
+/* ── PID ────────────────────────────────────────────────────────────────── */
+static void PID_Init(PID_t *pid, float kp, float ki, float kd, float ilim)
+{
+    pid->kp             = kp;
+    pid->ki             = ki;
+    pid->kd             = kd;
+    pid->integral       = 0.0f;
+    pid->prev_error     = 0.0f;
+    pid->integral_limit = ilim;
+}
+
+static float PID_Update(PID_t *pid, float setpoint, float measured, float dt)
+{
+    float error = setpoint - measured;
+
+    pid->integral += error * dt;
+    if (pid->integral >  pid->integral_limit) pid->integral =  pid->integral_limit;
+    if (pid->integral < -pid->integral_limit) pid->integral = -pid->integral_limit;
+
+    float derivative = (error - pid->prev_error) / dt;
+    pid->prev_error  = error;
+
+    return pid->kp * error + pid->ki * pid->integral + pid->kd * derivative;
+}
+
+/* ── Головна функція PID — викликається кожні 10 мс ─────────────────────── */
+static void Robot_PID_Run(void)
+{
+    int16_t lx = joy_x;
+    int16_t ly = joy_y;
+
+    // Setpoint у RPM для кожного мотора (диференційне керування гусеницями)
+    // ENCODER_CPR=334, MAX_TARGET ≈ 120 RPM — підбирати під мотор
+    float max_rpm = 120.0f;
+    float sp1 = ((float)(ly + lx) / 255.0f) * max_rpm;  // лівий мотор
+    float sp2 = ((float)(ly - lx) / 255.0f) * max_rpm;  // правий мотор
+
+    float max_sp = sp1 > sp2 ? sp1 : sp2;
+    if (max_sp < 0) max_sp = -max_sp;  // беремо abs
+    float abs_sp2 = sp2 < 0 ? -sp2 : sp2;
+    if (abs_sp2 > max_sp) max_sp = abs_sp2;
+
+    if (max_sp > max_rpm) {
+        float norm = max_rpm / max_sp;
+        sp1 *= norm;
+        sp2 *= norm;
+    }
+    // Захист від перешкод: гальмуємо тільки якщо їдемо ВПЕРЕД
+    if (ly > 0) {
+        float scale = 1.0f;
+        float d = distance_cm;
+        if (d <= OBSTACLE_STOP_CM) {
+            scale = 0.0f;
+        } else if (d < OBSTACLE_SLOW_CM) {
+            scale = (d - OBSTACLE_STOP_CM) / (OBSTACLE_SLOW_CM - OBSTACLE_STOP_CM);
+        }
+        sp1 *= scale;
+        sp2 *= scale;
+    }
+    // Якщо ly <= 0 (назад або стоп) — масштаб не чіпаємо, від'їхати завжди можна
+
+    // Поточна швидкість з енкодерів (RPM, знакова)
+    float rpm1 = Encoder1_GetRPM();
+    float rpm2 = Encoder2_GetRPM();
+
+    // PID → знаковий PWM
+    float out1 = PID_Update(&pid1, sp1, rpm1, PID_DT_S);
+    float out2 = PID_Update(&pid2, sp2, rpm2, PID_DT_S);
+
+    // Обмежуємо до діапазону мотора і передаємо
+    if (out1 >  MOTOR_PWM_MAX) out1 =  MOTOR_PWM_MAX;
+    if (out1 < -MOTOR_PWM_MAX) out1 = -MOTOR_PWM_MAX;
+    if (out2 >  MOTOR_PWM_MAX) out2 =  MOTOR_PWM_MAX;
+    if (out2 < -MOTOR_PWM_MAX) out2 = -MOTOR_PWM_MAX;
+
+    Motor1_Set((int32_t)out1);
+    Motor2_Set((int32_t)out2);
+}
 
 void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef *htim) {
     if (htim->Instance == TIM16) {
         if (ic_state == 0) {
-            // Зловили фронт (RISING) — запам'ятовуємо час
             ic_start = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_1);
             ic_state = 1;
-            // Перемикаємо на спад
             __HAL_TIM_SET_CAPTUREPOLARITY(htim, TIM_CHANNEL_1,
                                           TIM_INPUTCHANNELPOLARITY_FALLING);
         } else {
-            // Зловили спад (FALLING) — рахуємо тривалість
             ic_end = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_1);
             ic_state = 0;
 
@@ -108,7 +207,7 @@ void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef *htim) {
             if (ic_end >= ic_start)
                 duration = ic_end - ic_start;
             else
-                duration = (65535 - ic_start) + ic_end; // переповнення
+                duration = (9999 - ic_start) + ic_end; // переповнення
 
             // TIM16: Prescaler=63, тактування 64MHz → 1 тік = 1 мкс
             distance_cm = duration / 58.3f;
@@ -142,6 +241,8 @@ void ESP_GET(void) {
   if (strstr((char *)esp_buf, "GET /stop") != NULL) {
     joy_x = 0;
     joy_y = 0;
+    pid1.integral = 0.0f; pid1.prev_error = 0.0f;
+    pid2.integral = 0.0f; pid2.prev_error = 0.0f;
     char cmd[32];
     sprintf(cmd, "AT+CIPSEND=%c,%d\r\n", conn_id, (int)(strlen(headers) + 2));
     ESP_SendCommand(cmd);
@@ -215,7 +316,8 @@ void ESP_GET(void) {
 }
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
     if (htim->Instance == TIM6) {
-        Encoder_Update();  
+        Encoder_Update();
+        pid_tick = 1;  // сигнал головному циклу
     }
 }
 /* USER CODE END 0 */
@@ -263,9 +365,9 @@ int main(void)
   HAL_TIM_Base_Start_IT(&htim6);
   Encoder_Init(&htim1, &htim2);
 
-  // Енкодери
-  HAL_TIM_Encoder_Start(&htim1, TIM_CHANNEL_ALL); // ENCODER1 (PC0/PC1)
-  HAL_TIM_Encoder_Start(&htim2, TIM_CHANNEL_ALL); // ENCODER2 (PA0/PA1)
+  PID_Init(&pid1, PID_KP, PID_KI, PID_KD, PID_INTEGRAL_LIM);
+  PID_Init(&pid2, PID_KP, PID_KI, PID_KD, PID_INTEGRAL_LIM);
+
 
   // PWM для моторів (TIM15 CH1 і CH2)
   HAL_TIM_PWM_Start(&htim15, TIM_CHANNEL_1); // PWM1 → PB14
@@ -322,6 +424,12 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    ESP_GET();
+
+    if (pid_tick) {
+      pid_tick = 0;
+      Robot_PID_Run();
+    }
   }
   /* USER CODE END 3 */
 }
@@ -401,7 +509,7 @@ static void MX_TIM1_Init(void)
   htim1.Init.Period = 65535;
   htim1.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim1.Init.RepetitionCounter = 0;
-  htim1.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  htim1.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_ENABLE;
   sConfig.EncoderMode = TIM_ENCODERMODE_TI1;
   sConfig.IC1Polarity = TIM_ICPOLARITY_RISING;
   sConfig.IC1Selection = TIM_ICSELECTION_DIRECTTI;
@@ -451,7 +559,7 @@ static void MX_TIM2_Init(void)
   htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
   htim2.Init.Period = 4294967295;
   htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
-  htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_ENABLE;
   sConfig.EncoderMode = TIM_ENCODERMODE_TI1;
   sConfig.IC1Polarity = TIM_ICPOLARITY_RISING;
   sConfig.IC1Selection = TIM_ICSELECTION_DIRECTTI;

@@ -59,6 +59,7 @@ extern TIM_HandleTypeDef htim1;
 extern TIM_HandleTypeDef htim16;
 extern DMA_HandleTypeDef hdma_usart1_rx;
 /* USER CODE BEGIN EV */
+extern UART_HandleTypeDef huart1;
 extern TIM_HandleTypeDef htim6;
 /* USER CODE END EV */
 
@@ -232,5 +233,9 @@ void TIM1_UP_TIM16_IRQHandler(void)
 /* USER CODE BEGIN 1 */
 void TIM6_DAC_IRQHandler(void) {
     HAL_TIM_IRQHandler(&htim6);
+}
+
+void USART1_IRQHandler(void) {
+    HAL_UART_IRQHandler(&huart1);
 }
 /* USER CODE END 1 */
