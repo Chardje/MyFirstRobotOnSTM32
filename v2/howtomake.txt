@@ -1,0 +1,14 @@
+cd ~/STM32CubeIDE/workspace_new1/v2
+
+export NIXPKGS_ALLOW_UNFREE=1
+nix-shell -p steam-run
+export PATH="/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin:$PATH"
+steam-run make clean all 2>&1 | tee output.txt
+steam-run arm-none-eabi-objcopy -O binary Debug/v2.elf Debug/v2.bin
+sudo st-flash write Debug/v2.bin 0x08000000
+
+exit
+
+# прошивка
+
+sudo screen /dev/ttyACM* 115200

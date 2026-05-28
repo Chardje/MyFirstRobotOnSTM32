@@ -22,6 +22,7 @@
 #include "stm32f3xx_it.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "esp8266.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -207,7 +208,7 @@ void SysTick_Handler(void)
 void DMA1_Channel5_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA1_Channel5_IRQn 0 */
-
+  printf("[DMA1_CH5_IRQ]\r\n");  
   /* USER CODE END DMA1_Channel5_IRQn 0 */
   HAL_DMA_IRQHandler(&hdma_usart1_rx);
   /* USER CODE BEGIN DMA1_Channel5_IRQn 1 */
@@ -236,6 +237,7 @@ void TIM6_DAC_IRQHandler(void) {
 }
 
 void USART1_IRQHandler(void) {
+    printf("[USART1_IRQ]\r\n");  
     HAL_UART_IRQHandler(&huart1);
 }
 /* USER CODE END 1 */

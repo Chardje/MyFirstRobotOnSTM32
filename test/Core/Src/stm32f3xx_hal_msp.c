@@ -358,10 +358,9 @@ void HAL_UART_MspInit(UART_HandleTypeDef* huart)
     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
     /* USER CODE BEGIN USART2_MspInit 1 */
-
     /* USER CODE END USART2_MspInit 1 */
   }
-  else if(huart->Instance==USART3)
+  else if(huart->Instance==USART1)
   {
     /* USER CODE BEGIN USART3_MspInit 0 */
 
@@ -371,8 +370,8 @@ void HAL_UART_MspInit(UART_HandleTypeDef* huart)
 
     __HAL_RCC_GPIOB_CLK_ENABLE();
     /**USART3 GPIO Configuration
-    PB8     ------> USART3_RX
-    PB9     ------> USART3_TX
+    PB8     ------> USART1_RX
+    PB9     ------> USART1_TX
     */
     GPIO_InitStruct.Pin = WIFI_RX_Pin|WIFI_TX_Pin;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;

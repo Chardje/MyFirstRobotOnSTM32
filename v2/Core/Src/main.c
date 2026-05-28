@@ -101,16 +101,15 @@ static void  Robot_PID_Run(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+int _write(int file, char *ptr, int len) {
+  HAL_UART_Transmit(&huart2, (uint8_t *)ptr, len, HAL_MAX_DELAY);
+  return len;
+}
 
 void DWT_Init(void) {
   CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
   DWT->CYCCNT = 0;
   DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
-}
-static void MX_DMA_Init(void) {
-    __HAL_RCC_DMA1_CLK_ENABLE();
-    HAL_NVIC_SetPriority(DMA1_Channel5_IRQn, 0, 0);
-    HAL_NVIC_EnableIRQ(DMA1_Channel5_IRQn);
 }
 
 /* ── PID ────────────────────────────────────────────────────────────────── */
@@ -218,7 +217,6 @@ void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef *htim) {
         }
     }
 }
-
 void ESP_GET(void) {
   const char *headers = "HTTP/1.1 200 OK\r\n"
                         "Content-Type: text/plain\r\n"
@@ -241,8 +239,6 @@ void ESP_GET(void) {
   if (strstr((char *)esp_buf, "GET /stop") != NULL) {
     joy_x = 0;
     joy_y = 0;
-    pid1.integral = 0.0f; pid1.prev_error = 0.0f;
-    pid2.integral = 0.0f; pid2.prev_error = 0.0f;
     char cmd[32];
     sprintf(cmd, "AT+CIPSEND=%c,%d\r\n", conn_id, (int)(strlen(headers) + 2));
     ESP_SendCommand(cmd);
@@ -383,10 +379,16 @@ int main(void)
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   DWT_Init();
+  ESP_Init(&huart1);
+  HAL_Delay(1000);
 
-  // printf("Hello STM32 debug!\r\n");
-
+  printf("\r\n=== LOOPBACK TEST ===\r\n");
+  printf("Якщо дебаг покаже [RX], то DMA працює!\r\n");
   ESP_SendCommand("AT\r\n");
+  HAL_Delay(500);  // Дати час на відповідь
+  
+  printf("Якщо вище немає [RX] - DMA не приймає!\r\n");
+  printf("=== Стартуємо ініціалізацію ===\r\n\r\n");
   if (ESP_WaitResponse("OK", 3000)) {
     printf("ESP живий!\r\n");
   } else {

@@ -5,19 +5,15 @@
 #include <string.h>
 #include <stdio.h>
 
-#define ESP_BUF_SIZE 512
-#define ESP_TIMEOUT  2000  // мс
+#define ESP_BUF_SIZE  512
+#define ESP_TIMEOUT   2000   // мс за замовчуванням
 
-extern uint8_t esp_buf[ESP_BUF_SIZE];
-extern uint8_t esp_ready;  // прапорець — прийшла відповідь
-#ifdef __cplusplus
+extern uint8_t  esp_buf[ESP_BUF_SIZE];
+extern uint8_t  esp_ready;
+extern uint16_t esp_data_size;
 
-#endif
-void ESP_Init(UART_HandleTypeDef *huart);
-void ESP_SendCommand(const char *cmd);
+void    ESP_Init(UART_HandleTypeDef *huart);
+void    ESP_SendCommand(const char *cmd);
 uint8_t ESP_WaitResponse(const char *expected, uint32_t timeout);
 
-#ifdef __cplusplus
-
-#endif
-#endif
+#endif /* ESP8266_H */
