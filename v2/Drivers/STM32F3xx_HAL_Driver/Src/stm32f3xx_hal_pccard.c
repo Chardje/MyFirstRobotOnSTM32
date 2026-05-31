@@ -18,9 +18,9 @@
   *
   ******************************************************************************
   @verbatim
- ===============================================================================
+ ================
                         ##### How to use this driver #####
- ===============================================================================
+ ================
    [..]
      This driver is a generic layered driver which contains a set of APIs used to
       control PCCARD/compact flash memories. It uses the FMC layer functions
@@ -56,7 +56,7 @@
          and/or implementations, it should be implemented separately.
 
       *** Callback registration ***
-    =============================================
+    =========
     [..]
       The compilation define  USE_HAL_PCCARD_REGISTER_CALLBACKS when set to 1
       allows the user to configure dynamically the driver callbacks.
@@ -142,9 +142,9 @@
   * @brief    Initialization and Configuration functions
   *
   @verbatim
-  ==============================================================================
+  ===============
           ##### PCCARD Initialization and de-initialization functions #####
-  ==============================================================================
+  ===============
   [..]
     This section provides functions allowing to initialize/de-initialize
     the PCCARD memory
@@ -286,9 +286,9 @@ __weak void HAL_PCCARD_MspDeInit(PCCARD_HandleTypeDef *hpccard)
   * @brief    Input Output and memory control functions
   *
   @verbatim
-  ==============================================================================
+  ===============
                     ##### PCCARD Input and Output functions #####
-  ==============================================================================
+  ===============
   [..]
     This section provides functions allowing to use and control the PCCARD memory
 
@@ -833,9 +833,9 @@ HAL_StatusTypeDef HAL_PCCARD_UnRegisterCallback(PCCARD_HandleTypeDef *hpccard, H
   *  @brief   Peripheral State functions
   *
 @verbatim
-  ==============================================================================
+  ===============
                       ##### PCCARD State functions #####
-  ==============================================================================
+  ===============
   [..]
     This subsection permits to get in run-time the status of the PCCARD controller
     and the data flow.

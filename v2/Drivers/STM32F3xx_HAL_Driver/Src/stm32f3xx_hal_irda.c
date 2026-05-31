@@ -23,9 +23,9 @@
   *
   ******************************************************************************
   @verbatim
-  ==============================================================================
+  ===============
                         ##### How to use this driver #####
-  ==============================================================================
+  ===============
   [..]
     The IRDA HAL driver can be used as follows:
 
@@ -68,13 +68,13 @@
     (#) Three operation modes are available within this driver :
 
      *** Polling mode IO operation ***
-     =================================
+     ======
      [..]
        (+) Send an amount of data in blocking mode using HAL_IRDA_Transmit()
        (+) Receive an amount of data in blocking mode using HAL_IRDA_Receive()
 
      *** Interrupt mode IO operation ***
-     ===================================
+     ========
      [..]
        (+) Send an amount of data in non-blocking mode using HAL_IRDA_Transmit_IT()
        (+) At transmission end of transfer HAL_IRDA_TxCpltCallback() is executed and user can
@@ -86,7 +86,7 @@
             add his own code by customization of function pointer HAL_IRDA_ErrorCallback()
 
      *** DMA mode IO operation ***
-     ==============================
+     ===
      [..]
        (+) Send an amount of data in non-blocking mode (DMA) using HAL_IRDA_Transmit_DMA()
        (+) At transmission half of transfer HAL_IRDA_TxHalfCpltCallback() is executed and user can
@@ -102,7 +102,7 @@
             add his own code by customization of function pointer HAL_IRDA_ErrorCallback()
 
      *** IRDA HAL driver macros list ***
-     ====================================
+     =========
      [..]
        Below the list of most used macros in IRDA HAL driver.
 
@@ -118,7 +118,7 @@
        (@) You can refer to the IRDA HAL driver header file for more useful macros
 
     ##### Callback registration #####
-    ==================================
+    =======
 
     [..]
     The compilation define USE_HAL_IRDA_REGISTER_CALLBACKS when set to 1
@@ -271,9 +271,9 @@ static void IRDA_Receive_IT(IRDA_HandleTypeDef *hirda);
   *  @brief    Initialization and Configuration functions
   *
 @verbatim
-  ==============================================================================
+  ===============
               ##### Initialization and Configuration functions #####
-  ==============================================================================
+  ===============
   [..]
   This subsection provides a set of functions allowing to initialize the USARTx
   in asynchronous IRDA mode.
@@ -709,9 +709,9 @@ HAL_StatusTypeDef HAL_IRDA_UnRegisterCallback(IRDA_HandleTypeDef *hirda, HAL_IRD
   *  @brief   IRDA Transmit and Receive functions
   *
 @verbatim
- ===============================================================================
+ ================
                          ##### IO operation functions #####
- ===============================================================================
+ ================
   [..]
     This subsection provides a set of functions allowing to manage the IRDA data transfers.
 
@@ -2170,9 +2170,9 @@ __weak void HAL_IRDA_AbortReceiveCpltCallback(IRDA_HandleTypeDef *hirda)
   *  @brief   IRDA State and Errors functions
   *
 @verbatim
-  ==============================================================================
+  ===============
             ##### Peripheral State and Error functions #####
-  ==============================================================================
+  ===============
   [..]
     This subsection provides a set of functions allowing to return the State of IrDA
     communication process and also return Peripheral Errors occurred during communication process

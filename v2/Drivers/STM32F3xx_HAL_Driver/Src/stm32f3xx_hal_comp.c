@@ -21,9 +21,9 @@
   *
   ******************************************************************************
   @verbatim
-================================================================================
+========
           ##### COMP Peripheral features #####
-================================================================================
+========
 
   [..]
       The STM32F3xx device family integrates up to 7 analog comparators COMP1, COMP2...COMP7:
@@ -58,7 +58,7 @@
 
 
             ##### How to use this driver #####
-================================================================================
+========
   [..]
       This driver provides functions to configure and program the Comparators of all STM32F3xx devices.
 
@@ -102,7 +102,7 @@
           Only a MCU reset can reset that protection.
 
     *** Callback registration ***
-    =============================================
+    =========
     [..]
 
      The compilation flag USE_HAL_COMP_REGISTER_CALLBACKS, when set to 1,
@@ -332,9 +332,9 @@
  *  @brief    Initialization and de-initialization functions.
  *
 @verbatim
- ===============================================================================
+ ================
               ##### Initialization and de-initialization functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions to initialize and de-initialize comparators.
 
 @endverbatim
@@ -691,9 +691,9 @@ HAL_StatusTypeDef HAL_COMP_UnRegisterCallback(COMP_HandleTypeDef *hcomp, HAL_COM
  *  @brief   Start-Stop operation functions.
  *
 @verbatim
- ===============================================================================
+ ================
                       ##### Start Stop operation functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions allowing to:
       (+) Start a comparator without interrupt generation.
       (+) Stop a comparator without interrupt generation.
@@ -960,9 +960,9 @@ __weak void HAL_COMP_TriggerCallback(COMP_HandleTypeDef *hcomp)
  *  @brief   Management functions.
  *
 @verbatim
- ===============================================================================
+ ================
                       ##### Peripheral Control functions #####
- ===============================================================================
+ ================
     [..]
     This subsection provides a set of functions allowing to control the comparators.
 
@@ -1058,9 +1058,9 @@ uint32_t HAL_COMP_GetOutputLevel(COMP_HandleTypeDef *hcomp)
  *  @brief   Peripheral State functions.
  *
 @verbatim
- ===============================================================================
+ ================
                       ##### Peripheral State functions #####
- ===============================================================================
+ ================
     [..]
     This subsection permits to get in run-time the status of the peripheral.
 

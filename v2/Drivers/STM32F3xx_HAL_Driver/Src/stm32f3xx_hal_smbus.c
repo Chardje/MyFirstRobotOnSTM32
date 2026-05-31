@@ -22,9 +22,9 @@
   *
   ******************************************************************************
   @verbatim
-  ==============================================================================
+  ===============
                         ##### How to use this driver #####
-  ==============================================================================
+  ===============
     [..]
     The SMBUS HAL driver can be used as follows:
 
@@ -53,7 +53,7 @@
     (#) For SMBUS IO operations, only one mode of operations is available within this driver
 
     *** Interrupt mode IO operation ***
-    ===================================
+    ========
     [..]
       (+) Transmit in master/host SMBUS mode an amount of data in non-blocking mode
           using HAL_SMBUS_Master_Transmit_IT()
@@ -93,7 +93,7 @@
            to check the Error Code using function HAL_SMBUS_GetError()
 
      *** SMBUS HAL driver macros list ***
-     ==================================
+     =======
      [..]
        Below the list of most used macros in SMBUS HAL driver.
 
@@ -105,7 +105,7 @@
       (+) __HAL_SMBUS_DISABLE_IT:  Disable the specified SMBUS interrupt
 
      *** Callback registration ***
-     =============================================
+     =========
     [..]
      The compilation flag USE_HAL_SMBUS_REGISTER_CALLBACKS when set to 1
      allows the user to configure dynamically the driver callbacks.
@@ -244,9 +244,9 @@ static void SMBUS_ConvertOtherXferOptions(SMBUS_HandleTypeDef *hsmbus);
   *  @brief    Initialization and Configuration functions
   *
 @verbatim
- ===============================================================================
+ ================
               ##### Initialization and de-initialization functions #####
- ===============================================================================
+ ================
     [..]  This subsection provides a set of functions allowing to initialize and
           deinitialize the SMBUSx peripheral:
 
@@ -872,9 +872,9 @@ HAL_StatusTypeDef HAL_SMBUS_UnRegisterAddrCallback(SMBUS_HandleTypeDef *hsmbus)
   *  @brief   Data transfers functions
   *
 @verbatim
- ===============================================================================
+ ================
                       ##### IO operation functions #####
- ===============================================================================
+ ================
     [..]
     This subsection provides a set of functions allowing to manage the SMBUS data
     transfers.
@@ -1828,9 +1828,9 @@ __weak void HAL_SMBUS_ErrorCallback(SMBUS_HandleTypeDef *hsmbus)
   *  @brief   Peripheral State and Errors functions
   *
 @verbatim
- ===============================================================================
+ ================
             ##### Peripheral State and Errors functions #####
- ===============================================================================
+ ================
     [..]
     This subsection permits to get in run-time the status of the peripheral
     and the data flow.

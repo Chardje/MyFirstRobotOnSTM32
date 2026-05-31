@@ -62,11 +62,11 @@
   *
 @verbatim
 
- ===============================================================================
+ ================
                  ##### Peripheral Extended control functions #####
- ===============================================================================
+ ================
     *** PVD configuration (present on all other devices than STM32F3x8 devices) ***
-    =========================
+    =======
     [..]
       (+) The PVD is used to monitor the VDD power supply by comparing it to a
           threshold selected by the PVD Level (PLS[2:0] bits in the PWR_CR).
@@ -79,7 +79,7 @@
 
 
     *** Voltage regulator ***
-    =========================
+    =======
     [..]
       (+) The voltage regulator is always enabled after Reset. It works in three different
           modes.
@@ -101,7 +101,7 @@
 
 
     *** SDADC power configuration ***
-    ================================
+    =====
     [..]
       (+) On STM32F373xC/STM32F378xx devices, there are up to 
           3 SDADC instances that can be enabled/disabled.

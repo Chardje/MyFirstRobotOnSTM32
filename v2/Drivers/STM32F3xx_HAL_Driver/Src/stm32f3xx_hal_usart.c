@@ -23,9 +23,9 @@
   *
   ******************************************************************************
   @verbatim
- ===============================================================================
+ ================
                         ##### How to use this driver #####
- ===============================================================================
+ ================
     [..]
       The USART HAL driver can be used as follows:
 
@@ -66,7 +66,7 @@
         HAL_UARTEx_DisableStopMode() in casting the USART handle to UART type UART_HandleTypeDef.
 
     ##### Callback registration #####
-    ==================================
+    =======
 
     [..]
     The compilation define USE_HAL_USART_REGISTER_CALLBACKS when set to 1
@@ -207,9 +207,9 @@ static void USART_RxISR_16BIT(USART_HandleTypeDef *husart);
   * @brief    Initialization and Configuration functions
   *
 @verbatim
- ===============================================================================
+ ================
             ##### Initialization and Configuration functions #####
- ===============================================================================
+ ================
     [..]
     This subsection provides a set of functions allowing to initialize the USART
     in synchronous SPI master mode.
@@ -634,9 +634,9 @@ HAL_StatusTypeDef HAL_USART_UnRegisterCallback(USART_HandleTypeDef *husart, HAL_
   * @brief   USART Transmit and Receive functions
   *
 @verbatim
- ===============================================================================
+ ================
                       ##### IO operation functions #####
- ===============================================================================
+ ================
     [..] This subsection provides a set of functions allowing to manage the USART synchronous SPI
     data transfers.
 
@@ -2286,9 +2286,9 @@ __weak void HAL_USART_AbortCpltCallback(USART_HandleTypeDef *husart)
   *  @brief   USART Peripheral State and Error functions
   *
 @verbatim
-  ==============================================================================
+  ===============
             ##### Peripheral State and Error functions #####
-  ==============================================================================
+  ===============
     [..]
     This subsection provides functions allowing to :
       (+) Return the USART handle state

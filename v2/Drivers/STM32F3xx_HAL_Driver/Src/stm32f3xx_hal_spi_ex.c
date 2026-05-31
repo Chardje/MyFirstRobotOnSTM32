@@ -56,9 +56,9 @@
   *  @brief   Data transfers functions
   *
 @verbatim
-  ==============================================================================
+  ===============
                       ##### IO operation functions #####
- ===============================================================================
+ ================
  [..]
     This subsection provides a set of extended functions to manage the SPI
     data transfers.

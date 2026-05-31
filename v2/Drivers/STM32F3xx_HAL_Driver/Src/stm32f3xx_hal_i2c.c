@@ -21,9 +21,9 @@
   *
   ******************************************************************************
   @verbatim
-  ==============================================================================
+  ===============
                         ##### How to use this driver #####
-  ==============================================================================
+  ===============
     [..]
     The I2C HAL driver can be used as follows:
 
@@ -59,7 +59,7 @@
     (#) For I2C IO and IO MEM operations, three operation modes are available within this driver :
 
     *** Polling mode IO operation ***
-    =================================
+    ======
     [..]
       (+) Transmit in master mode an amount of data in blocking mode using HAL_I2C_Master_Transmit()
       (+) Receive in master mode an amount of data in blocking mode using HAL_I2C_Master_Receive()
@@ -67,14 +67,14 @@
       (+) Receive in slave mode an amount of data in blocking mode using HAL_I2C_Slave_Receive()
 
     *** Polling mode IO MEM operation ***
-    =====================================
+    ==========
     [..]
       (+) Write an amount of data in blocking mode to a specific memory address using HAL_I2C_Mem_Write()
       (+) Read an amount of data in blocking mode from a specific memory address using HAL_I2C_Mem_Read()
 
 
     *** Interrupt mode IO operation ***
-    ===================================
+    ========
     [..]
       (+) Transmit in master mode an amount of data in non-blocking mode using HAL_I2C_Master_Transmit_IT()
       (+) At transmission end of transfer, HAL_I2C_MasterTxCpltCallback() is executed and users can
@@ -98,7 +98,7 @@
 
 
     *** Interrupt mode or DMA mode IO sequential operation ***
-    ==========================================================
+    =============
     [..]
       (@) These interfaces allow to manage a sequential transfer with a repeated start condition
           when a direction change during transfer
@@ -180,7 +180,7 @@
            This action will inform Master to generate a Stop condition to discard the communication.
 
     *** Interrupt mode IO MEM operation ***
-    =======================================
+    ============
     [..]
       (+) Write an amount of data in non-blocking mode with Interrupt to a specific memory address using
           HAL_I2C_Mem_Write_IT()
@@ -194,7 +194,7 @@
            add their own code by customization of function pointer HAL_I2C_ErrorCallback()
 
     *** DMA mode IO operation ***
-    ==============================
+    ===
     [..]
       (+) Transmit in master mode an amount of data in non-blocking mode (DMA) using
           HAL_I2C_Master_Transmit_DMA()
@@ -221,7 +221,7 @@
            This action will inform Master to generate a Stop condition to discard the communication.
 
     *** DMA mode IO MEM operation ***
-    =================================
+    ======
     [..]
       (+) Write an amount of data in non-blocking mode with DMA to a specific memory address using
           HAL_I2C_Mem_Write_DMA()
@@ -236,7 +236,7 @@
 
 
      *** I2C HAL driver macros list ***
-     ==================================
+     =======
      [..]
        Below the list of most used macros in I2C HAL driver.
 
@@ -249,7 +249,7 @@
       (+) __HAL_I2C_DISABLE_IT: Disable the specified I2C interrupt
 
      *** Callback registration ***
-     =============================================
+     =========
     [..]
      The compilation flag USE_HAL_I2C_REGISTER_CALLBACKS when set to 1
      allows the user to configure dynamically the driver callbacks.
@@ -498,9 +498,9 @@ static void I2C_ConvertOtherXferOptions(I2C_HandleTypeDef *hi2c);
   *  @brief    Initialization and Configuration functions
   *
 @verbatim
- ===============================================================================
+ ================
               ##### Initialization and de-initialization functions #####
- ===============================================================================
+ ================
     [..]  This subsection provides a set of functions allowing to initialize and
           deinitialize the I2Cx peripheral:
 
@@ -1036,9 +1036,9 @@ HAL_StatusTypeDef HAL_I2C_UnRegisterAddrCallback(I2C_HandleTypeDef *hi2c)
   *  @brief   Data transfers functions
   *
 @verbatim
- ===============================================================================
+ ================
                       ##### IO operation functions #####
- ===============================================================================
+ ================
     [..]
     This subsection provides a set of functions allowing to manage the I2C data
     transfers.
@@ -4871,9 +4871,9 @@ __weak void HAL_I2C_AbortCpltCallback(I2C_HandleTypeDef *hi2c)
   *  @brief   Peripheral State, Mode and Error functions
   *
 @verbatim
- ===============================================================================
+ ================
             ##### Peripheral State, Mode and Error functions #####
- ===============================================================================
+ ================
     [..]
     This subsection permit to get in run-time the status of the peripheral
     and the data flow.

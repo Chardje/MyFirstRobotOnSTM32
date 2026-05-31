@@ -23,9 +23,9 @@
   *
   ******************************************************************************
   @verbatim
-  ==============================================================================
+  ===============
                ##### RTC and Backup Domain Operating Condition #####
-  ==============================================================================
+  ===============
   [..] The real-time clock (RTC) and the RTC backup registers can be powered
        from the VBAT voltage when the main VDD supply is powered off.
        To retain the content of the RTC backup registers and supply the RTC when
@@ -53,7 +53,7 @@
     (#) PE6 can be used as the RTC_AF3 pin
 
                    ##### Backup Domain Reset #####
-  ==================================================================
+  ============
   [..] The backup domain reset sets all RTC registers and the RCC_BDCR register
        to their reset values.
   [..] A backup domain reset is generated when one of the following events occurs:
@@ -62,7 +62,7 @@
     (#) VDD or VBAT power on, if both supplies have previously been powered off.
 
                    ##### Backup Domain Access #####
-  ==================================================================
+  ============
   [..] After reset, the backup domain (RTC registers and RTC backup data registers)
        is protected against possible unwanted write accesses.
   [..] To enable access to the RTC Domain and RTC registers, proceed as follows:
@@ -72,16 +72,16 @@
     (+) Select the RTC clock source using the __HAL_RCC_RTC_CONFIG() macro.
     (+) Enable RTC Clock using the __HAL_RCC_RTC_ENABLE() macro.
 
-  ==============================================================================
+  ===============
                         ##### How to use this driver #####
-  ==============================================================================
+  ===============
   [..]
     (+) Enable the RTC domain access (see description in the section above).
     (+) Configure the RTC Prescaler (Asynchronous and Synchronous) and RTC hour
         format using the HAL_RTC_Init() function.
 
   *** Time and Date configuration ***
-  ===================================
+  ========
   [..]
     (+) To configure the RTC Calendar (Time and Date) use the HAL_RTC_SetTime()
         and HAL_RTC_SetDate() functions.
@@ -95,7 +95,7 @@
              to memorize whether the time change has been performed or not.
 
   *** Alarm configuration ***
-  ===========================
+  =========
   [..]
     (+) To configure the RTC Alarm use the HAL_RTC_SetAlarm() function.
         You can also configure the RTC Alarm with interrupt mode using the
@@ -103,7 +103,7 @@
     (+) To read the RTC Alarm, use the HAL_RTC_GetAlarm() function.
 
                   ##### RTC and low power modes #####
-  ==================================================================
+  ============
   [..] The MCU can be woken up from a low power mode by an RTC alternate
        function.
   [..] The RTC alternate functions are the RTC alarms (Alarm A and Alarm B),
@@ -119,7 +119,7 @@
        source is LSE or LSI.
 
   *** Callback registration ***
-  =============================================
+  =========
   [..]
   When the compilation define USE_HAL_RTC_REGISTER_CALLBACKS is set to 0 or
   not defined, the callback registration feature is not available and all
@@ -215,9 +215,9 @@
   * @brief    Initialization and Configuration functions
   *
 @verbatim
- ===============================================================================
+ ================
               ##### Initialization and de-initialization functions #####
- ===============================================================================
+ ================
    [..] This section provides functions allowing to initialize and configure the
          RTC Prescaler (Synchronous and Asynchronous), RTC Hour format, disable
          RTC registers Write protection, enter and exit the RTC initialization mode,
@@ -689,9 +689,9 @@ __weak void HAL_RTC_MspDeInit(RTC_HandleTypeDef *hrtc)
   * @brief    RTC Time and Date functions
   *
 @verbatim
- ===============================================================================
+ ================
                  ##### RTC Time and Date functions #####
- ===============================================================================
+ ================
 
  [..] This section provides functions allowing to configure Time and Date features
 
@@ -995,9 +995,9 @@ HAL_StatusTypeDef HAL_RTC_GetDate(RTC_HandleTypeDef *hrtc, RTC_DateTypeDef *sDat
   * @brief    RTC Alarm functions
   *
 @verbatim
- ===============================================================================
+ ================
                  ##### RTC Alarm functions #####
- ===============================================================================
+ ================
 
  [..] This section provides functions allowing to configure Alarm feature
 
@@ -1665,9 +1665,9 @@ HAL_StatusTypeDef HAL_RTC_PollForAlarmAEvent(RTC_HandleTypeDef *hrtc, uint32_t T
   * @brief    Peripheral Control functions
   *
 @verbatim
- ===============================================================================
+ ================
                      ##### Peripheral Control functions #####
- ===============================================================================
+ ================
     [..]
     This subsection provides functions allowing to
       (+) Wait for RTC Time and Date Synchronization
@@ -1787,9 +1787,9 @@ uint32_t HAL_RTC_DST_ReadStoreOperation(RTC_HandleTypeDef *hrtc)
   * @brief    Peripheral State functions
   *
 @verbatim
- ===============================================================================
+ ================
                      ##### Peripheral State functions #####
- ===============================================================================
+ ================
     [..]
     This subsection provides functions allowing to
       (+) Get RTC state

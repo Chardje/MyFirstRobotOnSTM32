@@ -22,9 +22,9 @@
   *
   ******************************************************************************
   @verbatim
-  ==============================================================================
+  ===============
                         ##### How to use this driver #####
-  ==============================================================================
+  ===============
   [..]
     The SMARTCARD HAL driver can be used as follows:
 
@@ -68,13 +68,13 @@
     [..] Three operation modes are available within this driver :
 
      *** Polling mode IO operation ***
-     =================================
+     ======
      [..]
        (+) Send an amount of data in blocking mode using HAL_SMARTCARD_Transmit()
        (+) Receive an amount of data in blocking mode using HAL_SMARTCARD_Receive()
 
      *** Interrupt mode IO operation ***
-     ===================================
+     ========
      [..]
        (+) Send an amount of data in non-blocking mode using HAL_SMARTCARD_Transmit_IT()
        (+) At transmission end of transfer HAL_SMARTCARD_TxCpltCallback() is executed and user can
@@ -86,7 +86,7 @@
             add his own code by customization of function pointer HAL_SMARTCARD_ErrorCallback()
 
      *** DMA mode IO operation ***
-     ==============================
+     ===
      [..]
        (+) Send an amount of data in non-blocking mode (DMA) using HAL_SMARTCARD_Transmit_DMA()
        (+) At transmission end of transfer HAL_SMARTCARD_TxCpltCallback() is executed and user can
@@ -98,7 +98,7 @@
             add his own code by customization of function pointer HAL_SMARTCARD_ErrorCallback()
 
      *** SMARTCARD HAL driver macros list ***
-     ========================================
+     ====
      [..]
        Below the list of most used macros in SMARTCARD HAL driver.
 
@@ -112,7 +112,7 @@
        (@) You can refer to the SMARTCARD HAL driver header file for more useful macros
 
     ##### Callback registration #####
-    ==================================
+    =======
 
     [..]
     The compilation define USE_HAL_SMARTCARD_REGISTER_CALLBACKS when set to 1
@@ -257,9 +257,9 @@ static void SMARTCARD_RxISR(SMARTCARD_HandleTypeDef *hsmartcard);
   * @brief    Initialization and Configuration functions
   *
 @verbatim
-  ==============================================================================
+  ===============
               ##### Initialization and Configuration functions #####
-  ==============================================================================
+  ===============
   [..]
   This subsection provides a set of functions allowing to initialize the USARTx
   associated to the SmartCard.
@@ -686,9 +686,9 @@ HAL_StatusTypeDef HAL_SMARTCARD_UnRegisterCallback(SMARTCARD_HandleTypeDef *hsma
   * @brief    SMARTCARD Transmit and Receive functions
   *
 @verbatim
-  ==============================================================================
+  ===============
                          ##### IO operation functions #####
-  ==============================================================================
+  ===============
   [..]
     This subsection provides a set of functions allowing to manage the SMARTCARD data transfers.
 
@@ -2136,9 +2136,9 @@ __weak void HAL_SMARTCARD_AbortReceiveCpltCallback(SMARTCARD_HandleTypeDef *hsma
   * @brief    SMARTCARD State and Errors functions
   *
 @verbatim
-  ==============================================================================
+  ===============
                   ##### Peripheral State and Errors functions #####
-  ==============================================================================
+  ===============
   [..]
     This subsection provides a set of functions allowing to return the State of SmartCard
     handle and also return Peripheral Errors occurred during communication process

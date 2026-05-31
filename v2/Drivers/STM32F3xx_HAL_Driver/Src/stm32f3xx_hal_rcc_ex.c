@@ -68,9 +68,9 @@ static uint32_t RCC_GetPLLCLKFreq(void);
   * @brief    Extended Peripheral Control functions
   *
 @verbatim   
- ===============================================================================
+ ================
                 ##### Extended Peripheral Control functions  #####
- ===============================================================================  
+ ================  
     [..]
     This subsection provides a set of functions allowing to control the RCC Clocks 
     frequencies.

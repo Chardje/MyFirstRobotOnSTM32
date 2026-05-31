@@ -18,9 +18,9 @@
   *
   ******************************************************************************
   @verbatim
-  ==============================================================================
+  ===============
                           ##### How to use this driver #####
-  ==============================================================================
+  ===============
   [..]
     This driver is a generic layered driver which contains a set of APIs used to
     control SRAM memories. It uses the FMC layer functions to interface
@@ -70,7 +70,7 @@
        HAL_SRAM_GetState()
 
        *** Callback registration ***
-    =============================================
+    =========
     [..]
       The compilation define  USE_HAL_SRAM_REGISTER_CALLBACKS when set to 1
       allows the user to configure dynamically the driver callbacks.
@@ -153,9 +153,9 @@ static void SRAM_DMAError(DMA_HandleTypeDef *hdma);
   * @brief    Initialization and Configuration functions.
   *
   @verbatim
-  ==============================================================================
+  ===============
            ##### SRAM Initialization and de_initialization functions #####
-  ==============================================================================
+  ===============
     [..]  This section provides functions allowing to initialize/de-initialize
           the SRAM memory
 
@@ -325,9 +325,9 @@ __weak void HAL_SRAM_DMA_XferErrorCallback(DMA_HandleTypeDef *hdma)
   * @brief    Input Output and memory control functions
   *
   @verbatim
-  ==============================================================================
+  ===============
                   ##### SRAM Input and Output functions #####
-  ==============================================================================
+  ===============
   [..]
     This section provides functions allowing to use and control the SRAM memory
 
@@ -910,9 +910,9 @@ HAL_StatusTypeDef HAL_SRAM_RegisterDmaCallback(SRAM_HandleTypeDef *hsram, HAL_SR
   *  @brief   Control functions
   *
 @verbatim
-  ==============================================================================
+  ===============
                         ##### SRAM Control functions #####
-  ==============================================================================
+  ===============
   [..]
     This subsection provides a set of functions allowing to control dynamically
     the SRAM interface.
@@ -997,9 +997,9 @@ HAL_StatusTypeDef HAL_SRAM_WriteOperation_Disable(SRAM_HandleTypeDef *hsram)
   *  @brief   Peripheral State functions
   *
 @verbatim
-  ==============================================================================
+  ===============
                       ##### SRAM State functions #####
-  ==============================================================================
+  ===============
   [..]
     This subsection permits to get in run-time the status of the SRAM controller
     and the data flow.

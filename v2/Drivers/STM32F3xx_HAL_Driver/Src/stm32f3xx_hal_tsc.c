@@ -22,9 +22,9 @@
   *
   ******************************************************************************
   @verbatim
-================================================================================
+========
                        ##### TSC specific features #####
-================================================================================
+========
   [..]
   (#) Proven and robust surface charge transfer acquisition principle
 
@@ -53,7 +53,7 @@
   (#) Compatible with proximity, touchkey, linear and rotary touch sensor implementation
 
                           ##### How to use this driver #####
-================================================================================
+========
   [..]
     (#) Enable the TSC interface clock using __HAL_RCC_TSC_CLK_ENABLE() macro.
 
@@ -73,7 +73,7 @@
  [..]   TSC peripheral alternate functions are mapped on AF9.
 
   *** Acquisition sequence ***
-  ===================================
+  ========
   [..]
     (+) Discharge all IOs using HAL_TSC_IODischarge() function.
     (+) Wait a certain time allowing a good discharge of all capacitors. This delay depends
@@ -88,7 +88,7 @@
     (+) Read the acquisition value using HAL_TSC_GroupGetValue() function.
 
      *** Callback registration ***
-     =============================================
+     =========
 
   [..]
      The compilation flag USE_HAL_TSC_REGISTER_CALLBACKS when set to 1
@@ -225,9 +225,9 @@ static uint32_t TSC_extract_groups(uint32_t iomask);
   *  @brief    Initialization and Configuration functions
   *
 @verbatim
- ===============================================================================
+ ================
               ##### Initialization and de-initialization functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions allowing to:
       (+) Initialize and configure the TSC.
       (+) De-initialize the TSC.
@@ -605,9 +605,9 @@ HAL_StatusTypeDef HAL_TSC_UnRegisterCallback(TSC_HandleTypeDef *htsc, HAL_TSC_Ca
   *  @brief    Input and Output operation functions
   *
 @verbatim
- ===============================================================================
+ ================
              ##### IO Operation functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions allowing to:
       (+) Start acquisition in polling mode.
       (+) Start acquisition in interrupt mode.
@@ -856,9 +856,9 @@ uint32_t HAL_TSC_GroupGetValue(const TSC_HandleTypeDef *htsc, uint32_t gx_index)
   *  @brief    Peripheral Control functions
   *
 @verbatim
- ===============================================================================
+ ================
              ##### Peripheral Control functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions allowing to:
       (+) Configure TSC IOs
       (+) Discharge TSC IOs
@@ -945,9 +945,9 @@ HAL_StatusTypeDef HAL_TSC_IODischarge(TSC_HandleTypeDef *htsc, FunctionalState c
   *  @brief   Peripheral State and Errors functions
   *
 @verbatim
- ===============================================================================
+ ================
             ##### State and Errors functions #####
- ===============================================================================
+ ================
     [..]
     This subsection provides functions allowing to
       (+) Get TSC state.

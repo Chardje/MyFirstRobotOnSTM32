@@ -18,9 +18,9 @@
   *
   ******************************************************************************
   @verbatim
-  ==============================================================================
+  ===============
                     ##### I2S Extension features #####
-  ==============================================================================
+  ===============
   [..]
      (#) In I2S full duplex mode, each SPI peripheral is able to manage sending and receiving
          data simultaneously using two data lines. Each SPI peripheral has an extended block
@@ -36,17 +36,17 @@
          I2Sx can be I2S2 or I2S3.
 
                   ##### How to use this driver #####
- ===============================================================================
+ ================
  [..]
    Three operation modes are available within this driver :
 
    *** Polling mode IO operation ***
-   =================================
+   ======
    [..]
      (+) Send and receive in the same time an amount of data in blocking mode using HAL_I2SEx_TransmitReceive()
 
    *** Interrupt mode IO operation ***
-   ===================================
+   ========
    [..]
      (+) Send and receive in the same time an amount of data in non blocking mode using HAL_I2SEx_TransmitReceive_IT()
      (+) At transmission/reception end of transfer HAL_I2SEx_TxRxCpltCallback is executed and user can
@@ -55,7 +55,7 @@
          add his own code by customization of function pointer HAL_I2S_ErrorCallback
 
    *** DMA mode IO operation ***
-   ==============================
+   ===
    [..]
      (+) Send and receive an amount of data in non blocking mode (DMA) using HAL_I2SEx_TransmitReceive_DMA()
      (+) At transmission/reception end of transfer HAL_I2SEx_TxRxCpltCallback is executed and user can
@@ -155,9 +155,9 @@ static HAL_StatusTypeDef I2SEx_FullDuplexWaitFlagStateUntilTimeout(I2S_HandleTyp
   *  @brief   I2SEx IO operation functions
   *
 @verbatim
- ===============================================================================
+ ================
                        ##### IO operation functions#####
- ===============================================================================
+ ================
     [..]
     This subsection provides a set of functions allowing to manage the I2S data
     transfers.

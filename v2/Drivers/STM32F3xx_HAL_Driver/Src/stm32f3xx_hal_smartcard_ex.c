@@ -20,9 +20,9 @@
   *
   ******************************************************************************
   @verbatim
-  =============================================================================
+  ==============
                ##### SMARTCARD peripheral extended features  #####
-  =============================================================================
+  ==============
   [..]
   The Extended SMARTCARD HAL driver can be used as follows:
 
@@ -60,9 +60,9 @@
   * @brief    Extended control functions
   *
 @verbatim
-  ===============================================================================
+  ================
                       ##### Peripheral Control functions #####
-  ===============================================================================
+  ================
   [..]
   This subsection provides a set of functions allowing to initialize the SMARTCARD.
      (+) HAL_SMARTCARDEx_BlockLength_Config() API allows to configure the Block Length on the fly

@@ -19,9 +19,9 @@
   *
   ******************************************************************************
   @verbatim
-  ==============================================================================
+  ===============
                       ##### WWDG Specific features #####
-  ==============================================================================
+  ===============
   [..]
     Once enabled the WWDG generates a system reset on expiry of a programmed
     time period, unless the program refreshes the counter (T[6;0] downcounter)
@@ -57,10 +57,10 @@
              max timeout before reset: approximately 58.25ms
 
                      ##### How to use this driver #####
-  ==============================================================================
+  ===============
 
     *** Common driver usage ***
-    ===========================
+    =========
 
   [..]
     (+) Enable WWDG APB1 clock using __HAL_RCC_WWDG_CLK_ENABLE().
@@ -80,7 +80,7 @@
         the counter is lower than the refresh window value already programmed.
 
     *** Callback registration ***
-    =============================
+    ===========
 
   [..]
     The compilation define USE_HAL_WWDG_REGISTER_CALLBACKS when set to 1 allows
@@ -113,7 +113,7 @@
     and weak (surcharged) callbacks are used.
 
     *** WWDG HAL driver macros list ***
-    ===================================
+    ========
     [..]
       Below the list of available macros in WWDG HAL driver.
       (+) __HAL_WWDG_ENABLE: Enable the WWDG peripheral
@@ -152,9 +152,9 @@
   *  @brief    Initialization and Configuration functions.
   *
 @verbatim
-  ==============================================================================
+  ===============
           ##### Initialization and Configuration functions #####
-  ==============================================================================
+  ===============
   [..]
     This section provides functions allowing to:
       (+) Initialize and start the WWDG according to the specified parameters
@@ -321,9 +321,9 @@ HAL_StatusTypeDef HAL_WWDG_UnRegisterCallback(WWDG_HandleTypeDef *hwwdg, HAL_WWD
   *  @brief    IO operation functions
   *
 @verbatim
-  ==============================================================================
+  ===============
                       ##### IO operation functions #####
-  ==============================================================================
+  ===============
   [..]
     This section provides functions allowing to:
     (+) Refresh the WWDG.

@@ -7,29 +7,19 @@
 extern "C" {
 #endif
 
-// ── Константи ─────────────────────────────────────────
-// Кількість тіків енкодера за один оборот колеса
-// (залежить від вашого енкодера — змініть під свій)
-#define ENCODER_CPR         334     // counts per revolution (тіків/оборот)
-
-// Діаметр колеса в мм (для розрахунку швидкості в мм/с)
+#define ENCODER_CPR         334
 #define WHEEL_DIAMETER_MM   65.0f
-
-// Період оновлення швидкості в мс (як часто викликаєте Encoder_Update)
 #define ENCODER_UPDATE_MS   10
 
-// ── Структура стану одного енкодера ───────────────────
 typedef struct {
-    int32_t  count;         // поточний лічильник (накопичений)
-    int32_t  last_count;    // лічильник на попередньому кроці
-    int32_t  delta;         // різниця тіків за період
-    float    speed_ticks;   // швидкість у тіках/сек
-    float    speed_rpm;     // швидкість в обертах/хв
-    float    speed_mms;     // швидкість в мм/с
-    int8_t   direction;     // +1 вперед, -1 назад, 0 стоп
+    int32_t  count;
+    int32_t  last_count;
+    int32_t  delta;
+    float    speed_ticks;
+    float    speed_rpm;
+    float    speed_mms;
+    int8_t   direction;
 } EncoderData_t;
-
-// ── Публічний API ──────────────────────────────────────
 
 /**
  * @brief Ініціалізація — запуск обох енкодерних таймерів

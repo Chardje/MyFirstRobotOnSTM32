@@ -63,9 +63,9 @@
   *
   ******************************************************************************
   @verbatim
-==============================================================================
+===============
                       ##### Simple mode v.s. waveform mode #####
-==============================================================================
+===============
   [..] The HRTIM HAL API is split into 2 categories:
     (#)Simple functions: these functions allow for using a HRTIM timer as a
        general purpose timer with high resolution capabilities.
@@ -85,7 +85,7 @@
        functions named HAL_HRTIM_Waveform<Function>
 
                       ##### How to use this driver #####
-==============================================================================
+===============
     [..]
      (#)Initialize the HRTIM low level resources by implementing the
         HAL_HRTIM_MspInit() function:
@@ -168,7 +168,7 @@
         (##)The HRTIM  timer repetition counter
 
      *** If the HRTIM timer operates in simple mode ***
-     ===================================================
+     ======
      [..]
      (#) Start or Stop simple timers
               (++)Simple time base: HAL_HRTIM_SimpleBaseStart(),HAL_HRTIM_SimpleBaseStop(),
@@ -191,7 +191,7 @@
                   HAL_HRTIM_SimpleOnePulseStart_IT(),HAL_HRTIM_SimpleOnePulseStop_It().
 
      *** If the HRTIM timer operates in waveform mode ***
-     ====================================================
+     =======
      [..]
      (#) Completes waveform timer configuration
               (++)HAL_HRTIM_WaveformTimerConfig(): configuration of a HRTIM timer
@@ -296,7 +296,7 @@
              (++)HAL_HRTIM_GetState(): returns actual HRTIM instance HAL state.
 
      *** Callback registration ***
-     =============================
+     ===========
      [..]
      The compilation flag USE_HAL_HRTIM_REGISTER_CALLBACKS when set to 1
      allows the user to configure dynamically the driver callbacks.
@@ -515,9 +515,9 @@ static void HRTIM_BurstDMACplt(DMA_HandleTypeDef *hdma);
 /** @defgroup HRTIM_Exported_Functions_Group1 Initialization and de-initialization functions
  *  @brief    Initialization and Configuration functions
 @verbatim
- ===============================================================================
+ ================
               ##### Initialization and Time Base Configuration functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions allowing to:
       (+) Initialize a HRTIM instance
       (+) De-initialize a HRTIM instance
@@ -936,9 +936,9 @@ HAL_StatusTypeDef HAL_HRTIM_TimeBaseConfig(HRTIM_HandleTypeDef *hhrtim,
 /** @defgroup HRTIM_Exported_Functions_Group2 Simple time base mode functions
  *  @brief    Simple time base mode functions.
 @verbatim
- ===============================================================================
+ ================
               ##### Simple time base mode functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions allowing to:
       (+) Start simple time base
       (+) Stop simple time base
@@ -1304,9 +1304,9 @@ HAL_StatusTypeDef HAL_HRTIM_SimpleBaseStop_DMA(HRTIM_HandleTypeDef * hhrtim,
 /** @defgroup HRTIM_Exported_Functions_Group3 Simple output compare mode functions
  *  @brief    Simple output compare functions
 @verbatim
- ===============================================================================
+ ================
               ##### Simple output compare functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions allowing to:
       (+) Configure simple output channel
       (+) Start simple output compare
@@ -1921,9 +1921,9 @@ HAL_StatusTypeDef HAL_HRTIM_SimpleOCStop_DMA(HRTIM_HandleTypeDef * hhrtim,
 /** @defgroup HRTIM_Exported_Functions_Group4 Simple PWM output mode functions
  *  @brief    Simple PWM output functions
 @verbatim
- ===============================================================================
+ ================
               ##### Simple PWM output functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions allowing to:
       (+) Configure simple PWM output channel
       (+) Start simple PWM output
@@ -2602,9 +2602,9 @@ HAL_StatusTypeDef HAL_HRTIM_SimplePWMStop_DMA(HRTIM_HandleTypeDef * hhrtim,
 /** @defgroup HRTIM_Exported_Functions_Group5 Simple input capture functions
  *  @brief    Simple input capture functions
 @verbatim
- ===============================================================================
+ ================
               ##### Simple input capture functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions allowing to:
       (+) Configure simple input capture channel
       (+) Start simple input capture
@@ -3242,9 +3242,9 @@ HAL_StatusTypeDef HAL_HRTIM_SimpleCaptureStop_DMA(HRTIM_HandleTypeDef * hhrtim,
 /** @defgroup HRTIM_Exported_Functions_Group6 Simple one pulse functions
  *  @brief    Simple one pulse functions
 @verbatim
- ===============================================================================
+ ================
               ##### Simple one pulse functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions allowing to:
       (+) Configure one pulse channel
       (+) Start one pulse generation
@@ -3696,9 +3696,9 @@ HAL_StatusTypeDef HAL_HRTIM_SimpleOnePulseStop_IT(HRTIM_HandleTypeDef * hhrtim,
 /** @defgroup HRTIM_Exported_Functions_Group7 Configuration functions
  *  @brief    HRTIM configuration functions
 @verbatim
- ===============================================================================
+ ================
               ##### HRTIM configuration functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions allowing to configure the HRTIM
           resources shared by all the HRTIM timers operating in waveform mode:
       (+) Configure the burst mode controller
@@ -4200,9 +4200,9 @@ HAL_StatusTypeDef HAL_HRTIM_ADCTriggerConfig(HRTIM_HandleTypeDef * hhrtim,
 /** @defgroup HRTIM_Exported_Functions_Group8 Timer waveform configuration and functions
  *  @brief    HRTIM timer configuration and control functions
 @verbatim
- ===============================================================================
+ ================
               ##### HRTIM timer configuration and control functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions used to configure and control a
           HRTIM timer operating in waveform mode:
       (+) Configure HRTIM timer general behavior
@@ -6059,9 +6059,9 @@ HAL_StatusTypeDef HAL_HRTIM_UpdateDisable(HRTIM_HandleTypeDef *hhrtim,
 /** @defgroup HRTIM_Exported_Functions_Group9 Peripheral state functions
  *  @brief    Peripheral State functions
 @verbatim
- ===============================================================================
+ ================
               ##### Peripheral State functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions used to get HRTIM or HRTIM timer
           specific information:
       (+) Get HRTIM HAL state
@@ -6532,9 +6532,9 @@ uint32_t HAL_HRTIM_GetIdlePushPullStatus(const HRTIM_HandleTypeDef * hhrtim,
  *            - DLL calibration done
  *            - Burst mode period completed
 @verbatim
- ===============================================================================
+ ================
                       ##### HRTIM interrupts handling #####
- ===============================================================================
+ ================
     [..]
     This subsection provides a set of functions allowing to manage the HRTIM
     interrupts:

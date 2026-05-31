@@ -23,16 +23,16 @@
   *
   ******************************************************************************
   @verbatim
-  ==============================================================================
+  ===============
                         ##### How to use this driver #####
-  ==============================================================================
+  ===============
   [..]
     (+) Enable the RTC domain access.
     (+) Configure the RTC Prescaler (Asynchronous and Synchronous) and RTC hour
         format using the HAL_RTC_Init() function.
 
   *** RTC Wakeup configuration ***
-  ================================
+  =====
   [..]
     (+) To configure the RTC Wakeup Clock source and Counter use the
         HAL_RTCEx_SetWakeUpTimer() function.
@@ -42,7 +42,7 @@
         function.
 
   *** Timestamp configuration ***
-  ===============================
+  ====
   [..]
     (+) To configure the RTC Timestamp use the HAL_RTCEx_SetTimeStamp() function.
         You can also configure the RTC Timestamp with interrupt mode using the
@@ -52,7 +52,7 @@
     (+) The Timestamp alternate function is mapped to RTC_AF1 (PC13).
 
   *** Tamper configuration ***
-  ============================
+  ==========
   [..]
     (+) To enable the RTC Tamper and configure the Tamper filter count, trigger
         Edge or Level according to the Tamper filter value (if equal to 0 Edge
@@ -65,7 +65,7 @@
     (+) The TAMPER3 alternate function is mapped to RTC_AF3 (PE6).
 
   *** Backup Data Registers configuration ***
-  ===========================================
+  =======
   [..]
     (+) To write to the RTC Backup Data registers, use the HAL_RTCEx_BKUPWrite()
         function.
@@ -73,7 +73,7 @@
         function.
 
   *** Smooth Digital Calibration configuration ***
-  ================================================
+  ============
   [..]
     (+) RTC frequency can be digitally calibrated with a resolution of about
         0.954 ppm with a range from -487.1 ppm to +488.5 ppm.
@@ -121,9 +121,9 @@
   * @brief    RTC Timestamp and Tamper functions
   *
 @verbatim
- ===============================================================================
+ ================
                  ##### RTC Timestamp and Tamper functions #####
- ===============================================================================
+ ================
 
  [..] This section provides functions allowing to configure Timestamp feature
 
@@ -873,9 +873,9 @@ HAL_StatusTypeDef HAL_RTCEx_PollForTamper3Event(RTC_HandleTypeDef *hrtc, uint32_
   * @brief    RTC Wakeup functions
   *
 @verbatim
- ===============================================================================
+ ================
                         ##### RTC Wakeup functions #####
- ===============================================================================
+ ================
 
  [..] This section provides functions allowing to configure Wakeup feature
 
@@ -1242,9 +1242,9 @@ HAL_StatusTypeDef HAL_RTCEx_PollForWakeUpTimerEvent(RTC_HandleTypeDef *hrtc, uin
   * @brief    Extended Peripheral Control functions
   *
 @verbatim
- ===============================================================================
+ ================
               ##### Extended Peripheral Control functions #####
- ===============================================================================
+ ================
     [..]
     This subsection provides functions allowing to
       (+) Write a data in a specified RTC Backup data register
@@ -1727,9 +1727,9 @@ HAL_StatusTypeDef HAL_RTCEx_DisableBypassShadow(RTC_HandleTypeDef *hrtc)
   * @brief    Extended features functions
   *
 @verbatim
- ===============================================================================
+ ================
                  ##### Extended features functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions allowing to:
       (+) RTC Alarm B callback
       (+) RTC Poll for Alarm B request

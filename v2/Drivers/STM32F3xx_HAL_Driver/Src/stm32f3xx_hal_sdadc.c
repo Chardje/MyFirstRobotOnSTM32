@@ -23,9 +23,9 @@
   *
   ******************************************************************************
   @verbatim
-  ==============================================================================
+  ===============
                     ##### SDADC specific features #####
-  ==============================================================================
+  ===============
   [..]
   (#) 16-bit sigma delta architecture.
   (#) Self calibration.
@@ -37,10 +37,10 @@
   (#) DMA request generation during regular or injected channel conversion.
 
                      ##### How to use this driver #####
-  ==============================================================================
+  ===============
   [..]
     *** Initialization ***
-    ======================
+    ====
     [..]
       (#) As prerequisite, fill in the HAL_SDADC_MspInit() :
         (++) Enable SDADCx clock interface with __SDADCx_CLK_ENABLE().
@@ -60,7 +60,7 @@
           with one configuration using HAL_SDADC_AssociateChannelConfig.
 
     *** Calibration ***
-    ============================================
+    ========
     [..]
       (#) Start calibration using HAL_SDADC_StartCalibration or
           HAL_SDADC_CalibrationStart_IT.
@@ -70,7 +70,7 @@
           the end of calibration.
 
     *** Regular channel conversion ***
-    ============================================
+    ========
     [..]
       (#) Select trigger for regular conversion using
           HAL_SDADC_SelectRegularTrigger.
@@ -90,7 +90,7 @@
           or HAL_SDADC_Stop_DMA.
 
     *** Injected channels conversion ***
-    ============================================
+    ========
     [..]
       (#) Enable/disable delay on injected conversion using
           HAL_SDADC_SelectInjectedDelay.
@@ -115,7 +115,7 @@
           HAL_SDADC_InjectedStop_IT or HAL_SDADC_InjectedStop_DMA.
 
     *** Multi mode regular channels conversions ***
-    ======================================================
+    =========
     [..]
       (#) Select type of multimode (SDADC1/SDADC2 or SDADC1/SDADC3) using
           HAL_SDADC_MultiModeConfigChannel.
@@ -139,7 +139,7 @@
       (#) Stop regular conversion using HAL_SDADC_Stop for SDADC2 (or SDADC3).
 
     *** Multi mode injected channels conversions ***
-    ======================================================
+    =========
     [..]
       (#) Select type of multimode (SDADC1/SDADC2 or SDADC1/SDADC3) using
           HAL_SDADC_InjectedMultiModeConfigChannel.
@@ -167,7 +167,7 @@
           (or SDADC3).
 
     *** Callback registration ***
-    =============================================
+    =========
     [..]
 
      The compilation flag USE_HAL_SDADC_REGISTER_CALLBACKS, when set to 1,
@@ -297,9 +297,9 @@ static void              SDADC_DMAError(DMA_HandleTypeDef *hdma);
  *  @brief    Initialization and de-initialization functions
  *
 @verbatim
-  ===============================================================================
+  ================
               ##### Initialization and de-initialization functions #####
-  ===============================================================================
+  ================
     [..]  This section provides functions allowing to:
       (+) Initialize the SDADC.
       (+) De-initialize the SDADC.
@@ -707,9 +707,9 @@ HAL_StatusTypeDef HAL_SDADC_UnRegisterCallback(SDADC_HandleTypeDef *hsdadc, HAL_
  *  @brief    Peripheral control functions
  *
 @verbatim
-  ===============================================================================
+  ================
               ##### Peripheral control functions #####
-  ===============================================================================
+  ================
     [..]  This section provides functions allowing to:
       (+) Program one of the three different configurations for channels.
       (+) Associate channel to one of configurations.
@@ -1202,9 +1202,9 @@ HAL_StatusTypeDef HAL_SDADC_InjectedMultiModeConfigChannel(SDADC_HandleTypeDef* 
  *  @brief    IO operation Control functions
  *
 @verbatim
-  ===============================================================================
+  ================
               ##### IO operation functions #####
-  ===============================================================================
+  ================
     [..]  This section provides functions allowing to:
       (+) Start calibration.
       (+) Poll for the end of calibration.
@@ -2674,9 +2674,9 @@ static void SDADC_DMAError(DMA_HandleTypeDef *hdma)
  *  @brief   SDADC Peripheral State functions
  *
 @verbatim
-  ===============================================================================
+  ================
              ##### ADC Peripheral State functions #####
-  ===============================================================================
+  ================
     [..] This subsection provides functions allowing to
       (+) Get the SDADC state
       (+) Get the SDADC Error

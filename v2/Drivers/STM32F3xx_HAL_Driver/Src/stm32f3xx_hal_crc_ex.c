@@ -18,9 +18,9 @@
   *
   ******************************************************************************
   @verbatim
-================================================================================
+========
             ##### How to use this driver #####
-================================================================================
+========
     [..]
          (+) Set user-defined generating polynomial through HAL_CRCEx_Polynomial_Set()
          (+) Configure Input or Output data inversion
@@ -58,9 +58,9 @@
   * @brief    Extended Initialization and Configuration functions.
   *
 @verbatim
- ===============================================================================
+ ================
             ##### Extended configuration functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions allowing to:
       (+) Configure the generating polynomial
       (+) Configure the input data inversion

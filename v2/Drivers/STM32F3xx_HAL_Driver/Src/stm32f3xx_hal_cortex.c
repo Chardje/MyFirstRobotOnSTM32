@@ -9,13 +9,13 @@
   *           + Peripheral Control functions
   *
   *  @verbatim
-  ==============================================================================
+  ===============
                         ##### How to use this driver #####
-  ==============================================================================
+  ===============
 
     [..]
     *** How to configure Interrupts using CORTEX HAL driver ***
-    ===========================================================
+    ==============
     [..]
     This section provides functions allowing to configure the NVIC interrupts (IRQ).
     The Cortex-M4 exceptions are managed by CMSIS functions.
@@ -37,7 +37,7 @@
 
     [..]
     *** How to configure Systick using CORTEX HAL driver ***
-    ========================================================
+    ===========
     [..]
     Setup SysTick Timer for time base 
            
@@ -83,9 +83,9 @@
   Additional Tables: CORTEX_NVIC_Priority_Table
      The table below gives the allowed values of the pre-emption priority and subpriority according
      to the Priority Grouping configuration performed by HAL_NVIC_SetPriorityGrouping() function
-       ==========================================================================================================================
+       ==============
          NVIC_PriorityGroup   | NVIC_IRQChannelPreemptionPriority | NVIC_IRQChannelSubPriority  |       Description
-       ==========================================================================================================================
+       ==============
         NVIC_PRIORITYGROUP_0  |                0                  |            0U-15             | 0 bits for pre-emption priority
                               |                                   |                             | 4 bits for subpriority
        --------------------------------------------------------------------------------------------------------------------------
@@ -100,7 +100,7 @@
        --------------------------------------------------------------------------------------------------------------------------
         NVIC_PRIORITYGROUP_4  |                0U-15               |            0                | 4 bits for pre-emption priority
                               |                                   |                             | 0 bits for subpriority
-       ==========================================================================================================================
+       ==============
 
 */
 
@@ -134,9 +134,9 @@
  *  @brief    Initialization and Configuration functions
  *
 @verbatim
-  ==============================================================================
+  ===============
               ##### Initialization and de-initialization functions #####
-  ==============================================================================
+  ===============
     [..]
       This section provides the CORTEX HAL driver functions allowing to configure Interrupts
       Systick functionalities
@@ -263,9 +263,9 @@ uint32_t HAL_SYSTICK_Config(uint32_t TicksNumb)
  *  @brief   Cortex control functions
  *
 @verbatim
-  ==============================================================================
+  ===============
                       ##### Peripheral Control functions #####
-  ==============================================================================
+  ===============
     [..]
       This subsection provides a set of functions allowing to control the CORTEX
       (NVIC, SYSTICK, MPU) functionalities.

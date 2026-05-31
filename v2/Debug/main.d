@@ -30,10 +30,10 @@
  /home/vlad/STM32CubeIDE/workspace_new1/v2/Drivers/STM32F3xx_HAL_Driver/Inc/stm32f3xx_hal_tim_ex.h \
  /home/vlad/STM32CubeIDE/workspace_new1/v2/Drivers/STM32F3xx_HAL_Driver/Inc/stm32f3xx_hal_uart.h \
  /home/vlad/STM32CubeIDE/workspace_new1/v2/Drivers/STM32F3xx_HAL_Driver/Inc/stm32f3xx_hal_uart_ex.h \
- /home/vlad/STM32CubeIDE/workspace_new1/v2/Core/Inc/motor_control.h \
+ /home/vlad/STM32CubeIDE/workspace_new1/v2/Core/Inc/encoder.h \
  /home/vlad/STM32CubeIDE/workspace_new1/v2/Core/Inc/main.h \
  /home/vlad/STM32CubeIDE/workspace_new1/v2/Core/Inc/esp8266.h \
- /home/vlad/STM32CubeIDE/workspace_new1/v2/Core/Inc/encoder.h
+ /home/vlad/STM32CubeIDE/workspace_new1/v2/Core/Inc/motor_control.h
 /home/vlad/STM32CubeIDE/workspace_new1/v2/Core/Inc/main.h:
 /home/vlad/STM32CubeIDE/workspace_new1/v2/Drivers/STM32F3xx_HAL_Driver/Inc/stm32f3xx_hal.h:
 /home/vlad/STM32CubeIDE/workspace_new1/v2/Core/Inc/stm32f3xx_hal_conf.h:
@@ -64,7 +64,7 @@
 /home/vlad/STM32CubeIDE/workspace_new1/v2/Drivers/STM32F3xx_HAL_Driver/Inc/stm32f3xx_hal_tim_ex.h:
 /home/vlad/STM32CubeIDE/workspace_new1/v2/Drivers/STM32F3xx_HAL_Driver/Inc/stm32f3xx_hal_uart.h:
 /home/vlad/STM32CubeIDE/workspace_new1/v2/Drivers/STM32F3xx_HAL_Driver/Inc/stm32f3xx_hal_uart_ex.h:
-/home/vlad/STM32CubeIDE/workspace_new1/v2/Core/Inc/motor_control.h:
+/home/vlad/STM32CubeIDE/workspace_new1/v2/Core/Inc/encoder.h:
 /home/vlad/STM32CubeIDE/workspace_new1/v2/Core/Inc/main.h:
 /home/vlad/STM32CubeIDE/workspace_new1/v2/Core/Inc/esp8266.h:
-/home/vlad/STM32CubeIDE/workspace_new1/v2/Core/Inc/encoder.h:
+/home/vlad/STM32CubeIDE/workspace_new1/v2/Core/Inc/motor_control.h:

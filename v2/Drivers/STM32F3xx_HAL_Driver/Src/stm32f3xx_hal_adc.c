@@ -23,9 +23,9 @@
   *
   ******************************************************************************
   @verbatim
-  ==============================================================================
+  ===============
                      ##### ADC peripheral features #####
-  ==============================================================================
+  ===============
   [..] 
   (+) 12-bit, 10-bit, 8-bit or 6-bit configurable resolution (available only on 
       STM32F30xxC devices).
@@ -75,11 +75,11 @@
 
 
                      ##### How to use this driver #####
-  ==============================================================================
+  ===============
     [..]
 
      *** Configuration of top level parameters related to ADC ***
-     ============================================================
+     ======
      [..]
 
     (#) Enable the ADC interface
@@ -150,7 +150,7 @@
               DMAx_Channelx_IRQHandler().
 
      *** Configuration of ADC, groups regular/injected, channels parameters ***
-     ==========================================================================
+     ===========
      [..]
 
     (#) Configure the ADC parameters (resolution, data alignment, ...)
@@ -176,7 +176,7 @@
         using function HAL_ADCEx_MultiModeConfigChannel().
 
      *** Execution of ADC conversions ***
-     ====================================
+     =========
      [..]
 
     (#) Optionally, perform an automatic ADC calibration to improve the
@@ -250,7 +250,7 @@
       (+@) HAL_ADCEx_InjectedQueueOverflowCallback() (for STM32F30x/STM32F33x devices)
 
      *** Deinitialization of ADC ***
-     ============================================================
+     ======
      [..]
 
     (#) Disable the ADC interface
@@ -319,7 +319,7 @@
     [..]
     
     *** Callback registration ***
-    =============================================
+    =========
     [..]
 
      The compilation flag USE_HAL_ADC_REGISTER_CALLBACKS, when set to 1,
@@ -415,9 +415,9 @@
  *  @brief    Initialization and Configuration functions 
  *
 @verbatim    
- ===============================================================================
+ ================
               ##### Initialization and de-initialization functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions allowing to:
       (+) Initialize and configure the ADC. 
       (+) De-initialize the ADC. 
@@ -741,9 +741,9 @@ HAL_StatusTypeDef HAL_ADC_UnRegisterCallback(ADC_HandleTypeDef *hadc, HAL_ADC_Ca
  *  @brief    IO operation functions 
  *
 @verbatim   
- ===============================================================================
+ ================
              ##### IO operation functions #####
- ===============================================================================  
+ ================  
     [..]  This section provides functions allowing to:
       (+) Start conversion of regular group.
       (+) Stop conversion of regular group.
@@ -1060,9 +1060,9 @@ __weak void HAL_ADC_ErrorCallback(ADC_HandleTypeDef *hadc)
  *  @brief    Peripheral Control functions 
  *
 @verbatim   
- ===============================================================================
+ ================
              ##### Peripheral Control functions #####
- ===============================================================================  
+ ================  
     [..]  This section provides functions allowing to:
       (+) Configure channels on regular group
       (+) Configure the analog watchdog
@@ -1142,9 +1142,9 @@ __weak HAL_StatusTypeDef HAL_ADC_AnalogWDGConfig(ADC_HandleTypeDef* hadc, ADC_An
  *  @brief   ADC Peripheral State functions 
  *
 @verbatim   
- ===============================================================================
+ ================
             ##### Peripheral state and errors functions #####
- ===============================================================================
+ ================
     [..]
     This subsection provides functions to get in run-time the status of the  
     peripheral.

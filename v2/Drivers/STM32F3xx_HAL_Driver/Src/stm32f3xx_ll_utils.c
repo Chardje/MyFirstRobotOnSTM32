@@ -189,9 +189,9 @@ void LL_mDelay(uint32_t Delay)
   *  @brief    System Configuration functions
   *
   @verbatim
- ===============================================================================
+ ================
            ##### System Configuration functions #####
- ===============================================================================
+ ================
     [..]
          System, AHB and APB buses clocks configuration
 

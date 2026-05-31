@@ -21,9 +21,9 @@
   *
   ******************************************************************************
   @verbatim
- ===============================================================================
+ ================
                      ##### How to use this driver #####
- ===============================================================================
+ ================
     [..]
          (+) Enable CRC AHB clock using __HAL_RCC_CRC_CLK_ENABLE();
          (+) Initialize CRC calculator
@@ -80,9 +80,9 @@ static uint32_t CRC_Handle_16(CRC_HandleTypeDef *hcrc, uint16_t pBuffer[], uint3
   *  @brief    Initialization and Configuration functions.
   *
 @verbatim
- ===============================================================================
+ ================
             ##### Initialization and de-initialization functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions allowing to:
       (+) Initialize the CRC according to the specified parameters
           in the CRC_InitTypeDef and create the associated handle
@@ -253,9 +253,9 @@ __weak void HAL_CRC_MspDeInit(CRC_HandleTypeDef *hcrc)
   *  @brief    management functions.
   *
 @verbatim
- ===============================================================================
+ ================
                       ##### Peripheral Control functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions allowing to:
       (+) compute the 7, 8, 16 or 32-bit CRC value of an 8, 16 or 32-bit data buffer
           using combination of the previous CRC value and the new one.
@@ -388,9 +388,9 @@ uint32_t HAL_CRC_Calculate(CRC_HandleTypeDef *hcrc, uint32_t pBuffer[], uint32_t
   *  @brief    Peripheral State functions.
   *
 @verbatim
- ===============================================================================
+ ================
                       ##### Peripheral State functions #####
- ===============================================================================
+ ================
     [..]
     This subsection permits to get in run-time the status of the peripheral.
 

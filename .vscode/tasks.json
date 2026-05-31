@@ -1,0 +1,76 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "export PATH=/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin:$PATH && steam-run make -C /home/vlad/STM32CubeIDE/workspace_new1/v2 all 2>&1"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": {
+                "owner": "gcc",
+                "fileLocation": ["absolute"],
+                "pattern": {
+                    "regexp": "^(.*):(\\d+):(\\d+):\\s+(warning|error):\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "message": 5
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Clean",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "export PATH=/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin:$PATH && steam-run make -C /home/vlad/STM32CubeIDE/workspace_new1/v2 clean 2>&1"
+            ],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Flash",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "sudo st-flash write /home/vlad/STM32CubeIDE/workspace_new1/v2/Debug/v2.bin 0x08000000"
+            ],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Build and Flash",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "export PATH=/home/vlad/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin:$PATH && steam-run make -C /home/vlad/STM32CubeIDE/workspace_new1/v2 all 2>&1 && sudo st-flash write /home/vlad/STM32CubeIDE/workspace_new1/v2/Debug/v2.bin 0x08000000"
+            ],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        }
+    ]
+}

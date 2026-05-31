@@ -179,9 +179,9 @@ static void ADC_DMAError(DMA_HandleTypeDef *hdma);
   * @brief    ADC Extended Initialization and Configuration functions
   *
 @verbatim    
- ===============================================================================
+ ================
               ##### Initialization and de-initialization functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions allowing to:
       (+) Initialize and configure the ADC. 
       (+) De-initialize the ADC.
@@ -846,7 +846,7 @@ HAL_StatusTypeDef HAL_ADC_DeInit(ADC_HandleTypeDef* hadc)
   /* correctly completed.                                                     */
   if (tmp_hal_status == HAL_OK)
   {
-    /* ========== Reset ADC registers ========== */
+    /* = Reset ADC registers = */
     /* Reset register IER */
     __HAL_ADC_DISABLE_IT(hadc, (ADC_IT_AWD3  | ADC_IT_AWD2 | ADC_IT_AWD1 |
                                 ADC_IT_JQOVF | ADC_IT_OVR  |
@@ -950,7 +950,7 @@ HAL_StatusTypeDef HAL_ADC_DeInit(ADC_HandleTypeDef* hadc)
     
     
     
-    /* ========== Reset common ADC registers ========== */
+    /* = Reset common ADC registers = */
     
     /* Pointer to the common control register to which is belonging hadc      */
     /* (Depending on STM32F3 product, there may be up to 4 ADC and 2 common   */
@@ -987,7 +987,7 @@ HAL_StatusTypeDef HAL_ADC_DeInit(ADC_HandleTypeDef* hadc)
     }
     
     
-    /* ========== Hard reset and clock disable of ADC peripheral ========== */
+    /* = Hard reset and clock disable of ADC peripheral = */
     /* Into HAL_ADC_MspDeInit(), ADC clock can be hard reset and disabled     */
     /* at RCC top level.                                                      */
     /* Refer to header of this file for more details on clock disabling       */
@@ -1057,7 +1057,7 @@ HAL_StatusTypeDef HAL_ADC_DeInit(ADC_HandleTypeDef* hadc)
   /* correctly completed.                                                     */
   if (tmp_hal_status == HAL_OK)
   {
-    /* ========== Reset ADC registers ========== */
+    /* = Reset ADC registers = */
     /* Reset register SR */
     __HAL_ADC_CLEAR_FLAG(hadc, (ADC_FLAG_AWD | ADC_FLAG_JEOC | ADC_FLAG_EOC |
                                 ADC_FLAG_JSTRT | ADC_FLAG_STRT));
@@ -1139,7 +1139,7 @@ HAL_StatusTypeDef HAL_ADC_DeInit(ADC_HandleTypeDef* hadc)
     SYSCFG->CFGR1 &= ~(SYSCFG_CFGR1_VBAT);
     
     
-    /* ========== Hard reset ADC peripheral ========== */
+    /* = Hard reset ADC peripheral = */
     /* Performs a global reset of the entire ADC peripheral: ADC state is     */
     /* forced to a similar state after device power-on.                       */
     /* If needed, copy-paste and uncomment the following reset code into      */
@@ -1185,9 +1185,9 @@ HAL_StatusTypeDef HAL_ADC_DeInit(ADC_HandleTypeDef* hadc)
   * @brief    ADC Extended IO operation functions
   *
 @verbatim   
- ===============================================================================
+ ================
              ##### IO operation functions #####
- ===============================================================================  
+ ================  
     [..]  This section provides functions allowing to:
       (+) Start conversion of regular group.
       (+) Stop conversion of regular group.
@@ -2883,7 +2883,7 @@ void HAL_ADC_IRQHandler(ADC_HandleTypeDef* hadc)
   assert_param(IS_FUNCTIONAL_STATE(hadc->Init.ContinuousConvMode));
   assert_param(IS_ADC_EOC_SELECTION(hadc->Init.EOCSelection));
   
-  /* ========== Check End of Conversion flag for regular group ========== */
+  /* = Check End of Conversion flag for regular group = */
   if( (((tmp_isr & ADC_FLAG_EOC) == ADC_FLAG_EOC) && ((tmp_ier & ADC_IT_EOC) == ADC_IT_EOC)) ||
       (((tmp_isr & ADC_FLAG_EOS) == ADC_FLAG_EOS) && ((tmp_ier & ADC_IT_EOS) == ADC_IT_EOS))   )
   {
@@ -2965,7 +2965,7 @@ void HAL_ADC_IRQHandler(ADC_HandleTypeDef* hadc)
   }
   
   
-  /* ========== Check End of Conversion flag for injected group ========== */
+  /* = Check End of Conversion flag for injected group = */
   if( (((tmp_isr & ADC_FLAG_JEOC) == ADC_FLAG_JEOC) && ((tmp_ier & ADC_IT_JEOC) == ADC_IT_JEOC)) ||
       (((tmp_isr & ADC_FLAG_JEOS) == ADC_FLAG_JEOS) && ((tmp_ier & ADC_IT_JEOS) == ADC_IT_JEOS))   )
   {
@@ -3061,7 +3061,7 @@ void HAL_ADC_IRQHandler(ADC_HandleTypeDef* hadc)
     __HAL_ADC_CLEAR_FLAG(hadc, ADC_FLAG_JEOC | ADC_FLAG_JEOS);
   }
   
-  /* ========== Check analog watchdog 1 flag ========== */
+  /* = Check analog watchdog 1 flag = */
   if(((tmp_isr & ADC_FLAG_AWD1) == ADC_FLAG_AWD1) && ((tmp_ier & ADC_IT_AWD1) == ADC_IT_AWD1))
   {
     /* Set ADC state */
@@ -3077,7 +3077,7 @@ void HAL_ADC_IRQHandler(ADC_HandleTypeDef* hadc)
     __HAL_ADC_CLEAR_FLAG(hadc, ADC_FLAG_AWD1);
   }
   
-  /* ========== Check analog watchdog 2 flag ========== */
+  /* = Check analog watchdog 2 flag = */
   if(((tmp_isr & ADC_FLAG_AWD2) == ADC_FLAG_AWD2) && ((tmp_ier & ADC_IT_AWD2) == ADC_IT_AWD2))
   {
     /* Set ADC state */
@@ -3089,7 +3089,7 @@ void HAL_ADC_IRQHandler(ADC_HandleTypeDef* hadc)
     __HAL_ADC_CLEAR_FLAG(hadc, ADC_FLAG_AWD2);
   } 
   
-  /* ========== Check analog watchdog 3 flag ========== */
+  /* = Check analog watchdog 3 flag = */
   if(((tmp_isr & ADC_FLAG_AWD3) == ADC_FLAG_AWD3) && ((tmp_ier & ADC_IT_AWD3) == ADC_IT_AWD3))
   {
     /* Set ADC state */
@@ -3101,7 +3101,7 @@ void HAL_ADC_IRQHandler(ADC_HandleTypeDef* hadc)
     __HAL_ADC_CLEAR_FLAG(hadc, ADC_FLAG_AWD3);
   }
   
-  /* ========== Check Overrun flag ========== */
+  /* = Check Overrun flag = */
   if(((tmp_isr & ADC_FLAG_OVR) == ADC_FLAG_OVR) && ((tmp_ier & ADC_IT_OVR) == ADC_IT_OVR))
   {
     /* If overrun is set to overwrite previous data (default setting),        */
@@ -3161,7 +3161,7 @@ void HAL_ADC_IRQHandler(ADC_HandleTypeDef* hadc)
   }
   
   
-  /* ========== Check Injected context queue overflow flag ========== */
+  /* = Check Injected context queue overflow flag = */
   if(((tmp_isr & ADC_FLAG_JQOVF) == ADC_FLAG_JQOVF) && ((tmp_ier & ADC_IT_JQOVF) == ADC_IT_JQOVF))
   {
       /* Update ADC state machine to error */
@@ -3200,7 +3200,7 @@ void HAL_ADC_IRQHandler(ADC_HandleTypeDef* hadc)
   assert_param(IS_ADC_REGULAR_NB_CONV(hadc->Init.NbrOfConversion));
   
   
-  /* ========== Check End of Conversion flag for regular group ========== */
+  /* = Check End of Conversion flag for regular group = */
   if((tmp_cr1 & ADC_IT_EOC) == ADC_IT_EOC)
   {
     if((tmp_sr & ADC_FLAG_EOC) == ADC_FLAG_EOC)
@@ -3244,7 +3244,7 @@ void HAL_ADC_IRQHandler(ADC_HandleTypeDef* hadc)
     }
   }
   
-  /* ========== Check End of Conversion flag for injected group ========== */
+  /* = Check End of Conversion flag for injected group = */
   if((tmp_cr1 & ADC_IT_JEOC) == ADC_IT_JEOC)
   {
     if((tmp_sr & ADC_FLAG_JEOC) == ADC_FLAG_JEOC)
@@ -3292,7 +3292,7 @@ void HAL_ADC_IRQHandler(ADC_HandleTypeDef* hadc)
     }
   }
    
-  /* ========== Check Analog watchdog flags ========== */
+  /* = Check Analog watchdog flags = */
   if((tmp_cr1 & ADC_IT_AWD) == ADC_IT_AWD)
   {
     if((tmp_sr & ADC_FLAG_AWD) == ADC_FLAG_AWD)
@@ -5507,9 +5507,9 @@ __weak void HAL_ADCEx_LevelOutOfWindow3Callback(ADC_HandleTypeDef* hadc)
   * @brief    ADC Extended Peripheral Control functions
   *
 @verbatim   
- ===============================================================================
+ ================
              ##### Peripheral Control functions #####
- ===============================================================================  
+ ================  
     [..]  This section provides functions allowing to:
       (+) Configure channels on regular group
       (+) Configure channels on injected group

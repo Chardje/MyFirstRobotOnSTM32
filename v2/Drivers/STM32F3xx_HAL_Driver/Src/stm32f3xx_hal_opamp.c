@@ -22,9 +22,9 @@
   *
   ******************************************************************************
   @verbatim
-================================================================================
+========
           ##### OPAMP Peripheral Features #####
-================================================================================
+========
 
   [..] The device integrates up to 4 operational amplifiers OPAMP1, OPAMP2,
        OPAMP3 and OPAMP4:
@@ -80,10 +80,10 @@
 
 
             ##### How to use this driver #####
-================================================================================
+========
   [..]
     *** Calibration ***
-    ============================================
+    ========
     [..]
   To run the opamp calibration self calibration:
 
@@ -91,7 +91,7 @@
            Store the calibration results.
 
     *** Running mode ***
-    ============================================
+    ========
     [..]
   To use the opamp, perform the following steps:
 
@@ -138,7 +138,7 @@
       (++) OR thanks to HAL_OPAMP_MspDeInit called (user defined) from HAL_OPAMP_DeInit.
 
     *** Running mode: change of configuration while OPAMP ON  ***
-    ============================================
+    ========
     [..]
     To Re-configure OPAMP when OPAMP is ON (change on the fly)
       (#) If needed, Fill in the HAL_OPAMP_MspInit()
@@ -223,9 +223,9 @@
  *  @brief    Initialization and Configuration functions
  *
 @verbatim
- ===============================================================================
+ ================
               ##### Initialization and de-initialization  functions #####
- ===============================================================================
+ ================
     [..]  This section provides functions allowing to:
 
 @endverbatim
@@ -495,9 +495,9 @@ __weak void HAL_OPAMP_MspDeInit(OPAMP_HandleTypeDef *hopamp)
  *  @brief   Data transfers functions
  *
 @verbatim
- ===============================================================================
+ ================
                       ##### IO operation functions #####
- ===============================================================================
+ ================
     [..]
     This subsection provides a set of functions allowing to manage the OPAMP data
     transfers.
@@ -787,9 +787,9 @@ HAL_StatusTypeDef HAL_OPAMP_SelfCalibrate(OPAMP_HandleTypeDef *hopamp)
  *  @brief   management functions
  *
 @verbatim
- ===============================================================================
+ ================
                       ##### Peripheral Control functions #####
- ===============================================================================
+ ================
     [..]
     This subsection provides a set of functions allowing to control the OPAMP data
     transfers.
@@ -843,9 +843,9 @@ HAL_StatusTypeDef HAL_OPAMP_Lock(OPAMP_HandleTypeDef *hopamp)
  *  @brief   Peripheral State functions
  *
 @verbatim
- ===============================================================================
+ ================
                       ##### Peripheral State functions #####
- ===============================================================================
+ ================
     [..]
     This subsection permit to get in run-time the status of the peripheral
     and the data flow.

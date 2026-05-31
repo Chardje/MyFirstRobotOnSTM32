@@ -146,7 +146,7 @@ void ESP_GET(void) {
   if (ipd != NULL)
     conn_id = ipd[5];
 
-  // ── STOP ──────────────────────────────────────────────
+  // == STOP ==========
   if (strstr((char *)esp_buf, "GET /stop") != NULL) {
     joy_x = 0;
     joy_y = 0;
@@ -162,7 +162,7 @@ void ESP_GET(void) {
     return;
   }
 
-  // ── API: GET /api?x=VAL&y=VAL ─────────────────────────
+  // == API: GET /api?x=VAL&y=VAL =======
   char *pos = strstr((char *)esp_buf, "GET /api?");
   if (pos != NULL) {
     char *px = strstr(pos, "x=");
@@ -189,7 +189,7 @@ void ESP_GET(void) {
     return;
   }
 
-  // ── HTML ──────────────────────────────────────────────
+  // == HTML ==========
   const char *html =
       "HTTP/1.1 200 OK\r\n"
       "Content-Type: text/html\r\n"
@@ -286,19 +286,19 @@ extern "C" int main(void) {
     printf("ESP не відповідає!\r\n");
   }
 
-  // ── Режим точки доступу ───────────────────
+  // == Режим точки доступу ==========
   ESP_SendCommand("AT+CWMODE=2\r\n");
   if (ESP_WaitResponse("OK", 2000)) {
     printf("AP режим OK\r\n");
   }
 
-  // ── Налаштування WiFi мережі ──────────────
+  // == Налаштування WiFi мережі =====
   ESP_SendCommand("AT+CWSAP=\"MyRobot\",\"12345678\",6,3\r\n");
   if (ESP_WaitResponse("OK", 3000)) {
     printf("WiFi мережа створена!\r\n");
   }
 
-  // ── Запуск сервера ────────────────────────
+  // == Запуск сервера ======
   ESP_SendCommand("AT+CIPMUX=1\r\n");
   ESP_WaitResponse("OK", 1000);
 

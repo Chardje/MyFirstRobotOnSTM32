@@ -20,9 +20,9 @@
   *
   ******************************************************************************
   @verbatim
-  ==============================================================================
+  ===============
                     ##### GPIO Peripheral features #####
-  ==============================================================================
+  ===============
   [..]
     (+) Each port bit of the general-purpose I/O (GPIO) ports can be individually
         configured by software in several modes:
@@ -57,7 +57,7 @@
         also be masked independently.
 
                      ##### How to use this driver #####
-  ==============================================================================
+  ===============
   [..]
     (#) Enable the GPIO AHB clock using the following function: __HAL_RCC_GPIOx_CLK_ENABLE().
 
@@ -153,9 +153,9 @@
  *  @brief    Initialization and Configuration functions
  *
 @verbatim
- ===============================================================================
+ ================
               ##### Initialization and de-initialization functions #####
- ===============================================================================
+ ================
 
 @endverbatim
   * @{
@@ -365,9 +365,9 @@ void HAL_GPIO_DeInit(GPIO_TypeDef  *GPIOx, uint32_t GPIO_Pin)
  *  @brief GPIO Read, Write, Toggle, Lock and EXTI management functions.
  *
 @verbatim
- ===============================================================================
+ ================
                        ##### IO operation functions #####
- ===============================================================================
+ ================
 
 @endverbatim
   * @{

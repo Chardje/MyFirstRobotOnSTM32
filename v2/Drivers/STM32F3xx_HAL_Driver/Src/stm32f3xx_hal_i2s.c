@@ -20,9 +20,9 @@
   *
   ******************************************************************************
   @verbatim
- ===============================================================================
+ ================
                   ##### How to use this driver #####
- ===============================================================================
+ ================
  [..]
     The I2S HAL driver can be used as follow:
 
@@ -60,13 +60,13 @@
     (#) Three mode of operations are available within this driver :
 
    *** Polling mode IO operation ***
-   =================================
+   ======
    [..]
      (+) Send an amount of data in blocking mode using HAL_I2S_Transmit()
      (+) Receive an amount of data in blocking mode using HAL_I2S_Receive()
 
    *** Interrupt mode IO operation ***
-   ===================================
+   ========
    [..]
      (+) Send an amount of data in non blocking mode using HAL_I2S_Transmit_IT()
      (+) At transmission end of half transfer HAL_I2S_TxHalfCpltCallback is executed and user can
@@ -82,7 +82,7 @@
          add his own code by customization of function pointer HAL_I2S_ErrorCallback
 
    *** DMA mode IO operation ***
-   ==============================
+   ===
    [..]
      (+) Send an amount of data in non blocking mode (DMA) using HAL_I2S_Transmit_DMA()
      (+) At transmission end of half transfer HAL_I2S_TxHalfCpltCallback is executed and user can
@@ -105,7 +105,7 @@
          inside DR register and avoid using DeInit/Init process for the next transfer.
 
    *** I2S HAL driver macros list ***
-   ===================================
+   ========
    [..]
      Below the list of most used macros in I2S HAL driver.
 
@@ -120,7 +120,7 @@
       (@) You can refer to the I2S HAL driver header file for more useful macros
 
    *** I2S HAL driver macros list ***
-   ===================================
+   ========
    [..]
        Callback registration:
 
@@ -231,9 +231,9 @@ static HAL_StatusTypeDef  I2S_WaitFlagStateUntilTimeout(I2S_HandleTypeDef *hi2s,
   *  @brief    Initialization and Configuration functions
   *
 @verbatim
- ===============================================================================
+ ================
               ##### Initialization and de-initialization functions #####
- ===============================================================================
+ ================
     [..]  This subsection provides a set of functions allowing to initialize and
           de-initialize the I2Sx peripheral in simplex mode:
 
@@ -812,9 +812,9 @@ HAL_StatusTypeDef HAL_I2S_UnRegisterCallback(I2S_HandleTypeDef *hi2s, HAL_I2S_Ca
   *  @brief Data transfers functions
   *
 @verbatim
- ===============================================================================
+ ================
                       ##### IO operation functions #####
- ===============================================================================
+ ================
     [..]
     This subsection provides a set of functions allowing to manage the I2S data
     transfers.
@@ -1776,9 +1776,9 @@ __weak void HAL_I2S_ErrorCallback(I2S_HandleTypeDef *hi2s)
   *  @brief   Peripheral State functions
   *
 @verbatim
- ===============================================================================
+ ================
                       ##### Peripheral State and Errors functions #####
- ===============================================================================
+ ================
     [..]
     This subsection permits to get in run-time the status of the peripheral
     and the data flow.

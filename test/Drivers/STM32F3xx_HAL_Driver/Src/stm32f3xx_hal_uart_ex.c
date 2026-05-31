@@ -21,9 +21,9 @@
   *
   ******************************************************************************
   @verbatim
-  ==============================================================================
+  ===============
                ##### UART peripheral extended features  #####
-  ==============================================================================
+  ===============
 
     (#) Declare a UART_HandleTypeDef handle structure.
 
@@ -72,9 +72,9 @@ static void UARTEx_Wakeup_AddressConfig(UART_HandleTypeDef *huart, UART_WakeUpTy
   * @brief    Extended Initialization and Configuration Functions
   *
 @verbatim
-===============================================================================
+================
             ##### Initialization and Configuration functions #####
- ===============================================================================
+ ================
     [..]
     This subsection provides a set of functions allowing to initialize the USARTx or the UARTy
     in asynchronous mode.
@@ -232,9 +232,9 @@ HAL_StatusTypeDef HAL_RS485Ex_Init(UART_HandleTypeDef *huart, uint32_t Polarity,
   *  @brief Extended functions
   *
 @verbatim
- ===============================================================================
+ ================
                       ##### IO operation functions #####
- ===============================================================================
+ ================
     This subsection provides a set of Wakeup and FIFO mode related callback functions.
 
     (#) Wakeup from Stop mode Callback:
@@ -268,9 +268,9 @@ __weak void HAL_UARTEx_WakeupCallback(UART_HandleTypeDef *huart)
   * @brief    Extended Peripheral Control functions
   *
 @verbatim
- ===============================================================================
+ ================
                       ##### Peripheral Control functions #####
- ===============================================================================
+ ================
     [..] This section provides the following functions:
      (+) HAL_MultiProcessorEx_AddressLength_Set() API optionally sets the UART node address
          detection length to more than 4 bits for multiprocessor address mark wake up.

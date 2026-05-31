@@ -50,9 +50,9 @@
   *  @brief    Initialization and de-initialization functions
   *
 @verbatim
- ===============================================================================
+ ================
               ##### Initialization and de-initialization functions #####
- ===============================================================================
+ ================
     [..]
       After reset, the backup domain (RTC registers, RTC backup data
       registers and backup SRAM) is protected against possible unwanted
@@ -109,12 +109,12 @@ void HAL_PWR_DisableBkUpAccess(void)
   *
 @verbatim
 
- ===============================================================================
+ ================
                  ##### Peripheral Control functions #####
- ===============================================================================
+ ================
     
     *** WakeUp pin configuration ***
-    ================================
+    =====
     [..]
       (+) WakeUp pin is used to wakeup the system from Standby mode. This pin is
           forced in input pull down configuration and is active on rising edges.
@@ -124,7 +124,7 @@ void HAL_PWR_DisableBkUpAccess(void)
           (++)WakeUp Pin 3 on PE.06.
 
     *** Main and Backup Regulators configuration ***
-    ================================================
+    ============
     [..]
       (+) When the backup domain is supplied by VDD (analog switch connected to VDD)
           the backup SRAM is powered from VDD which replaces the VBAT power supply to
@@ -141,7 +141,7 @@ void HAL_PWR_DisableBkUpAccess(void)
         Refer to the datasheets for more details.
 
     *** Low Power modes configuration ***
-    =====================================
+    ==========
     [..]
       The devices feature 3 low-power modes:
       (+) Sleep mode: Cortex-M4 core stopped, peripherals kept running.
@@ -150,7 +150,7 @@ void HAL_PWR_DisableBkUpAccess(void)
       (+) Standby mode: 1.2V domain powered off (mode not available on STM32F3x8 devices).
 
    *** Sleep mode ***
-   ==================
+   =========
     [..]
       (+) Entry:
           The Sleep mode is entered by using the HAL_PWR_EnterSLEEPMode(PWR_MAINREGULATOR_ON, PWR_SLEEPENTRY_WFx)
@@ -163,7 +163,7 @@ void HAL_PWR_DisableBkUpAccess(void)
               controller (NVIC) can wake up the device from Sleep mode.
 
    *** Stop mode ***
-   =================
+   ========
     [..]
       In Stop mode, all clocks in the 1.8V domain are stopped, the PLL, the HSI,
       and the HSE RC oscillators are disabled. Internal SRAM and register contents
@@ -185,7 +185,7 @@ void HAL_PWR_DisableBkUpAccess(void)
                must be enabled in the NVIC).
 
    *** Standby mode ***
-   ====================
+   ==
      [..]
       The Standby mode allows to achieve the lowest power consumption. It is based
       on the Cortex-M4 deep sleep mode, with the voltage regulator disabled.
@@ -202,7 +202,7 @@ void HAL_PWR_DisableBkUpAccess(void)
                tamper event, time-stamp event, external reset in NRST pin, IWDG reset.
 
    *** Auto-wakeup (AWU) from low-power mode ***
-   =============================================
+   =========
     [..]
       The MCU can be woken up from low-power mode by an RTC Alarm event, an RTC
       Wakeup event, a tamper event, a time-stamp event, or a comparator event, 

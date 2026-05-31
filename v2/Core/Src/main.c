@@ -21,34 +21,36 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "motor_control.h"
+#include "encoder.h"
 #include "esp8266.h"
+#include "motor_control.h"
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <stdio.h>
-#include "encoder.h"
+#include <unistd.h>
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
 typedef struct {
-    float kp, ki, kd;
-    float integral;
-    float prev_error;
-    float integral_limit;
+  float kp, ki, kd;
+  float integral;
+  float prev_error;
+  float integral_limit;
 } PID_t;
 /* USER CODE END PTD */
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-#define PID_KP              8.0f
-#define PID_KI              2.5f
-#define PID_KD              0.5f
-#define PID_INTEGRAL_LIM    20000.0f
-#define PID_DT_S            0.010f      // TIM6: 10 мс
+#define PID_KP 2.0f
+#define PID_KI 0.05f
+#define PID_KD 0.01f
+#define PID_INTEGRAL_LIM 2000.0f
+#define PID_DT_S 0.010f // TIM6: 10 мс
 
-#define OBSTACLE_SLOW_CM    15.0f       // починаємо гальмувати
-#define OBSTACLE_STOP_CM     5.0f       // повна зупинка вперед
+#define OBSTACLE_SLOW_CM 15.0f
+#define OBSTACLE_STOP_CM 5.0f
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -69,16 +71,16 @@ UART_HandleTypeDef huart2;
 DMA_HandleTypeDef hdma_usart1_rx;
 
 /* USER CODE BEGIN PV */
-volatile int16_t joy_x = 0; // ліво/право   -256..+255
-volatile int16_t joy_y = 0; // вперед/назад -256..+255
+volatile int16_t joy_x = 0;
+volatile int16_t joy_y = 0;
 static uint32_t ic_start = 0;
 static uint32_t ic_end = 0;
-static uint8_t  ic_state = 0;  // 0=чекаємо фронт, 1=чекаємо спад
-volatile float  distance_cm = 999.0f;
+static uint8_t ic_state = 0; // 0=чекаємо фронт, 1=чекаємо спад
+volatile float distance_cm = 999.0f;
 
 static PID_t pid1;
 static PID_t pid2;
-volatile uint8_t pid_tick = 0;  // встановлюється в TIM6 ISR кожні 10 мс
+volatile uint8_t pid_tick = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -94,9 +96,9 @@ static void MX_TIM17_Init(void);
 static void MX_USART1_UART_Init(void);
 static void MX_USART2_UART_Init(void);
 /* USER CODE BEGIN PFP */
-static void  PID_Init(PID_t *pid, float kp, float ki, float kd, float ilim);
+static void PID_Init(PID_t *pid, float kp, float ki, float kd, float ilim);
 static float PID_Update(PID_t *pid, float setpoint, float measured, float dt);
-static void  Robot_PID_Run(void);
+static void Robot_PID_Run(void);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -112,110 +114,135 @@ void DWT_Init(void) {
   DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
 }
 
-/* ── PID ────────────────────────────────────────────────────────────────── */
-static void PID_Init(PID_t *pid, float kp, float ki, float kd, float ilim)
-{
-    pid->kp             = kp;
-    pid->ki             = ki;
-    pid->kd             = kd;
-    pid->integral       = 0.0f;
-    pid->prev_error     = 0.0f;
-    pid->integral_limit = ilim;
+static void PID_Init(PID_t *pid, float kp, float ki, float kd, float ilim) {
+  pid->kp = kp;
+  pid->ki = ki;
+  pid->kd = kd;
+  pid->integral = 0.0f;
+  pid->prev_error = 0.0f;
+  pid->integral_limit = ilim;
 }
 
-static float PID_Update(PID_t *pid, float setpoint, float measured, float dt)
-{
-    float error = setpoint - measured;
+static float PID_Update(PID_t *pid, float setpoint, float measured, float dt) {
+  float error = setpoint - measured;
 
-    pid->integral += error * dt;
-    if (pid->integral >  pid->integral_limit) pid->integral =  pid->integral_limit;
-    if (pid->integral < -pid->integral_limit) pid->integral = -pid->integral_limit;
+  pid->integral += error * dt;
+  if (pid->integral > pid->integral_limit)
+    pid->integral = pid->integral_limit;
+  if (pid->integral < -pid->integral_limit)
+    pid->integral = -pid->integral_limit;
 
-    float derivative = (error - pid->prev_error) / dt;
-    pid->prev_error  = error;
+  float derivative = (error - pid->prev_error) / dt;
+  pid->prev_error = error;
 
-    return pid->kp * error + pid->ki * pid->integral + pid->kd * derivative;
+  return pid->kp * error + pid->ki * pid->integral + pid->kd * derivative;
+}
+float PWM_from_PID(float out) {
+  if (out == 0.0f) return 0.0f;
+  const float MIN_PWM = 5000.0f;
+  const float MAX_PWM = 65535.0f;
+  const float LIMIT = 100.0f;
+  float sign = (out >= 0) ? 1.0f : -1.0f;
+  float x = out >= 0 ? out : -out;
+
+  if (x > LIMIT)
+    x = LIMIT;
+  x = x / LIMIT;
+
+  float pwm = MIN_PWM + x * (MAX_PWM - MIN_PWM);
+
+  return sign * pwm;
 }
 
-/* ── Головна функція PID — викликається кожні 10 мс ─────────────────────── */
-static void Robot_PID_Run(void)
-{
-    int16_t lx = joy_x;
-    int16_t ly = joy_y;
+/* == Головна функція PID — викликається кожні 10 мс = */
+static void Robot_PID_Run(void) {
+  int16_t lx = joy_x;
+  int16_t ly = joy_y;
 
-    // Setpoint у RPM для кожного мотора (диференційне керування гусеницями)
-    // ENCODER_CPR=334, MAX_TARGET ≈ 120 RPM — підбирати під мотор
-    float max_rpm = 120.0f;
-    float sp1 = ((float)(ly + lx) / 255.0f) * max_rpm;  // лівий мотор
-    float sp2 = ((float)(ly - lx) / 255.0f) * max_rpm;  // правий мотор
+  // Setpoint у RPM для кожного мотора (диференційне керування гусеницями)
+  //  MAX_TARGET ≈ fact 50rpm (82RPM 7v (117 RPM 9v) — підбирати
+  // під мотор
+  float max_rpm = 100.0f;
+  int16_t rotsate_mult = 2;
+  float sp1 =
+      ((float)(lx + ly * rotsate_mult) / 255.0f) * max_rpm;
+  float sp2 =
+      ((float)(lx - ly * rotsate_mult) / 255.0f) * max_rpm;
 
-    float max_sp = sp1 > sp2 ? sp1 : sp2;
-    if (max_sp < 0) max_sp = -max_sp;  // беремо abs
-    float abs_sp2 = sp2 < 0 ? -sp2 : sp2;
-    if (abs_sp2 > max_sp) max_sp = abs_sp2;
+  float max_sp = sp1 > sp2 ? sp1 : sp2;
+  if (max_sp < 0)
+    max_sp = -max_sp;
+  float abs_sp2 = sp2 < 0 ? -sp2 : sp2;
+  if (abs_sp2 > max_sp)
+    max_sp = abs_sp2;
 
-    if (max_sp > max_rpm) {
-        float norm = max_rpm / max_sp;
-        sp1 *= norm;
-        sp2 *= norm;
+  if (max_sp > max_rpm) {
+    float norm = max_rpm / max_sp;
+    sp1 *= norm;
+    sp2 *= norm;
+  }
+
+  // Захист від перешкод: гальмуємо тільки якщо їдемо ВПЕРЕД
+  if (lx > 0) {
+    float scale = 1.0f;
+    float d = distance_cm;
+    if (d <= OBSTACLE_STOP_CM) {
+      scale = 0.0f;
+    } else if (d < OBSTACLE_SLOW_CM) {
+      scale = (d - OBSTACLE_STOP_CM) / (OBSTACLE_SLOW_CM - OBSTACLE_STOP_CM);
     }
-    // Захист від перешкод: гальмуємо тільки якщо їдемо ВПЕРЕД
-    if (ly > 0) {
-        float scale = 1.0f;
-        float d = distance_cm;
-        if (d <= OBSTACLE_STOP_CM) {
-            scale = 0.0f;
-        } else if (d < OBSTACLE_SLOW_CM) {
-            scale = (d - OBSTACLE_STOP_CM) / (OBSTACLE_SLOW_CM - OBSTACLE_STOP_CM);
-        }
-        sp1 *= scale;
-        sp2 *= scale;
-    }
-    // Якщо ly <= 0 (назад або стоп) — масштаб не чіпаємо, від'їхати завжди можна
+    sp1 *= scale;
+    sp2 *= scale;
+  }
 
-    // Поточна швидкість з енкодерів (RPM, знакова)
-    float rpm1 = Encoder1_GetRPM();
-    float rpm2 = Encoder2_GetRPM();
+  float rpm1 = Encoder1_GetRPM();
+  float rpm2 = Encoder2_GetRPM();
 
-    // PID → знаковий PWM
-    float out1 = PID_Update(&pid1, sp1, rpm1, PID_DT_S);
-    float out2 = PID_Update(&pid2, sp2, rpm2, PID_DT_S);
+  float out1 = PID_Update(&pid1, sp1, rpm1, PID_DT_S);
+  float out2 = PID_Update(&pid2, sp2, rpm2, PID_DT_S);
 
-    // Обмежуємо до діапазону мотора і передаємо
-    if (out1 >  MOTOR_PWM_MAX) out1 =  MOTOR_PWM_MAX;
-    if (out1 < -MOTOR_PWM_MAX) out1 = -MOTOR_PWM_MAX;
-    if (out2 >  MOTOR_PWM_MAX) out2 =  MOTOR_PWM_MAX;
-    if (out2 < -MOTOR_PWM_MAX) out2 = -MOTOR_PWM_MAX;
+  if (sp1 == 0.0f) {
+    out1 = 0.0f;
+    pid1.integral = 0.0f;
+    pid1.prev_error = 0.0f;
+  }
+  if (sp2 == 0.0f) {
+    out2 = 0.0f;
+    pid2.integral = 0.0f;
+    pid2.prev_error = 0.0f;
+  }
+  float pwm1 = PWM_from_PID(out1);
+  float pwm2 = PWM_from_PID(out2);
 
-    Motor1_Set((int32_t)out1);
-    Motor2_Set((int32_t)out2);
+  Motor1_Set((int32_t)-pwm1);
+  Motor2_Set((int32_t)pwm2);
+  printf("SP1=%.1f RPM=%.1f OUT=%.1f\r\n", sp1, rpm1, out1);
+  printf("SP2=%.1f RPM=%.1f OUT=%.1f\r\n\n", sp2, rpm2, out2);
 }
 
 void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef *htim) {
-    if (htim->Instance == TIM16) {
-        if (ic_state == 0) {
-            ic_start = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_1);
-            ic_state = 1;
-            __HAL_TIM_SET_CAPTUREPOLARITY(htim, TIM_CHANNEL_1,
-                                          TIM_INPUTCHANNELPOLARITY_FALLING);
-        } else {
-            ic_end = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_1);
-            ic_state = 0;
+  if (htim->Instance == TIM16) {
+    if (ic_state == 0) {
+      ic_start = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_1);
+      ic_state = 1;
+      __HAL_TIM_SET_CAPTUREPOLARITY(htim, TIM_CHANNEL_1,
+                                    TIM_INPUTCHANNELPOLARITY_FALLING);
+    } else {
+      ic_end = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_1);
+      ic_state = 0;
 
-            uint32_t duration;
-            if (ic_end >= ic_start)
-                duration = ic_end - ic_start;
-            else
-                duration = (9999 - ic_start) + ic_end; // переповнення
+      uint32_t duration;
+      if (ic_end >= ic_start)
+        duration = ic_end - ic_start;
+      else
+        duration = (9999 - ic_start) + ic_end;
 
-            // TIM16: Prescaler=63, тактування 64MHz → 1 тік = 1 мкс
-            distance_cm = duration / 58.3f;
+      distance_cm = duration / 58.3f;
 
-            // Перемикаємо назад на фронт
-            __HAL_TIM_SET_CAPTUREPOLARITY(htim, TIM_CHANNEL_1,
-                                          TIM_INPUTCHANNELPOLARITY_RISING);
-        }
+      __HAL_TIM_SET_CAPTUREPOLARITY(htim, TIM_CHANNEL_1,
+                                    TIM_INPUTCHANNELPOLARITY_RISING);
     }
+  }
 }
 void ESP_GET(void) {
   const char *headers = "HTTP/1.1 200 OK\r\n"
@@ -225,8 +252,6 @@ void ESP_GET(void) {
     return;
   esp_ready = 0;
 
-  printf("ESP buf: %s\r\n", esp_buf);
-
   if (strstr((char *)esp_buf, "GET") == NULL)
     return;
 
@@ -235,7 +260,7 @@ void ESP_GET(void) {
   if (ipd != NULL)
     conn_id = ipd[5];
 
-  // ── STOP ──────────────────────────────────────────────
+  // == STOP ==========
   if (strstr((char *)esp_buf, "GET /stop") != NULL) {
     joy_x = 0;
     joy_y = 0;
@@ -251,7 +276,7 @@ void ESP_GET(void) {
     return;
   }
 
-  // ── API: GET /api?x=VAL&y=VAL ─────────────────────────
+  // == API: GET /api?x=VAL&y=VAL =======
   char *pos = strstr((char *)esp_buf, "GET /api?");
   if (pos != NULL) {
     char *px = strstr(pos, "x=");
@@ -278,7 +303,7 @@ void ESP_GET(void) {
     return;
   }
 
-  // ── HTML ──────────────────────────────────────────────
+  // == HTML ==========
   const char *html =
       "HTTP/1.1 200 OK\r\n"
       "Content-Type: text/html\r\n"
@@ -311,19 +336,18 @@ void ESP_GET(void) {
   HAL_Delay(200);
 }
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
-    if (htim->Instance == TIM6) {
-        Encoder_Update();
-        pid_tick = 1;  // сигнал головному циклу
-    }
+  if (htim->Instance == TIM6) {
+    Encoder_Update();
+    pid_tick = 1;
+  }
 }
 /* USER CODE END 0 */
 
 /**
-  * @brief  The application entry point.
-  * @retval int
-  */
-int main(void)
-{
+ * @brief  The application entry point.
+ * @retval int
+ */
+int main(void) {
 
   /* USER CODE BEGIN 1 */
 
@@ -331,11 +355,11 @@ int main(void)
 
   /* MCU Configuration--------------------------------------------------------*/
 
-  /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+  /* Reset of all peripherals, Initializes the Flash interface and the Systick.
+   */
   HAL_Init();
 
   /* USER CODE BEGIN Init */
-
   /* USER CODE END Init */
 
   /* Configure the system clock */
@@ -358,12 +382,10 @@ int main(void)
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
   Motor_Init(&htim15);
-  HAL_TIM_Base_Start_IT(&htim6);
   Encoder_Init(&htim1, &htim2);
 
   PID_Init(&pid1, PID_KP, PID_KI, PID_KD, PID_INTEGRAL_LIM);
   PID_Init(&pid2, PID_KP, PID_KI, PID_KD, PID_INTEGRAL_LIM);
-
 
   // PWM для моторів (TIM15 CH1 і CH2)
   HAL_TIM_PWM_Start(&htim15, TIM_CHANNEL_1); // PWM1 → PB14
@@ -379,35 +401,38 @@ int main(void)
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   DWT_Init();
+  HAL_TIM_Base_Start_IT(&htim6);
+
+  printf("STM32 Boot OK\r\n");
+  fflush(stdout);
+  HAL_Delay(100);
+
+  printf("Ініціалізація ESP...\r\n");
+  fflush(stdout);
   ESP_Init(&huart1);
   HAL_Delay(1000);
 
-  printf("\r\n=== LOOPBACK TEST ===\r\n");
-  printf("Якщо дебаг покаже [RX], то DMA працює!\r\n");
   ESP_SendCommand("AT\r\n");
-  HAL_Delay(500);  // Дати час на відповідь
-  
-  printf("Якщо вище немає [RX] - DMA не приймає!\r\n");
-  printf("=== Стартуємо ініціалізацію ===\r\n\r\n");
   if (ESP_WaitResponse("OK", 3000)) {
     printf("ESP живий!\r\n");
   } else {
     printf("ESP не відповідає!\r\n");
   }
+  fflush(stdout);
 
-  // ── Режим точки доступу ───────────────────
+  // == Режим точки доступу ==========
   ESP_SendCommand("AT+CWMODE=2\r\n");
   if (ESP_WaitResponse("OK", 2000)) {
     printf("AP режим OK\r\n");
   }
 
-  // ── Налаштування WiFi мережі ──────────────
+  // == Налаштування WiFi мережі =====
   ESP_SendCommand("AT+CWSAP=\"MyRobot\",\"12345678\",6,3\r\n");
   if (ESP_WaitResponse("OK", 3000)) {
     printf("WiFi мережа створена!\r\n");
   }
 
-  // ── Запуск сервера ────────────────────────
+  // == Запуск сервера ======
   ESP_SendCommand("AT+CIPMUX=1\r\n");
   ESP_WaitResponse("OK", 1000);
 
@@ -416,10 +441,11 @@ int main(void)
   ESP_SendCommand("AT+CIPCLOSE=1\r\n");
   HAL_Delay(500);
 
-      ESP_SendCommand("AT+CIPSERVER=1,80\r\n");
+  ESP_SendCommand("AT+CIPSERVER=1,80\r\n");
   if (ESP_WaitResponse("OK", 1000)) {
     printf("Сервер запущено на 192.168.4.1:80\r\n");
   }
+  fflush(stdout);
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1) {
@@ -430,6 +456,7 @@ int main(void)
 
     if (pid_tick) {
       pid_tick = 0;
+
       Robot_PID_Run();
     }
   }
@@ -437,63 +464,58 @@ int main(void)
 }
 
 /**
-  * @brief System Clock Configuration
-  * @retval None
-  */
-void SystemClock_Config(void)
-{
+ * @brief System Clock Configuration
+ * @retval None
+ */
+void SystemClock_Config(void) {
   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
   RCC_PeriphCLKInitTypeDef PeriphClkInit = {0};
 
   /** Initializes the RCC Oscillators according to the specified parameters
-  * in the RCC_OscInitTypeDef structure.
-  */
+   * in the RCC_OscInitTypeDef structure.
+   */
   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
   RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
   RCC_OscInitStruct.PLL.PLLMUL = RCC_PLL_MUL16;
-  if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
-  {
+  if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK) {
     Error_Handler();
   }
 
   /** Initializes the CPU, AHB and APB buses clocks
-  */
-  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
-                              |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+   */
+  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK |
+                                RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
   RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV2;
   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
 
-  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2) != HAL_OK)
-  {
+  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2) != HAL_OK) {
     Error_Handler();
   }
-  PeriphClkInit.PeriphClockSelection = RCC_PERIPHCLK_USART1|RCC_PERIPHCLK_TIM1
-                              |RCC_PERIPHCLK_TIM15|RCC_PERIPHCLK_TIM16
-                              |RCC_PERIPHCLK_TIM17;
+  PeriphClkInit.PeriphClockSelection =
+      RCC_PERIPHCLK_USART1 | RCC_PERIPHCLK_TIM1 | RCC_PERIPHCLK_TIM15 |
+      RCC_PERIPHCLK_TIM16 | RCC_PERIPHCLK_TIM17;
   PeriphClkInit.Usart1ClockSelection = RCC_USART1CLKSOURCE_PCLK1;
   PeriphClkInit.Tim1ClockSelection = RCC_TIM1CLK_HCLK;
   PeriphClkInit.Tim15ClockSelection = RCC_TIM15CLK_HCLK;
   PeriphClkInit.Tim16ClockSelection = RCC_TIM16CLK_HCLK;
   PeriphClkInit.Tim17ClockSelection = RCC_TIM17CLK_HCLK;
-  if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK)
-  {
+  if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK) {
     Error_Handler();
   }
 }
 
 /**
-  * @brief TIM1 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_TIM1_Init(void)
-{
+ * @brief TIM1 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_TIM1_Init(void) {
 
   /* USER CODE BEGIN TIM1_Init 0 */
 
@@ -521,30 +543,26 @@ static void MX_TIM1_Init(void)
   sConfig.IC2Selection = TIM_ICSELECTION_DIRECTTI;
   sConfig.IC2Prescaler = TIM_ICPSC_DIV1;
   sConfig.IC2Filter = 0;
-  if (HAL_TIM_Encoder_Init(&htim1, &sConfig) != HAL_OK)
-  {
+  if (HAL_TIM_Encoder_Init(&htim1, &sConfig) != HAL_OK) {
     Error_Handler();
   }
   sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
   sMasterConfig.MasterOutputTrigger2 = TIM_TRGO2_RESET;
   sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
-  if (HAL_TIMEx_MasterConfigSynchronization(&htim1, &sMasterConfig) != HAL_OK)
-  {
+  if (HAL_TIMEx_MasterConfigSynchronization(&htim1, &sMasterConfig) != HAL_OK) {
     Error_Handler();
   }
   /* USER CODE BEGIN TIM1_Init 2 */
 
   /* USER CODE END TIM1_Init 2 */
-
 }
 
 /**
-  * @brief TIM2 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_TIM2_Init(void)
-{
+ * @brief TIM2 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_TIM2_Init(void) {
 
   /* USER CODE BEGIN TIM2_Init 0 */
 
@@ -571,29 +589,25 @@ static void MX_TIM2_Init(void)
   sConfig.IC2Selection = TIM_ICSELECTION_DIRECTTI;
   sConfig.IC2Prescaler = TIM_ICPSC_DIV1;
   sConfig.IC2Filter = 0;
-  if (HAL_TIM_Encoder_Init(&htim2, &sConfig) != HAL_OK)
-  {
+  if (HAL_TIM_Encoder_Init(&htim2, &sConfig) != HAL_OK) {
     Error_Handler();
   }
   sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
   sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
-  if (HAL_TIMEx_MasterConfigSynchronization(&htim2, &sMasterConfig) != HAL_OK)
-  {
+  if (HAL_TIMEx_MasterConfigSynchronization(&htim2, &sMasterConfig) != HAL_OK) {
     Error_Handler();
   }
   /* USER CODE BEGIN TIM2_Init 2 */
 
   /* USER CODE END TIM2_Init 2 */
-
 }
 
 /**
-  * @brief TIM6 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_TIM6_Init(void)
-{
+ * @brief TIM6 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_TIM6_Init(void) {
 
   /* USER CODE BEGIN TIM6_Init 0 */
 
@@ -609,29 +623,25 @@ static void MX_TIM6_Init(void)
   htim6.Init.CounterMode = TIM_COUNTERMODE_UP;
   htim6.Init.Period = 9999;
   htim6.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_ENABLE;
-  if (HAL_TIM_Base_Init(&htim6) != HAL_OK)
-  {
+  if (HAL_TIM_Base_Init(&htim6) != HAL_OK) {
     Error_Handler();
   }
   sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
   sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
-  if (HAL_TIMEx_MasterConfigSynchronization(&htim6, &sMasterConfig) != HAL_OK)
-  {
+  if (HAL_TIMEx_MasterConfigSynchronization(&htim6, &sMasterConfig) != HAL_OK) {
     Error_Handler();
   }
   /* USER CODE BEGIN TIM6_Init 2 */
 
   /* USER CODE END TIM6_Init 2 */
-
 }
 
 /**
-  * @brief TIM15 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_TIM15_Init(void)
-{
+ * @brief TIM15 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_TIM15_Init(void) {
 
   /* USER CODE BEGIN TIM15_Init 0 */
 
@@ -651,14 +661,13 @@ static void MX_TIM15_Init(void)
   htim15.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim15.Init.RepetitionCounter = 0;
   htim15.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_ENABLE;
-  if (HAL_TIM_PWM_Init(&htim15) != HAL_OK)
-  {
+  if (HAL_TIM_PWM_Init(&htim15) != HAL_OK) {
     Error_Handler();
   }
   sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
   sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
-  if (HAL_TIMEx_MasterConfigSynchronization(&htim15, &sMasterConfig) != HAL_OK)
-  {
+  if (HAL_TIMEx_MasterConfigSynchronization(&htim15, &sMasterConfig) !=
+      HAL_OK) {
     Error_Handler();
   }
   sConfigOC.OCMode = TIM_OCMODE_PWM1;
@@ -668,12 +677,10 @@ static void MX_TIM15_Init(void)
   sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
   sConfigOC.OCIdleState = TIM_OCIDLESTATE_RESET;
   sConfigOC.OCNIdleState = TIM_OCNIDLESTATE_RESET;
-  if (HAL_TIM_PWM_ConfigChannel(&htim15, &sConfigOC, TIM_CHANNEL_1) != HAL_OK)
-  {
+  if (HAL_TIM_PWM_ConfigChannel(&htim15, &sConfigOC, TIM_CHANNEL_1) != HAL_OK) {
     Error_Handler();
   }
-  if (HAL_TIM_PWM_ConfigChannel(&htim15, &sConfigOC, TIM_CHANNEL_2) != HAL_OK)
-  {
+  if (HAL_TIM_PWM_ConfigChannel(&htim15, &sConfigOC, TIM_CHANNEL_2) != HAL_OK) {
     Error_Handler();
   }
   sBreakDeadTimeConfig.OffStateRunMode = TIM_OSSR_DISABLE;
@@ -684,24 +691,21 @@ static void MX_TIM15_Init(void)
   sBreakDeadTimeConfig.BreakPolarity = TIM_BREAKPOLARITY_HIGH;
   sBreakDeadTimeConfig.BreakFilter = 0;
   sBreakDeadTimeConfig.AutomaticOutput = TIM_AUTOMATICOUTPUT_DISABLE;
-  if (HAL_TIMEx_ConfigBreakDeadTime(&htim15, &sBreakDeadTimeConfig) != HAL_OK)
-  {
+  if (HAL_TIMEx_ConfigBreakDeadTime(&htim15, &sBreakDeadTimeConfig) != HAL_OK) {
     Error_Handler();
   }
   /* USER CODE BEGIN TIM15_Init 2 */
 
   /* USER CODE END TIM15_Init 2 */
   HAL_TIM_MspPostInit(&htim15);
-
 }
 
 /**
-  * @brief TIM16 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_TIM16_Init(void)
-{
+ * @brief TIM16 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_TIM16_Init(void) {
 
   /* USER CODE BEGIN TIM16_Init 0 */
 
@@ -719,35 +723,30 @@ static void MX_TIM16_Init(void)
   htim16.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim16.Init.RepetitionCounter = 0;
   htim16.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_ENABLE;
-  if (HAL_TIM_Base_Init(&htim16) != HAL_OK)
-  {
+  if (HAL_TIM_Base_Init(&htim16) != HAL_OK) {
     Error_Handler();
   }
-  if (HAL_TIM_IC_Init(&htim16) != HAL_OK)
-  {
+  if (HAL_TIM_IC_Init(&htim16) != HAL_OK) {
     Error_Handler();
   }
   sConfigIC.ICPolarity = TIM_INPUTCHANNELPOLARITY_RISING;
   sConfigIC.ICSelection = TIM_ICSELECTION_DIRECTTI;
   sConfigIC.ICPrescaler = TIM_ICPSC_DIV1;
   sConfigIC.ICFilter = 0;
-  if (HAL_TIM_IC_ConfigChannel(&htim16, &sConfigIC, TIM_CHANNEL_1) != HAL_OK)
-  {
+  if (HAL_TIM_IC_ConfigChannel(&htim16, &sConfigIC, TIM_CHANNEL_1) != HAL_OK) {
     Error_Handler();
   }
   /* USER CODE BEGIN TIM16_Init 2 */
 
   /* USER CODE END TIM16_Init 2 */
-
 }
 
 /**
-  * @brief TIM17 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_TIM17_Init(void)
-{
+ * @brief TIM17 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_TIM17_Init(void) {
 
   /* USER CODE BEGIN TIM17_Init 0 */
 
@@ -766,12 +765,10 @@ static void MX_TIM17_Init(void)
   htim17.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim17.Init.RepetitionCounter = 0;
   htim17.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_ENABLE;
-  if (HAL_TIM_Base_Init(&htim17) != HAL_OK)
-  {
+  if (HAL_TIM_Base_Init(&htim17) != HAL_OK) {
     Error_Handler();
   }
-  if (HAL_TIM_PWM_Init(&htim17) != HAL_OK)
-  {
+  if (HAL_TIM_PWM_Init(&htim17) != HAL_OK) {
     Error_Handler();
   }
   sConfigOC.OCMode = TIM_OCMODE_PWM1;
@@ -781,8 +778,7 @@ static void MX_TIM17_Init(void)
   sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
   sConfigOC.OCIdleState = TIM_OCIDLESTATE_RESET;
   sConfigOC.OCNIdleState = TIM_OCNIDLESTATE_RESET;
-  if (HAL_TIM_PWM_ConfigChannel(&htim17, &sConfigOC, TIM_CHANNEL_1) != HAL_OK)
-  {
+  if (HAL_TIM_PWM_ConfigChannel(&htim17, &sConfigOC, TIM_CHANNEL_1) != HAL_OK) {
     Error_Handler();
   }
   sBreakDeadTimeConfig.OffStateRunMode = TIM_OSSR_DISABLE;
@@ -793,24 +789,21 @@ static void MX_TIM17_Init(void)
   sBreakDeadTimeConfig.BreakPolarity = TIM_BREAKPOLARITY_HIGH;
   sBreakDeadTimeConfig.BreakFilter = 0;
   sBreakDeadTimeConfig.AutomaticOutput = TIM_AUTOMATICOUTPUT_DISABLE;
-  if (HAL_TIMEx_ConfigBreakDeadTime(&htim17, &sBreakDeadTimeConfig) != HAL_OK)
-  {
+  if (HAL_TIMEx_ConfigBreakDeadTime(&htim17, &sBreakDeadTimeConfig) != HAL_OK) {
     Error_Handler();
   }
   /* USER CODE BEGIN TIM17_Init 2 */
 
   /* USER CODE END TIM17_Init 2 */
   HAL_TIM_MspPostInit(&htim17);
-
 }
 
 /**
-  * @brief USART1 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_USART1_UART_Init(void)
-{
+ * @brief USART1 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_USART1_UART_Init(void) {
 
   /* USER CODE BEGIN USART1_Init 0 */
 
@@ -829,23 +822,20 @@ static void MX_USART1_UART_Init(void)
   huart1.Init.OverSampling = UART_OVERSAMPLING_16;
   huart1.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
   huart1.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
-  if (HAL_UART_Init(&huart1) != HAL_OK)
-  {
+  if (HAL_UART_Init(&huart1) != HAL_OK) {
     Error_Handler();
   }
   /* USER CODE BEGIN USART1_Init 2 */
 
   /* USER CODE END USART1_Init 2 */
-
 }
 
 /**
-  * @brief USART2 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_USART2_UART_Init(void)
-{
+ * @brief USART2 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_USART2_UART_Init(void) {
 
   /* USER CODE BEGIN USART2_Init 0 */
 
@@ -864,21 +854,18 @@ static void MX_USART2_UART_Init(void)
   huart2.Init.OverSampling = UART_OVERSAMPLING_16;
   huart2.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
   huart2.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
-  if (HAL_UART_Init(&huart2) != HAL_OK)
-  {
+  if (HAL_UART_Init(&huart2) != HAL_OK) {
     Error_Handler();
   }
   /* USER CODE BEGIN USART2_Init 2 */
 
   /* USER CODE END USART2_Init 2 */
-
 }
 
 /**
-  * Enable DMA controller clock
-  */
-static void MX_DMA_Init(void)
-{
+ * Enable DMA controller clock
+ */
+static void MX_DMA_Init(void) {
 
   /* DMA controller clock enable */
   __HAL_RCC_DMA1_CLK_ENABLE();
@@ -887,16 +874,14 @@ static void MX_DMA_Init(void)
   /* DMA1_Channel5_IRQn interrupt configuration */
   HAL_NVIC_SetPriority(DMA1_Channel5_IRQn, 0, 0);
   HAL_NVIC_EnableIRQ(DMA1_Channel5_IRQn);
-
 }
 
 /**
-  * @brief GPIO Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_GPIO_Init(void)
-{
+ * @brief GPIO Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_GPIO_Init(void) {
   GPIO_InitTypeDef GPIO_InitStruct = {0};
   /* USER CODE BEGIN MX_GPIO_Init_1 */
 
@@ -916,7 +901,7 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(A4_GPIO_Port, A4_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, A2_Pin|A1_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, A2_Pin | A1_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin : A3_Pin */
   GPIO_InitStruct.Pin = A3_Pin;
@@ -933,7 +918,7 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_Init(A4_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pins : A2_Pin A1_Pin */
-  GPIO_InitStruct.Pin = A2_Pin|A1_Pin;
+  GPIO_InitStruct.Pin = A2_Pin | A1_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
@@ -949,11 +934,10 @@ static void MX_GPIO_Init(void)
 /* USER CODE END 4 */
 
 /**
-  * @brief  This function is executed in case of error occurrence.
-  * @retval None
-  */
-void Error_Handler(void)
-{
+ * @brief  This function is executed in case of error occurrence.
+ * @retval None
+ */
+void Error_Handler(void) {
   /* USER CODE BEGIN Error_Handler_Debug */
   /* User can add his own implementation to report the HAL error return state */
   __disable_irq();
@@ -963,14 +947,13 @@ void Error_Handler(void)
 }
 #ifdef USE_FULL_ASSERT
 /**
-  * @brief  Reports the name of the source file and the source line number
-  *         where the assert_param error has occurred.
-  * @param  file: pointer to the source file name
-  * @param  line: assert_param error line source number
-  * @retval None
-  */
-void assert_failed(uint8_t *file, uint32_t line)
-{
+ * @brief  Reports the name of the source file and the source line number
+ *         where the assert_param error has occurred.
+ * @param  file: pointer to the source file name
+ * @param  line: assert_param error line source number
+ * @retval None
+ */
+void assert_failed(uint8_t *file, uint32_t line) {
   /* USER CODE BEGIN 6 */
   /* User can add his own implementation to report the file name and line
      number, ex: printf("Wrong parameters value: file %s on line %d\r\n", file,

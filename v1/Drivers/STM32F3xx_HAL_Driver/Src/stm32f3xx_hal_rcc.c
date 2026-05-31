@@ -9,9 +9,9 @@
   *           + Peripheral Control functions
   *       
   @verbatim                
-  ==============================================================================
+  ===============
                       ##### RCC specific features #####
-  ==============================================================================
+  ===============
     [..]  
       After reset the device is running from Internal High Speed oscillator
       (HSI 8MHz) with Flash 0 wait state, Flash prefetch buffer is enabled, 
@@ -31,7 +31,7 @@
           derived from the System clock (RTC, ADC, I2C, I2S, TIM, USB FS)
 
                       ##### RCC Limitations #####
-  ==============================================================================
+  ===============
     [..]  
       A delay between an RCC peripheral clock enable and the effective peripheral 
       enabling should be taken into account in order to manage the peripheral read/write 
@@ -119,9 +119,9 @@ static const uint8_t aPredivFactorTable[16U] = { 1U, 2U,  3U,  4U,  5U,  6U,  7U
   *  @brief    Initialization and Configuration functions 
   *
   @verbatim    
-  ===============================================================================
+  ================
            ##### Initialization and de-initialization functions #####
-  ===============================================================================
+  ================
     [..]
       This section provides functions allowing to configure the internal/external oscillators
       (HSE, HSI, LSE, LSI, PLL, CSS and MCO) and the System buses clocks (SYSCLK, AHB, APB1
@@ -821,9 +821,9 @@ HAL_StatusTypeDef HAL_RCC_ClockConfig(RCC_ClkInitTypeDef  *RCC_ClkInitStruct, ui
   *  @brief   RCC clocks control functions
   *
   @verbatim   
-  ===============================================================================
+  ================
                   ##### Peripheral Control functions #####
-  ===============================================================================  
+  ================  
     [..]
     This subsection provides a set of functions allowing to control the RCC Clocks 
     frequencies.

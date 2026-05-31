@@ -18,9 +18,9 @@
   *
   ******************************************************************************
   @verbatim
-  ==============================================================================
+  ===============
                          ##### How to use this driver #####
-  ==============================================================================
+  ===============
     [..]
       This driver is a generic layered driver which contains a set of APIs used to
       control NAND flash memories. It uses the FMC layer functions to interface
@@ -64,7 +64,7 @@
           it should be implemented separately.
 
     *** Callback registration ***
-    =============================================
+    =========
     [..]
       The compilation define  USE_HAL_NAND_REGISTER_CALLBACKS when set to 1
       allows the user to configure dynamically the driver callbacks.
@@ -137,9 +137,9 @@
   * @brief    Initialization and Configuration functions
   *
   @verbatim
-  ==============================================================================
+  ===============
             ##### NAND Initialization and de-initialization functions #####
-  ==============================================================================
+  ===============
   [..]
     This section provides functions allowing to initialize/de-initialize
     the NAND memory
@@ -359,9 +359,9 @@ __weak void HAL_NAND_ITCallback(NAND_HandleTypeDef *hnand)
   * @brief    Input Output and memory control functions
   *
   @verbatim
-  ==============================================================================
+  ===============
                     ##### NAND Input and Output functions #####
-  ==============================================================================
+  ===============
   [..]
     This section provides functions allowing to use and control the NAND
     memory
@@ -2108,9 +2108,9 @@ HAL_StatusTypeDef HAL_NAND_UnRegisterCallback(NAND_HandleTypeDef *hnand, HAL_NAN
   *  @brief   management functions
   *
 @verbatim
-  ==============================================================================
+  ===============
                          ##### NAND Control functions #####
-  ==============================================================================
+  ===============
   [..]
     This subsection provides a set of functions allowing to control dynamically
     the NAND interface.
@@ -2229,9 +2229,9 @@ HAL_StatusTypeDef  HAL_NAND_GetECC(NAND_HandleTypeDef *hnand, uint32_t *ECCval, 
   *  @brief   Peripheral State functions
   *
 @verbatim
-  ==============================================================================
+  ===============
                          ##### NAND State functions #####
-  ==============================================================================
+  ===============
   [..]
     This subsection permits to get in run-time the status of the NAND controller
     and the data flow.

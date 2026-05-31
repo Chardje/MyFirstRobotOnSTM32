@@ -1,16 +1,13 @@
 #include "motor_control.h"
 
-// ── Внутрішній вказівник на TIM15 ─────────────────────
 static TIM_HandleTypeDef *_htim15 = NULL;
 
-// ── Допоміжна: обмежити значення ──────────────────────
 static int32_t clamp(int32_t val, int32_t min, int32_t max) {
     if (val < min) return min;
     if (val > max) return max;
     return val;
 }
 
-// ─────────────────────────────────────────────────────────
 void Motor_Init(TIM_HandleTypeDef *htim15) {
     _htim15 = htim15;
 
@@ -21,7 +18,6 @@ void Motor_Init(TIM_HandleTypeDef *htim15) {
     Motor_StopAll();
 }
 
-// ─────────────────────────────────────────────────────────
 void Motor1_Set(int32_t speed) {
     speed = clamp(speed, -MOTOR_PWM_MAX, MOTOR_PWM_MAX);
 
@@ -43,7 +39,6 @@ void Motor1_Set(int32_t speed) {
     __HAL_TIM_SET_COMPARE(_htim15, TIM_CHANNEL_1, (uint32_t)speed);
 }
 
-// ─────────────────────────────────────────────────────────
 void Motor2_Set(int32_t speed) {
     speed = clamp(speed, -MOTOR_PWM_MAX, MOTOR_PWM_MAX);
 
@@ -63,55 +58,4 @@ void Motor2_Set(int32_t speed) {
     }
 
     __HAL_TIM_SET_COMPARE(_htim15, TIM_CHANNEL_2, (uint32_t)speed);
-}
-
-// ─────────────────────────────────────────────────────────
-void Motor_StopAll(void) {
-    Motor1_Set(0);
-    Motor2_Set(0);
-}
-
-// ─────────────────────────────────────────────────────────
-void Motor_Forward(uint32_t speed) {
-    speed = (uint32_t)clamp((int32_t)speed, 0, MOTOR_PWM_MAX);
-    Motor1_Set((int32_t)speed);
-    Motor2_Set((int32_t)speed);
-}
-
-// ─────────────────────────────────────────────────────────
-void Motor_Backward(uint32_t speed) {
-    speed = (uint32_t)clamp((int32_t)speed, 0, MOTOR_PWM_MAX);
-    Motor1_Set(-(int32_t)speed);
-    Motor2_Set(-(int32_t)speed);
-}
-
-// ─────────────────────────────────────────────────────────
-void Motor_TurnLeft(uint32_t speed) {
-    speed = (uint32_t)clamp((int32_t)speed, 0, MOTOR_PWM_MAX);
-    Motor1_Set(-(int32_t)speed);   
-    Motor2_Set((int32_t)speed);    
-}
-
-// ─────────────────────────────────────────────────────────
-void Motor_TurnRight(uint32_t speed) {
-    speed = (uint32_t)clamp((int32_t)speed, 0, MOTOR_PWM_MAX);
-    Motor1_Set((int32_t)speed);    
-    Motor2_Set(-(int32_t)speed);   
-}
-
-// ─────────────────────────────────────────────────────────
-void Motor_JoystickControl(int16_t joy_x, int16_t joy_y) {
-    int32_t speedL = (joy_y - joy_x);  
-    int32_t speedR = (joy_y + joy_x);  
-
-    // Масштабуємо з 255 до MOTOR_PWM_MAX
-    speedL = speedL * MOTOR_PWM_MAX / 255;
-    speedR = speedR * MOTOR_PWM_MAX / 255;
-
-    // Обмежуємо
-    speedL = clamp(speedL, -MOTOR_PWM_MAX, MOTOR_PWM_MAX);
-    speedR = clamp(speedR, -MOTOR_PWM_MAX, MOTOR_PWM_MAX);
-
-    Motor1_Set(speedL);
-    Motor2_Set(speedR);
 }

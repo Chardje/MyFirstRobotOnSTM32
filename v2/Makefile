@@ -8,7 +8,7 @@
 
 TARGET = v2
 
-# ── Шляхи ──────────────────────────────────────────────────────────────────
+# == Шляхи ============
 PROJECT_ROOT = /home/vlad/STM32CubeIDE/workspace_new1/v2
 BUILD_DIR    = $(PROJECT_ROOT)/Debug
 
@@ -22,7 +22,7 @@ SIZE    = $(TOOLCHAIN)-size
 
 LINKER_SCRIPT = $(PROJECT_ROOT)/STM32F302R8TX_FLASH.ld
 
-# ── Вихідні файли ──────────────────────────────────────────────────────────
+# == Вихідні файли =============
 
 # Startup (асемблер)
 S_SOURCES = \
@@ -58,7 +58,7 @@ C_SOURCES += \
 	$(PROJECT_ROOT)/Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_i2c_ex.c \
 	$(PROJECT_ROOT)/Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_exti.c
 
-# ── Include шляхи ──────────────────────────────────────────────────────────
+# == Include шляхи =============
 C_INCLUDES = \
 	-I$(PROJECT_ROOT)/Core/Inc \
 	-I$(PROJECT_ROOT)/Drivers/STM32F3xx_HAL_Driver/Inc \
@@ -66,12 +66,12 @@ C_INCLUDES = \
 	-I$(PROJECT_ROOT)/Drivers/CMSIS/Device/ST/STM32F3xx/Include \
 	-I$(PROJECT_ROOT)/Drivers/CMSIS/Include
 
-# ── Дефайни ────────────────────────────────────────────────────────────────
+# == Дефайни ==========
 C_DEFS = \
 	-DUSE_HAL_DRIVER \
 	-DSTM32F302x8
 
-# ── Прапори компілятора ─────────────────────────────────────────────────────
+# == Прапори компілятора ========
 CPU     = -mcpu=cortex-m4
 FPU     = -mfpu=fpv4-sp-d16
 FLOAT   = -mfloat-abi=hard
@@ -91,8 +91,10 @@ LDFLAGS += -Wl,-Map=$(BUILD_DIR)/$(TARGET).map,--cref
 LDFLAGS += -Wl,--gc-sections
 LDFLAGS += -Wl,--start-group -lc -lm -Wl,--end-group
 LDFLAGS += -u _write
+LDFLAGS += -u _printf_float
 
-# ── Генерація списку об'єктів ───────────────────────────────────────────────
+
+# == Генерація списку об'єктів ===========
 OBJECTS  = $(addprefix $(BUILD_DIR)/,$(notdir $(C_SOURCES:.c=.o)))
 OBJECTS += $(addprefix $(BUILD_DIR)/,$(notdir $(S_SOURCES:.s=.o)))
 
@@ -100,7 +102,7 @@ OBJECTS += $(addprefix $(BUILD_DIR)/,$(notdir $(S_SOURCES:.s=.o)))
 vpath %.c $(sort $(dir $(C_SOURCES)))
 vpath %.s $(sort $(dir $(S_SOURCES)))
 
-# ── Правила збірки ──────────────────────────────────────────────────────────
+# == Правила збірки =============
 .PHONY: all clean flash
 
 all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).bin
@@ -136,6 +138,6 @@ $(BUILD_DIR):
 clean:
 	rm -rf $(BUILD_DIR)
 
-# ── Прошивка ────────────────────────────────────────────────────────────────
+# == Прошивка ==========
 flash: $(BUILD_DIR)/$(TARGET).bin
 	sudo st-flash write $(BUILD_DIR)/$(TARGET).bin 0x08000000

@@ -830,7 +830,7 @@ ErrorStatus LL_ADC_DeInit(ADC_TypeDef *ADCx)
              )
      == 0U)
   {
-    /* ========== Reset ADC registers ========== */
+    /* = Reset ADC registers = */
     /* Reset register IER */
     CLEAR_BIT(ADCx->IER,
               (  LL_ADC_IT_ADRDY
@@ -1539,7 +1539,7 @@ ErrorStatus LL_ADC_DeInit(ADC_TypeDef *ADCx)
   /* (hardware requirements of bits state to reset registers below) */
   if(READ_BIT(ADCx->CR2, ADC_CR2_ADON) == 0U)
   {
-    /* ========== Reset ADC registers ========== */
+    /* = Reset ADC registers = */
     /* Reset register SR */
     CLEAR_BIT(ADCx->SR,
               (  LL_ADC_FLAG_STRT

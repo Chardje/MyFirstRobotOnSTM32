@@ -20,9 +20,9 @@
   *
   ******************************************************************************
   @verbatim
-  ==============================================================================
+  ===============
                ##### USART peripheral extended features  #####
-  ==============================================================================
+  ===============
 
     (#) FIFO mode enabling/disabling and RX/TX FIFO threshold programming.
 
@@ -69,9 +69,9 @@
   * @brief Extended USART Transmit/Receive functions
   *
 @verbatim
- ===============================================================================
+ ================
                       ##### IO operation functions #####
- ===============================================================================
+ ================
     This subsection provides a set of FIFO mode related callback functions.
 
     (#) TX/RX Fifos Callbacks:
@@ -91,9 +91,9 @@
   * @brief    Extended Peripheral Control functions
   *
 @verbatim
- ===============================================================================
+ ================
                       ##### Peripheral Control functions #####
- ===============================================================================
+ ================
     [..] This section provides the following functions:
      (+) HAL_USARTEx_EnableSPISlaveMode() API enables the SPI slave mode
      (+) HAL_USARTEx_DisableSPISlaveMode() API disables the SPI slave mode

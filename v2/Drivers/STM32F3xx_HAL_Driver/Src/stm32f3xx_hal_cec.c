@@ -23,9 +23,9 @@
   *
   ******************************************************************************
   @verbatim
- ===============================================================================
+ ================
                         ##### How to use this driver #####
- ===============================================================================
+ ================
     [..]
     The CEC HAL driver can be used as follow:
 
@@ -54,7 +54,7 @@
     (@) This API (HAL_CEC_Init()) configures also the low level Hardware (GPIO, CLOCK, CORTEX...etc)
         by calling the customed HAL_CEC_MspInit() API.
   *** Callback registration ***
-  =============================================
+  =========
 
   The compilation define  USE_HAL_CEC_REGISTER_CALLBACKS when set to 1
   allows the user to configure dynamically the driver callbacks.
@@ -152,9 +152,9 @@
   *  @brief    Initialization and Configuration functions
   *
 @verbatim
-===============================================================================
+================
             ##### Initialization and Configuration functions #####
- ===============================================================================
+ ================
     [..]
     This subsection provides a set of functions allowing to initialize the CEC
       (+) The following parameters need to be configured:
@@ -653,9 +653,9 @@ HAL_StatusTypeDef HAL_CEC_UnRegisterRxCpltCallback(CEC_HandleTypeDef *hcec)
   *  @brief CEC Transmit/Receive functions
   *
 @verbatim
- ===============================================================================
+ ================
                       ##### IO operation functions #####
- ===============================================================================
+ ================
     This subsection provides a set of functions allowing to manage the CEC data transfers.
 
     (#) The CEC handle must contain the initiator (TX side) and the destination (RX side)
@@ -942,9 +942,9 @@ __weak void HAL_CEC_ErrorCallback(CEC_HandleTypeDef *hcec)
   *  @brief   CEC control functions
   *
 @verbatim
- ===============================================================================
+ ================
                       ##### Peripheral Control function #####
- ===============================================================================
+ ================
     [..]
     This subsection provides a set of functions allowing to control the CEC.
      (+) HAL_CEC_GetState() API can be helpful to check in run-time the state of the CEC peripheral.

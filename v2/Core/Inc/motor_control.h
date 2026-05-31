@@ -7,15 +7,13 @@
 extern "C" {
 #endif
 
-// == Напрямки ==============
+// == Напрямки =====
 #define MOTOR_FORWARD   1
 #define MOTOR_BACKWARD  2
 #define MOTOR_STOP      0
 
 // == Максимальне значення PWM (Period TIM15) ====
 #define MOTOR_PWM_MAX   65535
-
-// == Публічний API ==============
 
 /**
  * @brief Ініціалізація моторів — запуск TIM15 PWM каналів

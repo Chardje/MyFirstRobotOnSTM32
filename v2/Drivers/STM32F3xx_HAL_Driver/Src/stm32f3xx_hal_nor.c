@@ -18,9 +18,9 @@
   *
   ******************************************************************************
   @verbatim
-  ==============================================================================
+  ===============
                      ##### How to use this driver #####
-  ==============================================================================
+  ===============
     [..]
       This driver is a generic layered driver which contains a set of APIs used to
       control NOR flash memories. It uses the FMC layer functions to interface
@@ -54,14 +54,14 @@
          it should be implemented separately.
 
      *** NOR HAL driver macros list ***
-     =============================================
+     =========
      [..]
        Below the list of most used macros in NOR HAL driver.
 
       (+) NOR_WRITE : NOR memory write data to specified address
 
     *** Callback registration ***
-    =============================================
+    =========
     [..]
       The compilation define  USE_HAL_NOR_REGISTER_CALLBACKS when set to 1
       allows the user to configure dynamically the driver callbacks.
@@ -212,9 +212,9 @@ static uint32_t uwNORMemoryDataWidth  = NOR_MEMORY_8B;
   * @brief    Initialization and Configuration functions
   *
   @verbatim
-  ==============================================================================
+  ===============
            ##### NOR Initialization and de_initialization functions #####
-  ==============================================================================
+  ===============
   [..]
     This section provides functions allowing to initialize/de-initialize
     the NOR memory
@@ -425,9 +425,9 @@ __weak void HAL_NOR_MspWait(NOR_HandleTypeDef *hnor, uint32_t Timeout)
   * @brief    Input Output and memory control functions
   *
   @verbatim
-  ==============================================================================
+  ===============
                 ##### NOR Input and Output functions #####
-  ==============================================================================
+  ===============
   [..]
     This section provides functions allowing to use and control the NOR memory
 
@@ -1405,9 +1405,9 @@ HAL_StatusTypeDef HAL_NOR_UnRegisterCallback(NOR_HandleTypeDef *hnor, HAL_NOR_Ca
   *  @brief   management functions
   *
 @verbatim
-  ==============================================================================
+  ===============
                         ##### NOR Control functions #####
-  ==============================================================================
+  ===============
   [..]
     This subsection provides a set of functions allowing to control dynamically
     the NOR interface.
@@ -1492,9 +1492,9 @@ HAL_StatusTypeDef HAL_NOR_WriteOperation_Disable(NOR_HandleTypeDef *hnor)
   *  @brief   Peripheral State functions
   *
 @verbatim
-  ==============================================================================
+  ===============
                       ##### NOR State functions #####
-  ==============================================================================
+  ===============
   [..]
     This subsection permits to get in run-time the status of the NOR controller
     and the data flow.

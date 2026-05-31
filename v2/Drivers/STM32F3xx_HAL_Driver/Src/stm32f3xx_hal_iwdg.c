@@ -20,9 +20,9 @@
   *
   ******************************************************************************
   @verbatim
-  ==============================================================================
+  ===============
                     ##### IWDG Generic features #####
-  ==============================================================================
+  ===============
   [..]
     (+) The IWDG can be started by either software or hardware (configurable
         through option byte).
@@ -66,7 +66,7 @@
          on the measured LSI clock frequency as explained above).
 
                      ##### How to use this driver #####
-  ==============================================================================
+  ===============
   [..]
     (#) Use IWDG using HAL_IWDG_Init() function to :
       (++) Enable instance by writing Start keyword in IWDG_KEY register. LSI
@@ -89,7 +89,7 @@
         HAL_IWDG_Refresh() function.
 
      *** IWDG HAL driver macros list ***
-     ====================================
+     =========
      [..]
        Below the list of most used macros in IWDG HAL driver:
       (+) __HAL_IWDG_START: Enable the IWDG peripheral
@@ -145,9 +145,9 @@
   *  @brief    Initialization and Start functions.
   *
 @verbatim
- ===============================================================================
+ ================
           ##### Initialization and Start functions #####
- ===============================================================================
+ ================
  [..]  This section provides functions allowing to:
       (+) Initialize the IWDG according to the specified parameters in the
           IWDG_InitTypeDef of associated handle.
@@ -238,9 +238,9 @@ HAL_StatusTypeDef HAL_IWDG_Init(IWDG_HandleTypeDef *hiwdg)
   *  @brief   IO operation functions
   *
 @verbatim
- ===============================================================================
+ ================
                       ##### IO operation functions #####
- ===============================================================================
+ ================
  [..]  This section provides functions allowing to:
       (+) Refresh the IWDG.
 

@@ -22,9 +22,9 @@
   *
   ******************************************************************************
   @verbatim
-  ==============================================================================
+  ===============
                         ##### FMC peripheral features #####
-  ==============================================================================
+  ===============
   [..] The Flexible memory controller (FMC) includes following memory controllers:
        (+) The NOR/PSRAM memory controller
        (+) The NAND/PC Card memory controller
@@ -154,9 +154,9 @@
   * @brief  NORSRAM Controller functions
   *
   @verbatim
-  ==============================================================================
+  ===============
                    ##### How to use NORSRAM device driver #####
-  ==============================================================================
+  ===============
 
   [..]
     This driver contains a set of APIs to interface with the FMC NORSRAM banks in order
@@ -178,9 +178,9 @@
   * @brief    Initialization and Configuration functions
   *
   @verbatim
-  ==============================================================================
+  ===============
               ##### Initialization and de_initialization functions #####
-  ==============================================================================
+  ===============
   [..]
     This section provides functions allowing to:
     (+) Initialize and configure the FMC NORSRAM interface
@@ -411,9 +411,9 @@ HAL_StatusTypeDef FMC_NORSRAM_Extended_Timing_Init(FMC_NORSRAM_EXTENDED_TypeDef 
   *  @brief   management functions
   *
 @verbatim
-  ==============================================================================
+  ===============
                       ##### FMC_NORSRAM Control functions #####
-  ==============================================================================
+  ===============
   [..]
     This subsection provides a set of functions allowing to control dynamically
     the FMC NORSRAM interface.
@@ -473,9 +473,9 @@ HAL_StatusTypeDef FMC_NORSRAM_WriteOperation_Disable(FMC_NORSRAM_TypeDef *Device
   * @brief    NAND Controller functions
   *
   @verbatim
-  ==============================================================================
+  ===============
                     ##### How to use NAND device driver #####
-  ==============================================================================
+  ===============
   [..]
     This driver contains a set of APIs to interface with the FMC NAND banks in order
     to run the NAND external devices.
@@ -498,9 +498,9 @@ HAL_StatusTypeDef FMC_NORSRAM_WriteOperation_Disable(FMC_NORSRAM_TypeDef *Device
   *  @brief    Initialization and Configuration functions
   *
 @verbatim
-  ==============================================================================
+  ===============
               ##### Initialization and de_initialization functions #####
-  ==============================================================================
+  ===============
   [..]
     This section provides functions allowing to:
     (+) Initialize and configure the FMC NAND interface
@@ -682,9 +682,9 @@ HAL_StatusTypeDef FMC_NAND_DeInit(FMC_NAND_TypeDef *Device, uint32_t Bank)
   *  @brief   management functions
   *
 @verbatim
-  ==============================================================================
+  ===============
                        ##### FMC_NAND Control functions #####
-  ==============================================================================
+  ===============
   [..]
     This subsection provides a set of functions allowing to control dynamically
     the FMC NAND interface.
@@ -803,9 +803,9 @@ HAL_StatusTypeDef FMC_NAND_GetECC(FMC_NAND_TypeDef *Device, uint32_t *ECCval, ui
   * @brief    PCCARD Controller functions
   *
   @verbatim
-  ==============================================================================
+  ===============
                     ##### How to use PCCARD device driver #####
-  ==============================================================================
+  ===============
   [..]
     This driver contains a set of APIs to interface with the FMC PCCARD bank in order
     to run the PCCARD/compact flash external devices.
@@ -826,9 +826,9 @@ HAL_StatusTypeDef FMC_NAND_GetECC(FMC_NAND_TypeDef *Device, uint32_t *ECCval, ui
   *  @brief    Initialization and Configuration functions
   *
 @verbatim
-  ==============================================================================
+  ===============
               ##### Initialization and de_initialization functions #####
-  ==============================================================================
+  ===============
   [..]
     This section provides functions allowing to:
     (+) Initialize and configure the FMC PCCARD interface

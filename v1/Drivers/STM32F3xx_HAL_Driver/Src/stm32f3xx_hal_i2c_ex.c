@@ -21,9 +21,9 @@
   *
   ******************************************************************************
   @verbatim
-  ==============================================================================
+  ===============
                ##### I2C peripheral Extended features  #####
-  ==============================================================================
+  ===============
 
   [..] Comparing to other previous devices, the I2C interface for STM32F3xx
        devices contains the following additional features
@@ -34,7 +34,7 @@
        (+) Disable or enable Fast Mode Plus
 
                      ##### How to use this driver #####
-  ==============================================================================
+  ===============
   [..] This driver provides functions to configure Noise Filter and Wake Up Feature
     (#) Configure I2C Analog noise filter using the function HAL_I2CEx_ConfigAnalogFilter()
     (#) Configure I2C Digital noise filter using the function HAL_I2CEx_ConfigDigitalFilter()
@@ -76,9 +76,9 @@
   * @brief    Filter Mode Functions
   *
 @verbatim
- ===============================================================================
+ ================
                       ##### Filter Mode Functions #####
- ===============================================================================
+ ================
     [..] This section provides functions allowing to:
       (+) Configure Noise Filters
 
@@ -189,9 +189,9 @@ HAL_StatusTypeDef HAL_I2CEx_ConfigDigitalFilter(I2C_HandleTypeDef *hi2c, uint32_
   * @brief    WakeUp Mode Functions
   *
 @verbatim
- ===============================================================================
+ ================
                       ##### WakeUp Mode Functions #####
- ===============================================================================
+ ================
     [..] This section provides functions allowing to:
       (+) Configure Wake Up Feature
 
@@ -284,9 +284,9 @@ HAL_StatusTypeDef HAL_I2CEx_DisableWakeUp(I2C_HandleTypeDef *hi2c)
   * @brief    Fast Mode Plus Functions
   *
 @verbatim
- ===============================================================================
+ ================
                       ##### Fast Mode Plus Functions #####
- ===============================================================================
+ ================
     [..] This section provides functions allowing to:
       (+) Configure Fast Mode Plus
 

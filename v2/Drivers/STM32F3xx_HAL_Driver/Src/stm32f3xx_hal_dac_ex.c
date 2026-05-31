@@ -19,9 +19,9 @@
   *
   ******************************************************************************
   @verbatim   
-  ==============================================================================
+  ===============
                       ##### How to use this driver #####
-  ==============================================================================
+  ===============
     [..]          
       (+) When Dual mode is enabled (i.e. DAC Channel1 and Channel2 are used simultaneously) :
           Use HAL_DACEx_DualGetValue() to get digital data to be converted and use
@@ -84,9 +84,9 @@ static void DAC_DMAHalfConvCpltCh2(DMA_HandleTypeDef *hdma);
  *  @brief   	Peripheral Control functions 
  *
 @verbatim   
-  ==============================================================================
+  ===============
              ##### Peripheral Control functions #####
-  ==============================================================================  
+  ===============  
     [..]  This section provides functions allowing to:
       (+) Set the specified data holding register value for DAC channel.
       (+) Set the specified data holding register value for dual DAC channel
@@ -208,9 +208,9 @@ HAL_StatusTypeDef HAL_DACEx_DualSetValue(DAC_HandleTypeDef* hdac, uint32_t Align
  *  @brief    IO operation functions 
  *
 @verbatim   
-  ==============================================================================
+  ===============
              ##### IO operation functions #####
-  ==============================================================================  
+  ===============  
     [..]  This section provides functions allowing to:
       (+) Start conversion.
       (+) Start conversion and enable DMA transfer.

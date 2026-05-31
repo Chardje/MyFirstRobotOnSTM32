@@ -1,0 +1,29 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "STM32 Debug (OpenOCD)",
+            "type": "cortex-debug",
+            "request": "launch",
+
+            "servertype": "openocd",
+
+            "cwd": "${workspaceFolder}",
+
+            "executable": "${workspaceFolder}/v2/Debug/v2.elf",
+
+            "device": "STM32F302R8",
+
+            "configFiles": [
+                "interface/stlink.cfg",
+                "target/stm32f3x.cfg"
+            ],
+
+            "runToEntryPoint": "main",
+
+            "svdFile": "${workspaceFolder}/STM32F302.svd",
+
+            "preLaunchTask": "Build and Flash"
+        }
+    ]
+}

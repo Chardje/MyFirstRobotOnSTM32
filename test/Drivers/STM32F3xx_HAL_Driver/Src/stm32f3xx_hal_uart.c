@@ -22,9 +22,9 @@
   *
   ******************************************************************************
   @verbatim
- ===============================================================================
+ ================
                         ##### How to use this driver #####
- ===============================================================================
+ ================
   [..]
     The UART HAL driver can be used as follows:
 
@@ -80,7 +80,7 @@
         calling the customized HAL_UART_MspInit() API.
 
     ##### Callback registration #####
-    ==================================
+    =======
 
     [..]
     The compilation define USE_HAL_UART_REGISTER_CALLBACKS when set to 1
@@ -224,9 +224,9 @@ static void UART_RxISR_16BIT(UART_HandleTypeDef *huart);
   *  @brief    Initialization and Configuration functions
   *
 @verbatim
-===============================================================================
+================
             ##### Initialization and Configuration functions #####
- ===============================================================================
+ ================
     [..]
     This subsection provides a set of functions allowing to initialize the USARTx or the UARTy
     in asynchronous mode.
@@ -982,9 +982,9 @@ HAL_StatusTypeDef HAL_UART_UnRegisterRxEventCallback(UART_HandleTypeDef *huart)
   * @brief UART Transmit/Receive functions
   *
 @verbatim
- ===============================================================================
+ ================
                       ##### IO operation functions #####
- ===============================================================================
+ ================
     This subsection provides a set of functions allowing to manage the UART asynchronous
     and Half duplex data transfers.
 
@@ -2555,9 +2555,9 @@ __weak void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
   *  @brief   UART control functions
   *
 @verbatim
- ===============================================================================
+ ================
                       ##### Peripheral Control functions #####
- ===============================================================================
+ ================
     [..]
     This subsection provides a set of functions allowing to control the UART.
      (+) HAL_UART_ReceiverTimeout_Config() API allows to configure the receiver timeout value on the fly
@@ -2782,9 +2782,9 @@ HAL_StatusTypeDef HAL_LIN_SendBreak(UART_HandleTypeDef *huart)
   *  @brief   UART Peripheral State functions
   *
 @verbatim
-  ==============================================================================
+  ===============
             ##### Peripheral State and Error functions #####
-  ==============================================================================
+  ===============
     [..]
     This subsection provides functions allowing to :
       (+) Return the UART handle state.
